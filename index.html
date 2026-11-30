@@ -1153,7 +1153,7 @@ function buildHarbor(seed){
   for(let i=0;i<3;i++){const f=new T.Group(),wl=new T.Mesh(wingG,flyM),wr=new T.Mesh(wingG,flyM);wr.scale.x=-1;
     const bd_=new T.Mesh(new T.ConeGeometry(.28,3.2,5),flyM);bd_.rotation.x=PI/2;bd_.position.z=.4;f.add(wl,wr,bd_);f.scale.setScalar(2.2);W.add(f);
     const cx=moonPos.x*.55+rr(-20,40),cz=moonPos.z*.55,rad=rr(35,70),y=rr(42,64),ph=R()*6,sp=rr(.1,.16);
-    ups.push((t)=>{const a=ph+t*sp;f.position.set(cx+Math.cos(a)*rad,y+Math.sin(a*2)*4,cz+Math.sin(a)*rad*.6);f.rotation.y=-a-PI/2;f.rotation.z=.2;const fl=Math.sin(t*2.2+ph)*.45;wl.rotation.z=fl;wr.rotation.z=-fl;});}
+    ups.push((t)=>{const a=ph+t*sp;f.position.set(cx+Math.cos(a)*rad,y+Math.sin(a*2)*4,cz+Math.sin(a)*rad*.6);f.rotation.y=Math.atan2(-Math.sin(a),Math.cos(a)*.6);f.rotation.z=-.28;f.rotation.x=-Math.cos(a*2)*.08;const env=Math.max(0,Math.sin(t*.35+ph*2)),fl=Math.sin(t*3.2+ph)*.5*env+.1*(1-env);wl.rotation.z=fl;wr.rotation.z=-fl;});}
 
   /* 海の上を漂う発光生物 */
   const jelC=[0x7fd8ff,0xffa0c8,0xbfff9a][R()*3|0];
@@ -1174,7 +1174,7 @@ function buildHarbor(seed){
   whale.position.set(-70,-9,-70);whale.visible=false;W.add(whale);
   let wT=-1;
   ups.push((t,dt)=>{if(wT<0)return;wT+=dt;const k=wT/16;if(k>1){wT=-1;whale.visible=false;return;}
-    whale.position.y=-9+9.6*Math.sin(Math.min(1,k)*PI);whale.rotation.z=Math.cos(k*PI)*.12;whale.position.x+=dt*1.2;
+    whale.position.y=-9+9.6*Math.sin(Math.min(1,k)*PI);whale.rotation.z=Math.cos(k*PI)*.12+Math.sin(wT*1.3)*.03;whale.position.x+=dt*1.2;wf.rotation.z=Math.sin(wT*1.3-.8)*.3;
     spout.forEach((g,i)=>{const q=((wT*.9+i*.1)%1);g.position.set(4+q*1.5,2.4+q*6,Math.sin(i)*.6);g.scale.setScalar(1+q*3);g.material.opacity=(k>.3&&k<.75)?(1-q)*.5:0;});});
 
   /* 存在しない草花 */
@@ -1387,7 +1387,7 @@ function buildDesert(seed){
     [[1.4,.6],[1.4,-.6],[-1.4,.6],[-1.4,-.6]].forEach((p,j)=>{const l=new T.Mesh(leg,hide);l.scale.y=11;l.position.set(p[0],11,p[1]);c.add(l);legs.push([l,j%2?PI:0]);});
     c.position.x=-i*13;c.userData.legs=legs;c.userData.pick='caravan';caravan.add(c);walkers.push(c);}
   caravan.traverse(o=>{if(o.isMesh)o.castShadow=true;});W.add(caravan);let cx=-260,cOn=true;
-  ups.push((t,dt)=>{if(!cOn)return;cx+=dt*3.2;if(cx>320){cx=-260;cOn=false;}caravan.position.set(cx,0,cz);walkers.forEach((c,i)=>{const wx=cx+c.position.x;c.position.y=dh(wx,cz)+Math.sin(t*1.6+i)*.15;c.userData.legs.forEach(([l,o])=>{l.rotation.z=Math.sin(t*1.6+o+i)*.25;});});});
+  ups.push((t,dt)=>{if(!cOn)return;cx+=dt*1.7;if(cx>320){cx=-260;cOn=false;}caravan.position.set(cx,0,cz);walkers.forEach((c,i)=>{const wx=cx+c.position.x,ph=t*3.4+i*1.3;c.position.y=dh(wx,cz)+Math.abs(Math.sin(ph))*.12;c.rotation.z=Math.sin(ph)*.02;c.userData.legs.forEach(([l,o])=>{l.rotation.z=Math.sin(ph+o)*.3;});});});
   /* 舞う砂 */
   const SN=700,sp=new Float32Array(SN*3);for(let i=0;i<SN;i++)sp.set([rr(-80,80),rr(0,10),rr(-80,110)],i*3);const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp,3));
   const sandM=new T.PointsMaterial({color:new T.Color(...P.sand),size:.18,transparent:true,opacity:.35,depthWrite:false});W.add(new T.Points(sg,sandM));let wind=1;
@@ -1454,7 +1454,7 @@ function buildDesert(seed){
     const hd=new T.Mesh(new T.SphereGeometry(1.4,20,14),skM);hd.scale.set(.9,.8,1.3);hd.position.set(0,2.6,8.4);tor.add(hd);
     const hut=new T.Mesh(rbox(3,3.4,3,.3),stM);hut.position.set(0,7.2,0);tor.add(hut);const dome=new T.Mesh(new T.SphereGeometry(1.8,20,10,0,PI*2,0,PI/2),new T.MeshStandardMaterial({color:0xd8b070,roughness:.6}));dome.position.y=8.9;tor.add(dome);
     tor.userData.pick='beast';W.add(tor);
-    ups.push((t,dt)=>{lensK=Math.max(0,lensK-dt*.08);lensM.emissiveIntensity=.25+lensK*2.2+(tod<6||tod>18.5?.5:0);const a=t*.012,R0=150;tor.position.set(Math.cos(a)*R0,0,10+Math.sin(a)*R0);tor.position.y=dh(tor.position.x,tor.position.z)-.3;tor.rotation.y=-a;legs.forEach((l,i)=>{l.rotation.x=Math.sin(t*1.2+i*PI/2)*.25;});hd.rotation.y=Math.sin(t*.3)*.3;});}
+    ups.push((t,dt)=>{lensK=Math.max(0,lensK-dt*.08);lensM.emissiveIntensity=.25+lensK*2.2+(tod<6||tod>18.5?.5:0);const a=t*.0035,R0=150,ph=t*1.1;tor.position.set(Math.cos(a)*R0,0,10+Math.sin(a)*R0);tor.position.y=dh(tor.position.x,tor.position.z)-.3+Math.abs(Math.sin(ph))*.08;tor.rotation.y=-a;tor.rotation.z=Math.sin(ph)*.015;legs.forEach((l,i)=>{l.rotation.x=Math.sin(ph+[0,PI,PI,0][i])*.22;});hd.rotation.y=Math.sin(t*.3)*.3;});}
   return {kind:'desert',fx:'sand',cam:[0,7,40],look:[0,22,-120],lookP:[planet.position.x*.25,26,-120],up:[0,150,-200],
     eye:(x,z)=>dh(x,z)+6.5,clamp:(x,z)=>{const dx=x,dz=z-10,d=Math.hypot(dx,dz),m=Math.min(1,330/d);return [dx*m,10+dz*m];},
     route:{pts:widen([[0,42],[40,34],[78,14],[96,-30],[70,-72],[20,-92],[-36,-80],[-80,-46],[-92,6],[-66,46],[-30,52]],0,10,2.3),
@@ -1571,7 +1571,7 @@ function buildReef(seed){
   const big=new T.Group(),bh=new T.MeshStandardMaterial({color:0x223844,roughness:.8});const bb=new T.Mesh(new T.SphereGeometry(1,20,12),bh);bb.scale.set(18,4,5.5);big.add(bb);
   [1,-1].forEach(s=>{const f=new T.Mesh(new T.SphereGeometry(1,12,8),bh);f.scale.set(5,.4,9);f.position.set(3,-1,s*7);f.rotation.y=s*.4;big.add(f);});const tl=new T.Mesh(new T.SphereGeometry(1,12,8),bh);tl.scale.set(3,.5,6);tl.position.set(-18,0,0);big.add(tl);
   for(let k=0;k<14;k++){const g=glow(0x9fe8ff,1.6,.9);g.position.set(-14+k*2.2,1.5,(k%2?1:-1)*4);big.add(g);}big.visible=false;W.add(big);let bigT=-1;
-  ups.push((t,dt)=>{if(bigT<0)return;bigT+=dt;const k=bigT/40;if(k>1){bigT=-1;big.visible=false;return;}big.position.set(-200+k*400,48+Math.sin(k*PI)*6,-90);big.rotation.z=Math.sin(t*.5)*.05;tl.rotation.y=Math.sin(t*1.2)*.3;});
+  ups.push((t,dt)=>{if(bigT<0)return;bigT+=dt;const k=bigT/40;if(k>1){bigT=-1;big.visible=false;return;}big.position.set(-200+k*400,48+Math.sin(k*PI)*6,-90);big.rotation.z=Math.sin(t*.9)*.03;tl.rotation.z=Math.sin(t*.9-.8)*.28;});
   /* 背後と左右: 塔の群れ、岩のアーチ、海藻の林 */
   {const R2=rngOf(seed*31+23),rr2=(a,b)=>a+(b-a)*R2();
     for(let i=0;i<7;i++){const a=rr2(.2,PI-.2),r=rr2(110,230),x=Math.cos(a)*r,z=30+Math.sin(a)*r,g=new T.Group();g.position.set(x,0,z);const hgt=rr2(14,40),rad=rr2(3,6);
@@ -1850,7 +1850,7 @@ function buildSky(seed){
   const wm=new T.MeshStandardMaterial({color:0xb8c4d0,roughness:.7}),wh=new T.Group();const wb=new T.Mesh(new T.SphereGeometry(1,24,16),wm);wb.scale.set(22,5.5,7);wh.add(wb);
   [1,-1].forEach(s=>{const f=new T.Mesh(new T.SphereGeometry(1,12,8),wm);f.scale.set(6,.5,12);f.position.set(4,-1.5,s*9);f.rotation.y=s*.5;wh.add(f);});const tail=new T.Mesh(new T.SphereGeometry(1,12,8),wm);tail.scale.set(4,.6,9);tail.position.set(-22,0,0);wh.add(tail);
   for(let k=0;k<16;k++){const g=glow(0xffe8b0,2,.8);g.position.set(-16+k*2.2,2,(k%2?1:-1)*5);wh.add(g);nightGlows.push(g);}wh.userData.pick='whale';W.add(wh);let wa=rr(0,6),whaleFast=0;
-  ups.push((t,dt)=>{wa+=dt*(.02+whaleFast*.05);whaleFast=Math.max(0,whaleFast-dt*.05);const r=170,x=Math.cos(wa)*r,z=-40+Math.sin(wa)*r;wh.position.set(x,24+Math.sin(t*.3)*4,z);wh.rotation.y=-wa-PI/2+PI;tail.rotation.y=Math.sin(t*.9)*.3;wh.rotation.z=Math.sin(t*.4)*.05;});
+  ups.push((t,dt)=>{wa+=dt*(.02+whaleFast*.05);whaleFast=Math.max(0,whaleFast-dt*.05);const r=170,x=Math.cos(wa)*r,z=-40+Math.sin(wa)*r;wh.position.set(x,24+Math.sin(t*.3)*4,z);wh.rotation.y=-wa-PI/2;tail.rotation.z=Math.sin(t*.9-.8)*.3;wh.rotation.z=Math.sin(t*.9)*.03;});
   /* 鳥の群れ */
   const wingG=new T.BufferGeometry();wingG.setAttribute('position',new T.BufferAttribute(new Float32Array([0,0,.5,0,0,-.7,3.4,0,-.2,0,0,.5,3.4,0,-.2,1.6,0,.9]),3));const birdM=new T.MeshBasicMaterial({color:0x2a2a30,side:T.DoubleSide});
   for(let i=0;i<14;i++){const f=new T.Group(),l=new T.Mesh(wingG,birdM),r_=new T.Mesh(wingG,birdM);r_.scale.x=-1;f.add(l,r_);f.scale.setScalar(.7);W.add(f);const ph=R()*6,rad=rr(40,70),cy=rr(18,34);
@@ -1965,7 +1965,7 @@ function buildForest(seed){
   const shell=new T.Mesh(new T.SphereGeometry(3,24,16),shellM);shell.position.y=4;shell.scale.set(1,1,.8);snail.add(shell);const sb=new T.Mesh(new T.SphereGeometry(1,16,10),bodyM);sb.scale.set(5,1.1,1.5);sb.position.set(1.5,1.1,0);snail.add(sb);
   [1,-1].forEach(s=>{const an=new T.Mesh(new T.CylinderGeometry(.08,.12,2.4,5),bodyM);an.position.set(5.6,2.6,s*.5);an.rotation.z=-.5;snail.add(an);const g=glow(0xbfffe8,1.2,.95);g.position.set(6.3,3.7,s*.6);snail.add(g);});
   const sGlow=glow(0x9fe8ff,14,.4);sGlow.position.y=4;snail.add(sGlow);snail.userData.pick='beast';W.add(snail);let sa=rr(0,6),snailFast=0,callT=-1;
-  ups.push((t,dt)=>{sa+=dt*(.006+snailFast*.02);snailFast=Math.max(0,snailFast-dt*.05);const x=Math.cos(sa)*58,z=-20+Math.sin(sa)*58;snail.position.set(x,fh(x,z),z);snail.rotation.y=-sa-PI;shell.rotation.z=Math.sin(t*.8)*.03;
+  ups.push((t,dt)=>{sa+=dt*(.006+snailFast*.02);snailFast=Math.max(0,snailFast-dt*.05);const x=Math.cos(sa)*58,z=-20+Math.sin(sa)*58;snail.position.set(x,fh(x,z),z);snail.rotation.y=-sa-PI/2;shell.rotation.z=Math.sin(t*.8)*.03;
     if(callT>=0){callT+=dt;sGlow.material.opacity=.4+Math.sin(Math.min(1,callT/3)*PI)*.8;if(callT>3)callT=-1;}});
   /* 昼の木漏れ日 */
   const rayM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,fog:false,uniforms:{t:{value:0},lk:{value:1}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -2056,7 +2056,11 @@ function buildMirror(seed){
   const egM=new T.MeshStandardMaterial({color:0xf4f0ea,roughness:.8,side:T.DoubleSide}),egrets=[];for(let i=0;i<5;i++){const g=new T.Group();const b=new T.Mesh(new T.SphereGeometry(1,12,8),egM);b.scale.set(1.2,.7,.6);b.position.y=3;g.add(b);
     const nk=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(1,3.3,0),new T.Vector3(1.5,4.4,0),new T.Vector3(1.2,5.2,0),new T.Vector3(1.9,5.4,0)]),8,.12,5),egM);g.add(nk);
     [-.3,.3].forEach(o=>{const l=new T.Mesh(new T.CylinderGeometry(.04,.04,2.6,4),poleM);l.position.set(0,1.3,o);g.add(l);});g.position.set(rr(-60,60),0,rr(-120,-40));g.rotation.y=R()*6;g.userData.pick='beast';above.add(g);egrets.push(g);dyn.push(g);}
-  ups.push((t,dt)=>{egrets.forEach((g,i)=>{g.position.x+=Math.sin(t*.05+i)*dt*.3;g.rotation.y+=Math.sin(t*.1+i)*dt*.05;});});
+  egrets.forEach((g,i)=>{g.userData.legs=g.children.filter(c=>c.geometry&&c.geometry.type==='CylinderGeometry');g.userData.tg=null;g.userData.wait=rr(2,10);g.userData.nk=g.children.find(c=>c.geometry&&c.geometry.type==='TubeGeometry');});
+  /* 白鷺: たいていは立ち止まり、ときどき数歩あるいて場所を変える。進む向き（体の前＝+x）を向いてから歩く */
+  ups.push((t,dt)=>{egrets.forEach((g,i)=>{const u=g.userData;if(!u.tg){u.wait-=dt;if(u.nk)u.nk.rotation.z=Math.sin(t*.6+i)*.04;u.legs.forEach(l=>l.rotation.z*=.9);if(u.wait<0){const a=Math.random()*6.28,d=3+Math.random()*6;u.tg=[Math.max(-70,Math.min(70,g.position.x+Math.cos(a)*d)),Math.max(-130,Math.min(-30,g.position.z+Math.sin(a)*d))];}return;}
+    const dx=u.tg[0]-g.position.x,dz=u.tg[1]-g.position.z,d=Math.hypot(dx,dz),want=Math.atan2(-dz,dx),err=angD(want,g.rotation.y);g.rotation.y+=err*Math.min(1,dt*2);
+    if(Math.abs(err)<.3&&d>.15){const sp=Math.min(d,dt*.7);g.position.x+=dx/d*sp;g.position.z+=dz/d*sp;u.legs.forEach((l,j)=>l.rotation.z=Math.sin(t*4.4+j*PI)*.35);if(u.nk)u.nk.rotation.z=Math.sin(t*8.8)*.05;}else if(d<=.15){u.tg=null;u.wait=6+Math.random()*12;}});});
   /* 映り込み（上のものを上下反転して水の下に置く） */
   above.traverse(o=>{if(o.material&&!Array.isArray(o.material))o.material.side=T.DoubleSide;});
   const below=above.clone();below.scale.y=-1;below.traverse(o=>{o.userData={};});W.add(below);
