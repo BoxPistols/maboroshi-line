@@ -1439,6 +1439,26 @@ function buildDesert(seed){
 }
 
 /* ---------- 海底都市 ---------- */
+/* 面に落ちる光の模様（水中の光の網目、木漏れ日）。ワールドの素材に後から差し込み、切り替えで外す */
+const lpCleanup=[];
+function causticTex(){return qcache('causT',()=>{const S=256,c=cv(S,S),x=c.getContext('2d'),q=rngOf(911),P=[];for(let i=0;i<24;i++)P.push([q()*S,q()*S]);const im=x.createImageData(S,S);
+  for(let y=0;y<S;y++)for(let xx=0;xx<S;xx++){let d1=1e9,d2=1e9;for(const p of P)for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){const dx=xx-(p[0]+ox*S),dy=y-(p[1]+oy*S),d=dx*dx+dy*dy;if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}
+    const e=Math.sqrt(d2)-Math.sqrt(d1),v=Math.pow(Math.max(0,1-e/9),2.4)*255,k=(y*S+xx)*4;im.data[k]=im.data[k+1]=im.data[k+2]=v;im.data[k+3]=255;}
+  x.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t;});}
+function dappleTex(){return qcache('dapT',()=>{const S=256,c=cv(S,S),x=c.getContext('2d'),q=rngOf(313);x.fillStyle='#000';x.fillRect(0,0,S,S);
+  for(let i=0;i<70;i++){const px=q()*S,py=q()*S,r=8+q()*26;for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){const g=x.createRadialGradient(px+ox*S,py+oy*S,0,px+ox*S,py+oy*S,r);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(px+ox*S-r,py+oy*S-r,r*2,r*2);}}
+  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t;});}
+function lightPattern(W,o){const U={uLpT:{value:0},uLpK:{value:1},uLpTex:{value:o.tex}},seen=new Set(),C=o.color||[1,1,1],sc=(o.scale||.05).toFixed(4),st=(o.str||.5).toFixed(3),
+  body=o.mode==='mul'?`gl_FragColor.rgb*=1.+(c*1.6-.45)*up*fade*uLpK*${st};`:`gl_FragColor.rgb+=vec3(${C.map(v=>v.toFixed(3)).join(',')})*(.35+.65*diffuseColor.rgb)*c*up*fade*uLpK*${st};`,
+  code=`{vec2 p=vLpW.xz*${sc};float a=texture2D(uLpTex,p+vec2(uLpT*.021,uLpT*.013)).r;float b=texture2D(uLpTex,p*1.37+vec2(-uLpT*.016,uLpT*.019)).r;float c=${o.mode==='mul'?'(a+b)*.5':'min(a,b)*1.6'};float up=smoothstep(-.15,.85,vLpN);float fade=1.-smoothstep(${o.near||35}.,${o.far||120}.,length(vLpW-cameraPosition));${body}}`;
+  W.traverse(m=>{if(!m.isMesh||m.isPoints)return;(Array.isArray(m.material)?m.material:[m.material]).forEach(mt=>{if(!mt||seen.has(mt)||!(mt.isMeshStandardMaterial||mt.isMeshLambertMaterial||mt.isMeshPhongMaterial))return;if(mt.transparent&&mt.opacity<.6)return;if(mt.blending===T.AdditiveBlending)return;seen.add(mt);
+    const prev=mt.onBeforeCompile,prevKey=mt.customProgramCacheKey,base=prevKey?prevKey.call(mt):'';
+    mt.onBeforeCompile=function(sh,r){prev&&prev.call(this,sh,r);Object.assign(sh.uniforms,U);
+      sh.vertexShader='varying vec3 vLpW;varying float vLpN;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n{vec4 lw=vec4(transformed,1.);vec3 ln=objectNormal;\n#ifdef USE_INSTANCING\nlw=instanceMatrix*lw;ln=mat3(instanceMatrix)*ln;\n#endif\nlw=modelMatrix*lw;vLpW=lw.xyz;vLpN=normalize(mat3(modelMatrix)*ln).y;}');
+      sh.fragmentShader='uniform float uLpT,uLpK;uniform sampler2D uLpTex;varying vec3 vLpW;varying float vLpN;\n'+sh.fragmentShader.replace('#include <fog_fragment>',code+'\n#include <fog_fragment>');};
+    mt.customProgramCacheKey=()=>base+'|lp'+o.mode+sc+st;mt.needsUpdate=true;
+    lpCleanup.push(()=>{mt.onBeforeCompile=prev||function(){};if(prevKey)mt.customProgramCacheKey=prevKey;else delete mt.customProgramCacheKey;mt.needsUpdate=true;});});});
+  return U;}
 function buildReef(seed){
   const fh=(x,z)=>Math.sin(x*.03)*1.5+Math.cos(z*.025)*2+Math.max(0,Math.abs(x)-120)*.15;
 
@@ -1459,9 +1479,10 @@ function buildReef(seed){
   const dl=new T.DirectionalLight(new T.Color(.6,.95,1),.6);dl.position.set(20,200,40);W.add(dl);
   /* 光の柱 */
   const rayM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,fog:false,uniforms:{t:{value:0},lk:{value:1}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'varying vec2 vUv;uniform float t,lk;void main(){float x=abs(vUv.x-.5)*2.;float a=(1.-x)*(1.-x)*smoothstep(0.,.6,vUv.y)*(.6+.4*sin(t*.7+vUv.x*9.));gl_FragColor=vec4(vec3(.5,.9,.95)*a*.07*lk,1.);}'});
+    fragmentShader:'varying vec2 vUv;uniform float t,lk;void main(){float x=abs(vUv.x-.5)*2.;float st=.55+.45*sin(vUv.x*23.+t*.4)*sin(vUv.x*7.-t*.25);float a=(1.-x*x)*(1.-x)*smoothstep(0.,.55,vUv.y)*smoothstep(1.,.75,vUv.y)*(.65+.35*sin(t*.7+vUv.x*9.))*st;gl_FragColor=vec4(vec3(.5,.9,.95)*a*.09*lk,1.);}'});
   const rays=[];for(let i=0;i<12;i++){const m=new T.Mesh(new T.PlaneGeometry(rr(6,16),140),rayM);m.position.set(rr(-140,140),60,rr(-200,170));m.rotation.set(0,rr(0,3),rr(-.25,.25));m.userData.ph=R()*6;W.add(m);rays.push(m);}
-  ups.push((t)=>{rays.forEach(m=>{m.rotation.z=Math.sin(t*.2+m.userData.ph)*.18;});});
+  for(let i=0;i<14;i++){const a=R()*6.28,d=rr(18,90),m=new T.Mesh(new T.PlaneGeometry(rr(3,9),140),rayM);m.position.set(Math.cos(a)*d,60,30+Math.sin(a)*d-40);m.userData.ph=R()*6;W.add(m);rays.push(m);}
+  ups.push((t)=>{rays.forEach(m=>{m.rotation.set(0,Math.atan2(camera.position.x-m.position.x,camera.position.z-m.position.z),Math.sin(t*.2+m.userData.ph)*.12);});});
   /* 都市: ガラスの丸屋根、塔、管 */
   const winT=(()=>{const c=cv(128,256),e=cv(128,256),x=c.getContext('2d'),y=e.getContext('2d');x.fillStyle='#3b5a63';x.fillRect(0,0,128,256);y.fillStyle='#000';y.fillRect(0,0,128,256);
     const win=(c2,cx,cy,w,h)=>{c2.beginPath();c2.moveTo(cx-w/2,cy+h/2);c2.lineTo(cx-w/2,cy-h/2+w/2);c2.arc(cx,cy-h/2+w/2,w/2,PI,0);c2.lineTo(cx+w/2,cy+h/2);c2.closePath();};
@@ -1581,6 +1602,7 @@ function buildReef(seed){
     ups.forEach(f=>f(t,dt));};
   sky.userData.sky=true;fish.userData.pick='fish';big.userData.pick='whale';bigDome.userData.pick='tower';
   W.traverse(o=>{if(o.material===kelpM)o.userData.nopick=true;});
+  {const LP=lightPattern(W,{tex:causticTex(),mode:'add',scale:.045,color:[.6,.95,.9],str:.5,near:30,far:110});ups.push(t=>{LP.uLpT.value=t;LP.uLpK.value=surfM.uniforms.lk.value;});}
   return {kind:'reef',fx:'bubbles',cam:[0,10,30],look:[0,14,-80],lookP:[0,16,-80],up:[0,120,-60],
     eye:(x,z)=>fh(x,z)+10,clamp:(x,z)=>[Math.max(-200,Math.min(200,x)),Math.max(-150,Math.min(230,z))],
     route:{pts:widen([[0,30],[34,20],[64,0],[72,-30],[46,-38],[12,-30],[-24,-36],[-60,-20],[-76,16],[-60,50],[-30,70],[4,78],[40,66],[22,46]],0,20,2.2),
@@ -1885,6 +1907,7 @@ function buildForest(seed){
     scatterIM(W,fernGeo(),fM,ringPts(R,150,0,-20,9,160,av).map(([x,z])=>({x,y:fh(x,z),z,s:rr(.9,1.8),ry:R()*6})));
     const logM=new T.MeshStandardMaterial({vertexColors:true,roughness:.95}),logG=geoC('flog',()=>{const g=new T.CylinderGeometry(.55,.65,7,16,6);const pa=g.attributes.position,col=[],A=new T.Color(0x5a4636),B=new T.Color(0x5f8a4e),C=new T.Color();for(let k=0;k<pa.count;k++){const x=pa.getX(k),z=pa.getZ(k),up=Math.max(0,z/.6);C.copy(A).lerp(B,Math.min(1,up*1.3));col.push(C.r,C.g,C.b);}g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.rotateX(PI/2);g.rotateY(PI/2);return g;});
     scatterIM(W,logG,logM,ringPts(R,9,0,-20,18,120,av).map(([x,z])=>({x,y:fh(x,z)+.35,z,s:rr(.8,1.3),ry:R()*6})),{pick:'tree'});}
+  {const LP=lightPattern(W,{tex:dappleTex(),mode:'mul',scale:.035,str:.55,near:25,far:90}),ss=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k);};ups.push(t=>{LP.uLpT.value=t*.25;LP.uLpK.value=ss(6,8,tod)*(1-ss(16.5,18.5,tod));});}
   return {kind:'forest',fx:'fireflies',cam:[0,4.2,22],look:[0,6,-40],lookP:[0,7,-40],up:[0,140,-30],
     eye:(x,z)=>fh(x,z)+4.2,clamp:(x,z)=>{const dz=z+20,d=Math.hypot(x,dz),m=Math.min(1,190/d);return [x*m,-20+dz*m];},
     route:{pts:pathPts.concat(widen([[-8,30],[26,38],[56,20],[66,-20],[50,-60],[10,-84],[-40,-76],[-66,-40],[-60,4],[-34,26]],0,-20,2.2).slice(1)),stops:[{i:2,look:[40,1,-12]},{i:4,look:[0,60,-20],dur:6},{i:6,look:[snail.position.x,3,snail.position.z]},{i:0,look:[0,2,-20]}]},
@@ -2141,7 +2164,7 @@ function buildGreen(seed){
     tree:()=>{moths.forEach(g=>{g.userData.home.set(0,11,-44);});setTimeout(()=>moths.forEach((g,i)=>g.userData.home.copy(lampPos[i%lampPos.length])),20000);}},onSky:d=>touchConstellation(d)};
 }
 function build(kind,seed){document.getElementById('kind').textContent=KIND_NAME[kind]||'港町';const B={desert:buildDesert,reef:buildReef,snow:buildSnow,sky:buildSky,forest:buildForest,mirror:buildMirror,green:buildGreen}[kind]||buildHarbor;return B(seed);}
-function clearWorld(){if(!world)return;scene.remove(world);world.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{['map','emissiveMap','bumpMap','alphaMap','envMap','roughnessMap'].forEach(k=>{if(x[k]&&x[k]!==glowTex&&x[k].dispose)x[k].dispose();});if(x.uniforms&&x.uniforms.map)x.uniforms.map.value.dispose();x.dispose();});});world=null;}
+function clearWorld(){lpCleanup.forEach(f=>f());lpCleanup.length=0;if(!world)return;scene.remove(world);world.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{['map','emissiveMap','bumpMap','alphaMap','envMap','roughnessMap'].forEach(k=>{if(x[k]&&x[k]!==glowTex&&x[k].dispose)x[k].dispose();});if(x.uniforms&&x.uniforms.map)x.uniforms.map.value.dispose();x.dispose();});});world=null;}
 
 /* ---------- 音: 五音音階を土台に、時々だけ存在しない音程（3倍音を13等分した音）が混ざる自動演奏 ---------- */
 let ac=null,master=null,bus=null,musicTimer=null,musicSeed=1,padOsc=[];
