@@ -1743,8 +1743,12 @@ function buildSnow(seed){
   const trunk=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(6.5,6.5,0),new T.Vector3(7.6,4,0),new T.Vector3(7.4,1.6,0),new T.Vector3(8.2,1,0)]),12,.45,6),fur);inner.add(trunk);
   [1,-1].forEach(s=>{const tk=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(6.4,5.6,s*.9),new T.Vector3(8,4.2,s*1.6),new T.Vector3(9,5.4,s*1.2)]),10,.2,5),tusk);inner.add(tk);});
   const legs=[];[[3,1.6],[3,-1.6],[-3,1.6],[-3,-1.6]].forEach((p,i)=>{const pv=new T.Group();pv.position.set(p[0],4,p[1]);inner.add(pv);const l=new T.Mesh(new T.CylinderGeometry(.8,.9,4,8),fur);l.position.y=-2;pv.add(l);legs.push([pv,i%2?PI:0]);});
-  mam.traverse(o=>{if(o.isMesh)o.castShadow=true;});mam.userData.pick='beast';W.add(mam);let ma=rr(0,6),callT=-1;const calf=mam.clone();calf.scale.setScalar(.5);W.add(calf);
-  ups.push((t,dt)=>{ma+=dt*.016;const x=Math.cos(ma)*92,z=-40+Math.sin(ma)*78;mam.position.set(x,gh(x,z),z);mam.rotation.y=-ma-PI;{const mb=ma-.13,cx2=Math.cos(mb)*86,cz2=-40+Math.sin(mb)*72;calf.position.set(cx2,gh(cx2,cz2)+Math.abs(Math.sin(t*1.6))*.15,cz2);calf.rotation.y=-mb-PI;}legs.forEach(([pv,o])=>{pv.rotation.z=Math.sin(t*1.4+o)*.22;});
+  mam.traverse(o=>{if(o.isMesh)o.castShadow=true;});mam.userData.pick='beast';W.add(mam);let ma=rr(0,6),callT=-1;const calf=mam.clone();calf.scale.setScalar(.5);W.add(calf);const calfLegs=calf.children[0].children.filter(c=>c.isGroup).map((pv,i)=>[pv,i%2?PI:0]),calfInner=calf.children[0];
+  /* 進む向きに体を向け、足の運びと進む速さをそろえる（横滑りしない） */
+  const face=(o,a,rx,rz)=>{const vx=-Math.sin(a)*rx,vz=Math.cos(a)*rz;const ry=Math.atan2(-vz,vx);o.rotation.y+=angD(ry,o.rotation.y)*.08;};
+  ups.push((t,dt)=>{ma+=dt*.011;const x=Math.cos(ma)*92,z=-40+Math.sin(ma)*78,ph=t*2.4;mam.position.set(x,gh(x,z)+Math.abs(Math.sin(ph))*.18,z);face(mam,ma,92,78);inner.rotation.z=Math.sin(ph)*.025;inner.rotation.x=Math.sin(ph*.5)*.02;
+    {const mb=ma-.12,cx2=Math.cos(mb)*86,cz2=-40+Math.sin(mb)*72,pc=t*3.4;calf.position.set(cx2,gh(cx2,cz2)+Math.abs(Math.sin(pc))*.1,cz2);face(calf,mb,86,72);calfLegs.forEach(([pv,o])=>{pv.rotation.z=Math.sin(pc+o)*.3;});calfInner.rotation.z=Math.sin(pc)*.03;}
+    legs.forEach(([pv,o])=>{pv.rotation.z=Math.sin(ph+o)*.26;});
     if(callT>=0){callT+=dt;head.rotation.z=Math.sin(Math.min(1,callT/1.2)*PI)*.4;trunk.rotation.z=Math.sin(Math.min(1,callT/1.2)*PI)*.35;if(callT>3)callT=-1;}});
   /* 雪 */
   const SN=1600,snow=glowPoints(W,SN,0xffffff,.22,()=>[rr(-60,60),rr(0,40),rr(-60,60)],false);snow.material.uniforms.blink.value=.2;let snowRate=1,storm=0;
