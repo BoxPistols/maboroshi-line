@@ -1634,7 +1634,7 @@ function buildReef(seed){
   sky.userData.sky=true;fish.userData.pick='fish';big.userData.pick='whale';bigDome.userData.pick='tower';
   W.traverse(o=>{if(o.material===kelpM)o.userData.nopick=true;});
   /* 行き先: 砂に沈んだ帆船と、光る宝箱 */
-  {const sx=-96,sz=-58,gy=fh(sx,sz),wood=new T.MeshStandardMaterial({color:0x6a5240,roughness:.95}),wood2=new T.MeshStandardMaterial({color:0x8a6a4e,roughness:.9}),ship=new T.Group();
+  {const sx=-96,sz=-58,gy=fh(sx,sz),wood=new T.MeshStandardMaterial({color:0x8a5634,roughness:.9,emissive:0x2a1408,emissiveIntensity:.6}),wood2=new T.MeshStandardMaterial({color:0xa8744a,roughness:.85,emissive:0x2a1408,emissiveIntensity:.5}),ship=new T.Group();
     const hull=new T.Mesh(latheY([[0,0],[1.1,.06],[1.7,.2],[1.95,.45],[1.85,.7],[1.3,.9],[0,1]],24),wood);hull.scale.set(4.2,26,3.4);hull.rotation.x=PI/2;hull.position.set(0,0,-13);ship.add(hull);
     const deck=new T.Mesh(rbox(12.4,.5,22,.2),wood2);deck.position.y=5.6;ship.add(deck);const cab=new T.Mesh(rbox(7,3,6,.3),wood2);cab.position.set(0,7.8,-7);ship.add(cab);
     [[0,4,16],[0,-3,11]].forEach(([x,z,h],i)=>{const m=new T.Mesh(new T.CylinderGeometry(.35,.45,h,10),wood);m.position.set(x,5.8+h/2,z);m.rotation.z=i?.5:.08;ship.add(m);const yd=new T.Mesh(new T.CylinderGeometry(.18,.18,8,8),wood);yd.rotation.z=PI/2;yd.position.set(0,5.8+h*.75,z);if(!i)ship.add(yd);});
@@ -1743,8 +1743,8 @@ function buildSnow(seed){
   const trunk=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(6.5,6.5,0),new T.Vector3(7.6,4,0),new T.Vector3(7.4,1.6,0),new T.Vector3(8.2,1,0)]),12,.45,6),fur);inner.add(trunk);
   [1,-1].forEach(s=>{const tk=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(6.4,5.6,s*.9),new T.Vector3(8,4.2,s*1.6),new T.Vector3(9,5.4,s*1.2)]),10,.2,5),tusk);inner.add(tk);});
   const legs=[];[[3,1.6],[3,-1.6],[-3,1.6],[-3,-1.6]].forEach((p,i)=>{const pv=new T.Group();pv.position.set(p[0],4,p[1]);inner.add(pv);const l=new T.Mesh(new T.CylinderGeometry(.8,.9,4,8),fur);l.position.y=-2;pv.add(l);legs.push([pv,i%2?PI:0]);});
-  mam.traverse(o=>{if(o.isMesh)o.castShadow=true;});mam.userData.pick='beast';W.add(mam);let ma=rr(0,6),callT=-1;
-  ups.push((t,dt)=>{ma+=dt*.012;const x=Math.cos(ma)*150,z=-40+Math.sin(ma)*110;mam.position.set(x,gh(x,z),z);mam.rotation.y=-ma-PI;legs.forEach(([pv,o])=>{pv.rotation.z=Math.sin(t*1.4+o)*.22;});
+  mam.traverse(o=>{if(o.isMesh)o.castShadow=true;});mam.userData.pick='beast';W.add(mam);let ma=rr(0,6),callT=-1;const calf=mam.clone();calf.scale.setScalar(.5);W.add(calf);
+  ups.push((t,dt)=>{ma+=dt*.016;const x=Math.cos(ma)*92,z=-40+Math.sin(ma)*78;mam.position.set(x,gh(x,z),z);mam.rotation.y=-ma-PI;{const mb=ma-.13,cx2=Math.cos(mb)*86,cz2=-40+Math.sin(mb)*72;calf.position.set(cx2,gh(cx2,cz2)+Math.abs(Math.sin(t*1.6))*.15,cz2);calf.rotation.y=-mb-PI;}legs.forEach(([pv,o])=>{pv.rotation.z=Math.sin(t*1.4+o)*.22;});
     if(callT>=0){callT+=dt;head.rotation.z=Math.sin(Math.min(1,callT/1.2)*PI)*.4;trunk.rotation.z=Math.sin(Math.min(1,callT/1.2)*PI)*.35;if(callT>3)callT=-1;}});
   /* 雪 */
   const SN=1600,snow=glowPoints(W,SN,0xffffff,.22,()=>[rr(-60,60),rr(0,40),rr(-60,60)],false);snow.material.uniforms.blink.value=.2;let snowRate=1,storm=0;
@@ -2263,6 +2263,17 @@ function buildGreen(seed){
   {lookout(W,{c:[0,-104],gfn:()=>0,h:7,r:5,kind:'straight',dir:0,eo:4.2,onTop:()=>{sayG('温室の屋根が見渡せます');sfx('bloom');}});
     [0,1,2,3].forEach(i=>{const a=i/4*PI*2+PI/4,p=new T.Mesh(new T.CylinderGeometry(.22,.26,7,10),new T.MeshStandardMaterial({color:0x7a5a3e,roughness:.9}));p.position.set(Math.cos(a)*3.8,3.5,-104+Math.sin(a)*3.8);p.userData.pick='tower';W.add(p);});
     const roof=new T.Mesh(new T.ConeGeometry(6,2.6,8),new T.MeshStandardMaterial({color:0x6a8a5a,roughness:.8}));roof.position.set(0,7+2.6+1.3,-104);W.add(roof);[0,1,2,3].forEach(i=>{const a=i/4*PI*2+PI/4,p=new T.Mesh(new T.CylinderGeometry(.12,.12,2.6,8),new T.MeshStandardMaterial({color:0x7a5a3e}));p.position.set(Math.cos(a)*4.3,7+1.3,-104+Math.sin(a)*4.3);W.add(p);});}
+  /* 象徴: 庭の池にたたずむ大きな白い鷺 */
+  {const hM=new T.MeshStandardMaterial({color:0xf2f0ea,roughness:.7}),gM=new T.MeshStandardMaterial({color:0xb8b8b4,roughness:.7}),yM=new T.MeshStandardMaterial({color:0xe0b850,roughness:.5}),dM=new T.MeshStandardMaterial({color:0x5a5a58,roughness:.6});
+    const her=new T.Group(),body=new T.Mesh(new T.SphereGeometry(1,24,18),hM);body.scale.set(.9,.95,1.7);body.position.y=3.2;body.rotation.x=-.25;her.add(body);
+    const wing=new T.Mesh(new T.SphereGeometry(1,20,14),gM);wing.scale.set(.95,.7,1.55);wing.position.set(0,3.35,-.15);wing.rotation.x=-.3;her.add(wing);
+    const neck=new T.Group();neck.position.set(0,3.6,1.2);her.add(neck);const nk=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(0,0,0),new T.Vector3(0,1.1,.5),new T.Vector3(0,1.6,-.2),new T.Vector3(0,2.4,.15)]),20,.22,10),hM);neck.add(nk);
+    const head=new T.Group();head.position.set(0,2.5,.2);neck.add(head);const hd=new T.Mesh(new T.SphereGeometry(.38,16,12),hM);hd.scale.set(.9,.9,1.3);head.add(hd);const bk=new T.Mesh(new T.ConeGeometry(.1,1.3,10),yM);bk.rotation.x=PI/2;bk.position.set(0,-.05,.95);head.add(bk);
+    [-1,1].forEach(sg=>{const e=new T.Mesh(new T.SphereGeometry(.07,8,6),yM);e.position.set(sg*.25,.08,.2);head.add(e);});
+    const legs=[-1,1].map(sg=>{const l=new T.Mesh(new T.CylinderGeometry(.06,.07,2.5,6),dM);l.position.set(sg*.35,1.25,0);her.add(l);return l;});
+    her.position.set(46,0,-72);her.rotation.y=-2.2;her.userData.pick='bird';W.add(her);
+    let st=0,tx=46,tz=-72;ups.push((t,dt)=>{st-=dt;neck.rotation.x=Math.sin(t*.35)*.12;head.rotation.y=Math.sin(t*.5)*.3;if(st<0){st=8+Math.random()*10;const a=Math.random()*6.28;tx=Math.max(30,Math.min(70,her.position.x+Math.cos(a)*6));tz=Math.max(-95,Math.min(-62,her.position.z+Math.sin(a)*6));}
+      const dx=tx-her.position.x,dz=tz-her.position.z,d=Math.hypot(dx,dz);if(d>.2){const sp=Math.min(d,dt*.6);her.position.x+=dx/d*sp;her.position.z+=dz/d*sp;her.rotation.y+=angD(Math.atan2(dx,dz),her.rotation.y)*Math.min(1,dt*2);legs.forEach((l,i)=>l.rotation.x=Math.sin(t*4+i*PI)*.3);}else legs.forEach(l=>l.rotation.x*=.9);});}
   return {kind:'green',fx:'fireflies',cam:[-20,4.2,0],look:[30,6,0],lookP:[30,8,-10],up:[0,120,-40],
     eye:()=>4.2,clamp:(x,z)=>{const ax=Math.abs(x),az=Math.abs(z),sx=x<0?-1:1;if(ax<34&&az<2.2&&ax>24)return [x,Math.max(-1.6,Math.min(1.6,z))];
       if(ax<29.5&&az<58){if(ax>25||az>53){const out=(ax>27.3||az>55.5);if(out){if(ax>=25&&ax<29.5&&az<58)x=sx*29.5;if(az>=53)z=(z<0?-1:1)*58;}else{x=Math.max(-25,Math.min(25,x));z=Math.max(-53,Math.min(53,z));}}const d=Math.hypot(x,z);if(d<10.5){if(d<.01){x=10.5;z=0;}else{const k=10.5/d;x*=k;z*=k;}}return [x,z];}
@@ -2999,6 +3010,9 @@ function wrapWalks(inf){const walks=world&&world.userData.walks;if(!walks||!walk
   inf.eye=(x,z)=>{for(const w of walks){if(onW(w,x,z))return w.y+w.eo;}for(const w of walks){const p=onP(w,x,z);if(p&&p.i>0)return p.y+w.eo;}return be(x,z);};
   const which=q=>walks.findIndex(w=>onW(w,q[0],q[1]));
   inf.way=(a,b)=>{const wa=which(a),wb=which(b);if(wa===wb)return bw?bw(a,b):null;const out=[];if(wa>=0)walks[wa].path.slice().reverse().forEach(p=>out.push([p[0],p[1]]));const mid=bw?bw(out.length?out[out.length-1]:a,wb>=0?walks[wb].path[0]:b):null;if(mid)out.push(...mid);if(wb>=0)walks[wb].path.forEach(p=>out.push([p[0],p[1]]));return out;};
+  if(inf.route&&inf.route.pts){const R=inf.route,fixed=R.fixed||(R.fixed=new Set());walks.forEach(w=>{let k=0,bd=1e9;R.pts.forEach((p,i)=>{const d=Math.hypot(p[0]-w.path[0][0],p[1]-w.path[0][1]);if(d<bd){bd=d;k=i;}});
+    const up=w.path.map(p=>[p[0],p[1]]),ex=up.concat(up.slice(0,-1).reverse());ex.forEach(p=>fixed.add(p));const topI=k+1+up.length-1;
+    R.pts.splice(k+1,0,...ex);(R.stops||[]).forEach(st=>{if(st.i>k)st.i+=ex.length;});const L=up[up.length-1],dx=L[0]-w.c[0],dz=L[1]-w.c[1],d=Math.hypot(dx,dz)||1;(R.stops=R.stops||[]).push({i:topI,look:[w.c[0]+dx/d*60,w.y+1,w.c[1]+dz/d*60],dur:8});});}
   inf.walks=walks;}
 function trailMesh(W,pts,gfn,w,col){const cu=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p[0],0,p[1]))),N=Math.max(20,Math.round(cu.getLength()/1.5)),pos=[],uv=[],idx=[];
   for(let i=0;i<=N;i++){const t=i/N,p=cu.getPointAt(t),tg=cu.getTangentAt(t),nx=tg.z,nz=-tg.x,ww=w*(.85+.15*Math.sin(i*.7));[-1,1].forEach(sg=>{const x=p.x+nx*ww*sg,z=p.z+nz*ww*sg;pos.push(x,gfn(x,z)+.06,z);uv.push(sg<0?0:1,t*N*.25);});if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
@@ -3262,7 +3276,7 @@ function routeAvoid(){if(!info.route||!world)return;const pts=info.route.pts,box
       {const k=kindOf(o),hw=Math.max(w,dd)/2;fp.push({x:(box.min.x+box.max.x)/2,z:(box.min.z+box.max.z)/2,r:hw+1.8,s:k==='tree'?Math.min(hw,.6)+.2:k==='house'||k==='tower'||k==='ruin'||k==='rock'||k==='lighthouse'||k==='station'?hw+.3:Math.min(hw,.8)+.2});}return;}
     if(d<5)o.children.forEach(c=>take(c,d+1));};
   world.children.forEach(c=>take(c,0));routeFP=fp;
-  pts.forEach(p=>{for(let it=0;it<5;it++){let moved=false;fp.forEach(f=>{const dx=p[0]-f.x,dz=p[1]-f.z,d=Math.hypot(dx,dz);if(d<f.r){const k=d<.01?1:f.r/d;const nx=d<.01?f.x+f.r:f.x+dx*k,nz=d<.01?f.z:f.z+dz*k;const c=info.clamp(nx,nz);p[0]=c[0];p[1]=c[1];moved=true;}});if(!moved)break;}});
+  const fixedP=info.route.fixed;pts.forEach(p=>{if(fixedP&&fixedP.has(p))return;for(let it=0;it<5;it++){let moved=false;fp.forEach(f=>{const dx=p[0]-f.x,dz=p[1]-f.z,d=Math.hypot(dx,dz);if(d<f.r){const k=d<.01?1:f.r/d;const nx=d<.01?f.x+f.r:f.x+dx*k,nz=d<.01?f.z:f.z+dz*k;const c=info.clamp(nx,nz);p[0]=c[0];p[1]=c[1];moved=true;}});if(!moved)break;}});
   if(typeof buildRouteCache==='function')buildRouteCache();}
 function addGate(){addStation();try{cutRailCorridor();clearRailCorridor();if(world&&world.userData.afterCorridor)world.userData.afterCorridor();routeAvoid();}catch(err){console.warn('rail corridor',err);}}
 /* ---- 旅 ---- */
