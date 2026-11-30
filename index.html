@@ -1440,6 +1440,21 @@ function buildDesert(seed){
     const mesaG=geoC('mesa',()=>latheY([[1,0],[.98,.3],[.9,.36],[.88,.7],[.78,.76],[.74,.96],[.6,1],[0,1]],28)),mesaM=new T.MeshStandardMaterial({color:0xb07a58,roughness:.95});
     const mesas=[];for(let i=0;i<12;i++){const a=i/12*6.28+R()*.3,d=rr(150,290),x=Math.cos(a)*d,z=-20+Math.sin(a)*d;mesas.push({x,y:dh(x,z)-2,z,s:rr(14,26),sy:rr(.5,.9),ry:R()*6});}
     scatterIM(W,mesaG,mesaM,mesas,{pick:'ruin'});}
+  /* 行き先: 階段の神殿と星読みの鏡、背に遺跡を乗せた大亀 */
+  {const cx=86,cz=-64,gy=dh(cx,cz),stM=new T.MeshStandardMaterial({color:0xc8a07a,roughness:.95,map:(groundTex('rock',[3,2])||{}).map});
+    [[24,3],[18,6],[12,9.2]].forEach(([w,h])=>{const b=new T.Mesh(rbox(w,h,w,.4),stM);b.position.set(cx,gy-1.5+h/2,cz);b.castShadow=b.receiveShadow=true;b.userData.pick='ruin';W.add(b);});
+    const lensM=new T.MeshStandardMaterial({color:0xcfe8ff,emissive:0x7ab0ff,emissiveIntensity:.25,transparent:true,opacity:.55,roughness:.1,metalness:.2}),lens=new T.Group();
+    const ring=new T.Mesh(new T.TorusGeometry(2.4,.16,10,48),new T.MeshStandardMaterial({color:0xc8a050,metalness:.7,roughness:.35}));lens.add(ring);const gl=new T.Mesh(new T.CircleGeometry(2.3,40),lensM);lens.add(gl);
+    lens.position.set(cx,gy+9.4+3.2,cz-2.5);lens.rotation.x=-.35;lens.userData.pick='crystal';W.add(lens);let lensK=0;
+    lookout(W,{c:[cx,cz],gfn:dh,h:9.4,r:5,kind:'straight',dir:Math.atan2(0-cx,40-cz),eo:6.5,mat:stM,onTop:()=>{lensK=1;sayG('星読みの鏡が光りました');sfx('sparkle');}});
+    const tor=new T.Group(),shM=new T.MeshStandardMaterial({color:0x8a7a5a,roughness:.8}),skM=new T.MeshStandardMaterial({color:0xb8a080,roughness:.9});
+    const shell=new T.Mesh(new T.SphereGeometry(6,32,16,0,PI*2,0,PI/2),shM);shell.scale.set(1,.7,1.25);shell.position.y=2.2;tor.add(shell);
+    [0,1,2].forEach(i=>{const rg=new T.Mesh(new T.TorusGeometry(6-i*1.7,.12,6,40),skM);rg.rotation.x=PI/2;rg.scale.set(1,1.25,1);rg.position.y=2.4+i*1.4;tor.add(rg);});
+    const legs=[];[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const l=new T.Mesh(new T.CylinderGeometry(.9,1.1,3,12),skM);l.position.set(a*3.8,1.4,b*4.5);tor.add(l);legs.push(l);});
+    const hd=new T.Mesh(new T.SphereGeometry(1.4,20,14),skM);hd.scale.set(.9,.8,1.3);hd.position.set(0,2.6,8.4);tor.add(hd);
+    const hut=new T.Mesh(rbox(3,3.4,3,.3),stM);hut.position.set(0,7.2,0);tor.add(hut);const dome=new T.Mesh(new T.SphereGeometry(1.8,20,10,0,PI*2,0,PI/2),new T.MeshStandardMaterial({color:0xd8b070,roughness:.6}));dome.position.y=8.9;tor.add(dome);
+    tor.userData.pick='beast';W.add(tor);
+    ups.push((t,dt)=>{lensK=Math.max(0,lensK-dt*.08);lensM.emissiveIntensity=.25+lensK*2.2+(tod<6||tod>18.5?.5:0);const a=t*.012,R0=150;tor.position.set(Math.cos(a)*R0,0,10+Math.sin(a)*R0);tor.position.y=dh(tor.position.x,tor.position.z)-.3;tor.rotation.y=-a;legs.forEach((l,i)=>{l.rotation.x=Math.sin(t*1.2+i*PI/2)*.25;});hd.rotation.y=Math.sin(t*.3)*.3;});}
   return {kind:'desert',fx:'sand',cam:[0,7,40],look:[0,22,-120],lookP:[planet.position.x*.25,26,-120],up:[0,150,-200],
     eye:(x,z)=>dh(x,z)+6.5,clamp:(x,z)=>{const dx=x,dz=z-10,d=Math.hypot(dx,dz),m=Math.min(1,330/d);return [dx*m,10+dz*m];},
     route:{pts:widen([[0,42],[40,34],[78,14],[96,-30],[70,-72],[20,-92],[-36,-80],[-80,-46],[-92,6],[-66,46],[-30,52]],0,10,2.3),
@@ -1618,6 +1633,16 @@ function buildReef(seed){
     ups.forEach(f=>f(t,dt));};
   sky.userData.sky=true;fish.userData.pick='fish';big.userData.pick='whale';bigDome.userData.pick='tower';
   W.traverse(o=>{if(o.material===kelpM)o.userData.nopick=true;});
+  /* 行き先: 砂に沈んだ帆船と、光る宝箱 */
+  {const sx=-96,sz=-58,gy=fh(sx,sz),wood=new T.MeshStandardMaterial({color:0x6a5240,roughness:.95}),wood2=new T.MeshStandardMaterial({color:0x8a6a4e,roughness:.9}),ship=new T.Group();
+    const hull=new T.Mesh(latheY([[0,0],[1.1,.06],[1.7,.2],[1.95,.45],[1.85,.7],[1.3,.9],[0,1]],24),wood);hull.scale.set(4.2,26,3.4);hull.rotation.x=PI/2;hull.position.set(0,0,-13);ship.add(hull);
+    const deck=new T.Mesh(rbox(12.4,.5,22,.2),wood2);deck.position.y=5.6;ship.add(deck);const cab=new T.Mesh(rbox(7,3,6,.3),wood2);cab.position.set(0,7.8,-7);ship.add(cab);
+    [[0,4,16],[0,-3,11]].forEach(([x,z,h],i)=>{const m=new T.Mesh(new T.CylinderGeometry(.35,.45,h,10),wood);m.position.set(x,5.8+h/2,z);m.rotation.z=i?.5:.08;ship.add(m);const yd=new T.Mesh(new T.CylinderGeometry(.18,.18,8,8),wood);yd.rotation.z=PI/2;yd.position.set(0,5.8+h*.75,z);if(!i)ship.add(yd);});
+    const chest=new T.Group(),cb=new T.Mesh(rbox(1.6,1,1.1,.12),new T.MeshStandardMaterial({color:0x7a5236,roughness:.8})),lid=new T.Mesh(new T.CylinderGeometry(.55,.55,1.6,16,1,false,0,PI),new T.MeshStandardMaterial({color:0x8a6040,roughness:.8}));lid.rotation.z=PI/2;lid.position.y=.5;chest.add(cb,lid);
+    const band=new T.Mesh(new T.TorusGeometry(.56,.06,6,20,PI),new T.MeshStandardMaterial({color:0xc8a050,metalness:.7,roughness:.35}));band.rotation.y=PI/2;band.position.y=.5;chest.add(band);
+    const shine=glow(0xffd890,6,.0);shine.position.y=1.2;chest.add(shine);chest.position.set(1.5,6.4,4);ship.add(chest);
+    ship.position.set(sx,gy-1.2,sz);ship.rotation.set(.06,.7,-.14);ship.traverse(o=>{if(o.isMesh){o.castShadow=true;}});ship.userData.pick='ruin';W.add(ship);
+    let found=false,sh=0;ups.push((t,dt)=>{const d=camera.position.distanceTo(ship.position);if(d<26&&!found){found=true;sh=1;sayG('沈んだ船の宝箱が光りました');sfx('sparkle');}if(d>60)found=false;sh=Math.max(0,sh-dt*.06);lid.rotation.x=-sh*.9;shine.material.opacity=.15+sh*.9;});}
   {const LP=lightPattern(W,{tex:causticTex(),mode:'add',scale:.045,color:[.6,.95,.9],str:.5,near:30,far:110});ups.push(t=>{LP.uLpT.value=t;LP.uLpK.value=surfM.uniforms.lk.value;});}
   return {kind:'reef',fx:'bubbles',cam:[0,10,30],look:[0,14,-80],lookP:[0,16,-80],up:[0,120,-60],
     eye:(x,z)=>fh(x,z)+10,clamp:(x,z)=>[Math.max(-200,Math.min(200,x)),Math.max(-150,Math.min(230,z))],
@@ -1757,6 +1782,14 @@ function buildSnow(seed){
     const sw=new T.MeshStandardMaterial({color:0xf6f8fc,roughness:.8}),scarf=new T.MeshStandardMaterial({color:0xb04a3a,roughness:.8}),nose=new T.MeshStandardMaterial({color:0xe08a3a,roughness:.6});
     [[18,-4],[-26,-6],[34,-58]].forEach(([x,z])=>{const g=new T.Group();g.position.set(x,gh(x,z),z);g.rotation.y=R()*1-.5;[[1,1],[.72,2.4],[.5,3.4]].forEach(([r,y])=>{const b=new T.Mesh(geoC('snb'+r,()=>new T.SphereGeometry(r,20,14)),sw);b.position.y=y;g.add(b);});
       const sc=new T.Mesh(new T.TorusGeometry(.5,.12,8,20),scarf);sc.rotation.x=PI/2;sc.position.y=3.0;g.add(sc);const n=new T.Mesh(new T.ConeGeometry(.08,.5,10),nose);n.rotation.x=PI/2;n.position.set(0,3.42,.6);g.add(n);W.add(g);});}
+  /* 行き先: 丘の鐘楼 */
+  {const cx=-78,cz=-96,gy=gh(cx,cz),stM=new T.MeshStandardMaterial({color:0xb8b2a8,roughness:.95,map:(groundTex('rock',[2,3])||{}).map});
+    const core=new T.Mesh(new T.CylinderGeometry(2.6,3,14,24),stM);core.position.set(cx,gy+7,cz);core.castShadow=true;core.userData.pick='tower';W.add(core);
+    const roofM=new T.MeshStandardMaterial({color:0xf2f4f8,roughness:.8});[0,1,2,3].forEach(i=>{const a=i/4*PI*2+PI/4,p=new T.Mesh(new T.CylinderGeometry(.18,.2,4,8),stM);p.position.set(cx+Math.cos(a)*4.6,gy+11+2,cz+Math.sin(a)*4.6);W.add(p);});
+    const rf=new T.Mesh(new T.ConeGeometry(6.4,3.4,4),roofM);rf.rotation.y=PI/4;rf.position.set(cx,gy+16.6,cz);W.add(rf);
+    const bell=new T.Mesh(latheY([[0,1.6],[.35,1.55],[.6,1.2],[.75,.5],[1,.05],[1.05,0]],20),new T.MeshStandardMaterial({color:0xc8a050,metalness:.7,roughness:.35}));bell.scale.setScalar(1.2);const bp=new T.Group();bp.position.set(cx,gy+14.6,cz);bell.position.y=-1.9;bp.add(bell);W.add(bp);bp.userData.pick='bell';
+    let sw=0;ups.push((t,dt)=>{sw=Math.max(0,sw-dt*.12);bp.rotation.z=Math.sin(t*2.4)*.35*sw;});
+    lookout(W,{c:[cx,cz],gfn:gh,h:11,r:5.2,kind:'spiral',core:3,turns:.92,a0:Math.atan2(22-cz,0-cx),eo:4.2,onTop:()=>{sw=1;touchSound('bell',bp.position,.5);sayG('丘の鐘が鳴りました');}});}
   return {kind:'snow',fx:'snow',cam:[0,4.4,22],look:[0,6,-40],lookP:[-6,8,-40],up:[0,150,-160],
     eye:(x,z)=>gh(x,z)+4.2+(Math.abs(z+23.5)<3&&Math.abs(x)<40?1.1:0),clamp:(x,z)=>{const d=Math.hypot(x,z),m=Math.min(1,260/d);return [x*m,z*m];},
     route:{pts:widen([[0,22],[36,20],[72,10],[96,-20],[80,-56],[40,-70],[60,-36],[70,-8],[30,2],[-30,8],[-70,20],[-96,44],[-60,66],[-20,50]],0,0,2.2),stops:[{i:4,look:[-26,8,-12]},{i:3,look:[train.position.x,3,-30]},{i:2,look:[tpx,12,tpz]},{i:6,look:[lake.x,0,lake.z]}]},
@@ -1958,6 +1991,19 @@ function buildForest(seed){
     const logM=new T.MeshStandardMaterial({vertexColors:true,roughness:.95}),logG=geoC('flog',()=>{const g=new T.CylinderGeometry(.55,.65,7,16,6);const pa=g.attributes.position,col=[],A=new T.Color(0x5a4636),B=new T.Color(0x5f8a4e),C=new T.Color();for(let k=0;k<pa.count;k++){const x=pa.getX(k),z=pa.getZ(k),up=Math.max(0,z/.6);C.copy(A).lerp(B,Math.min(1,up*1.3));col.push(C.r,C.g,C.b);}g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.rotateX(PI/2);g.rotateY(PI/2);return g;});
     scatterIM(W,logG,logM,ringPts(R,9,0,-20,18,120,av).map(([x,z])=>({x,y:fh(x,z)+.35,z,s:rr(.8,1.3),ry:R()*6})),{pick:'tree'});}
   {const LP=lightPattern(W,{tex:dappleTex(),mode:'mul',scale:.035,str:.55,near:25,far:90}),ss=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k);};ups.push(t=>{LP.uLpT.value=t*.25;LP.uLpK.value=ss(6,8,tod)*(1-ss(16.5,18.5,tod));});}
+  /* 行き先: 大樹の見晴らし台と、枝にとまる大きな梟 */
+  {const cx=-58,cz=-72,gy=fh(cx,cz),bark=new T.MeshStandardMaterial({color:0x5e4836,roughness:.95,map:(groundTex('bark',[1,4])||{}).map});
+    const tr=new T.Mesh(latheY([[3.9,0],[3.3,.04],[3.1,.15],[2.9,.6],[2.7,1]],28),bark);tr.scale.set(1,30,1);tr.position.set(cx,gy-.3,cz);tr.castShadow=true;tr.userData.pick='tower';W.add(tr);
+    const cr=new T.Mesh(roundTreeGeo(),new T.MeshStandardMaterial({vertexColors:true,color:0x9ac2b2,roughness:.9}));cr.scale.setScalar(26);cr.position.set(cx,gy+20,cz);cr.userData.pick='tree';W.add(cr);
+    const owl=new T.Group(),fM=new T.MeshStandardMaterial({color:0xb89a78,roughness:.9}),fM2=new T.MeshStandardMaterial({color:0xe8dcc4,roughness:.9}),eyeM=new T.MeshStandardMaterial({color:0xf2c060,emissive:0xd89a30,emissiveIntensity:.6,roughness:.3});
+    const body=new T.Mesh(new T.SphereGeometry(1,24,18),fM);body.scale.set(1.1,1.45,1);owl.add(body);const belly=new T.Mesh(new T.SphereGeometry(.8,20,14),fM2);belly.scale.set(1,1.3,.6);belly.position.set(0,-.1,.55);owl.add(belly);
+    const head=new T.Group();head.position.y=1.65;owl.add(head);const hd=new T.Mesh(new T.SphereGeometry(.9,24,18),fM);hd.scale.set(1.15,.95,1);head.add(hd);const face=new T.Mesh(new T.SphereGeometry(.7,20,14),fM2);face.scale.set(1.2,.9,.4);face.position.z=.62;head.add(face);
+    const eyes=[-1,1].map(sg=>{const e=new T.Mesh(new T.SphereGeometry(.2,16,12),eyeM);e.position.set(sg*.33,.08,.82);head.add(e);return e;});[-1,1].forEach(sg=>{const t=new T.Mesh(new T.ConeGeometry(.16,.5,10),fM);t.position.set(sg*.62,.8,0);t.rotation.z=-sg*.35;head.add(t);});
+    const bk=new T.Mesh(new T.ConeGeometry(.1,.3,8),new T.MeshStandardMaterial({color:0xc8a050}));bk.rotation.x=PI/2+.4;bk.position.set(0,-.1,.95);head.add(bk);
+    const br=new T.Mesh(new T.CylinderGeometry(.25,.4,8,10),bark);br.rotation.z=PI/2;br.position.set(cx+4.5,gy+15,cz);W.add(br);owl.position.set(cx+5.5,gy+16.6,cz);owl.scale.setScalar(1.1);owl.userData.pick='beast';W.add(owl);
+    let blink=0,look=0;ups.push((t,dt)=>{const c=camera.position,tg=Math.atan2(c.x-owl.position.x,c.z-owl.position.z);look+=(tg-look)*Math.min(1,dt*.8);head.rotation.y=Math.max(-1.6,Math.min(1.6,look));blink-=dt;const sc=blink<.15&&blink>0?.15:1;eyes.forEach(e=>e.scale.y=sc);if(blink<-3-Math.random()*4)blink=.3;});
+    lookout(W,{c:[cx,cz],gfn:fh,h:12,r:7,kind:'spiral',core:3.2,turns:.92,a0:Math.atan2(22-cz,0-cx),eo:4.2,onTop:()=>{sayG('大きな梟がこちらを見ました');sfx('call');}});
+    lampPost(W,cx+5,gy+12,cz+3,0xffc890,null,2.4);}
   return {kind:'forest',fx:'fireflies',cam:[0,4.2,22],look:[0,6,-40],lookP:[0,7,-40],up:[0,140,-30],
     eye:(x,z)=>fh(x,z)+4.2,clamp:(x,z)=>{const dz=z+20,d=Math.hypot(x,dz),m=Math.min(1,190/d);return [x*m,-20+dz*m];},
     route:{pts:pathPts.concat(widen([[-8,30],[26,38],[56,20],[66,-20],[50,-60],[10,-84],[-40,-76],[-66,-40],[-60,4],[-34,26]],0,-20,2.2).slice(1)),stops:[{i:2,look:[40,1,-12]},{i:4,look:[0,60,-20],dur:6},{i:6,look:[snail.position.x,3,snail.position.z]},{i:0,look:[0,2,-20]}]},
@@ -2037,6 +2083,15 @@ function buildMirror(seed){
     for(let i=0;i<8;i++){const a=i/8*6.28,c=new T.Mesh(geoC('gzc',()=>latheY([[.3,0],[.3,.2],[.2,.3],[.18,4.6],[.28,4.8],[.28,5]],10)),cream);c.position.set(Math.cos(a)*4,0,Math.sin(a)*4);gz.add(c);}
     const dome=new T.Mesh(new T.SphereGeometry(4.6,24,12,0,PI*2,0,PI/2),cream);dome.position.y=5;dome.scale.y=.6;gz.add(dome);const base=new T.Mesh(new T.CylinderGeometry(5,5.3,.4,32),cream);base.position.y=.2;gz.add(base);
     const fin=new T.Mesh(new T.SphereGeometry(.35,12,8),new T.MeshStandardMaterial({color:0xc8a050,metalness:.6,roughness:.4}));fin.position.y=7.9;gz.add(fin);gz.userData.pick='tower';W.add(gz);}
+  /* 行き先: 水鏡の螺旋の見晴らし台と、空を渡る大きなくらげ */
+  {const cx=72,cz=-112,cM=new T.MeshStandardMaterial({color:0xf2ece2,roughness:.6});const core=new T.Mesh(new T.CylinderGeometry(1.1,1.3,17,20),cM);core.position.set(cx,8.5,cz);core.userData.pick='tower';W.add(core);
+    lookout(W,{c:[cx,cz],gfn:()=>0,h:15,r:6,kind:'spiral',core:1.3,turns:.92,a0:Math.atan2(20-cz,0-cx),eo:3.6,mat:cM,onTop:()=>{sayG('水鏡に空がふたつ映っています');sfx('aurora');}});
+    lampPost(W,cx+2.6,15,cz,0xffd0a0,null,2.2);
+    const jf=new T.Group(),jm=new T.MeshStandardMaterial({color:0xd8c8f0,emissive:0x9a80d0,emissiveIntensity:.35,transparent:true,opacity:.55,roughness:.2,side:T.DoubleSide,depthWrite:false});
+    const bellG=latheY([[0,1],[.45,.96],[.8,.78],[.98,.45],[1.02,.12],[.9,0]],32),bl=new T.Mesh(bellG,jm);bl.scale.set(14,9,14);jf.add(bl);
+    const ribs=[];for(let i=0;i<8;i++){const a=i/8*PI*2,pts=[];for(let k=0;k<=10;k++)pts.push(new T.Vector3(Math.cos(a)*9,-k*3,Math.sin(a)*9));const tb=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),20,.35,6),jm);jf.add(tb);ribs.push(tb);}
+    jf.position.set(-120,70,-160);jf.userData.pick='lantern';W.add(jf);
+    ups.push((t)=>{const a=t*.01;jf.position.set(Math.cos(a)*170,62+Math.sin(t*.25)*4,-80+Math.sin(a)*150);bl.scale.y=9*(1+Math.sin(t*.8)*.06);ribs.forEach((r,i)=>{r.rotation.x=Math.sin(t*.6+i)*.06;r.rotation.z=Math.cos(t*.5+i)*.06;});jm.emissiveIntensity=.35+(tod<6||tod>18.5?.5:0);});}
   return {kind:'mirror',fx:'aura',cam:[0,3.6,20],look:[0,5,-80],lookP:[-6,8,-80],up:[0,150,-200],
     eye:()=>3.6,clamp:(x,z)=>{const d=Math.hypot(x,z),m=Math.min(1,340/d);return [x*m,z*m];},
     route:{pts:widen([[0,20],[40,8],[80,-20],[100,-70],[70,-110],[20,-120],[-30,-100],[-70,-60],[-100,-10],[-90,50],[-50,80],[-10,60]],0,0,2.3),stops:[{i:2,look:[wt.position.x,6,wt.position.z]},{i:4,look:[-26,8,-180]},{i:5,look:[-260,110,-1000],dur:8},{i:0,look:[0,2,300],dur:6}]},
@@ -2204,6 +2259,10 @@ function buildGreen(seed){
     if(flash>0){SK.mat.uniforms.hor.value.lerp(new T.Color(.9,.95,1),flash*.6);SK.mat.uniforms.zen.value.lerp(new T.Color(.8,.9,1),flash*.6);}ups.forEach(f=>f(t,dt));};
   /* 硝子と水面の映り込み: 一度だけ周囲を撮って環境マップにする */
   try{const crt=new T.WebGLCubeRenderTarget(128,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),cc=new T.CubeCamera(1,400,crt);cc.position.set(0,6,0);W.add(cc);crt.texture.colorSpace=T.SRGBColorSpace;tick(0,.016,0);cc.update(renderer,scene);W.remove(cc);glassM.envMap=crt.texture;glassM.envMapIntensity=.9;glassM.metalness=.35;glassM.needsUpdate=true;pond.material.envMap=crt.texture;pond.material.envMapIntensity=1.1;pond.material.needsUpdate=true;}catch(err){console.warn('envmap',err);}
+  /* 行き先: 庭の見晴らし台 */
+  {lookout(W,{c:[0,-104],gfn:()=>0,h:7,r:5,kind:'straight',dir:0,eo:4.2,onTop:()=>{sayG('温室の屋根が見渡せます');sfx('bloom');}});
+    [0,1,2,3].forEach(i=>{const a=i/4*PI*2+PI/4,p=new T.Mesh(new T.CylinderGeometry(.22,.26,7,10),new T.MeshStandardMaterial({color:0x7a5a3e,roughness:.9}));p.position.set(Math.cos(a)*3.8,3.5,-104+Math.sin(a)*3.8);p.userData.pick='tower';W.add(p);});
+    const roof=new T.Mesh(new T.ConeGeometry(6,2.6,8),new T.MeshStandardMaterial({color:0x6a8a5a,roughness:.8}));roof.position.set(0,7+2.6+1.3,-104);W.add(roof);[0,1,2,3].forEach(i=>{const a=i/4*PI*2+PI/4,p=new T.Mesh(new T.CylinderGeometry(.12,.12,2.6,8),new T.MeshStandardMaterial({color:0x7a5a3e}));p.position.set(Math.cos(a)*4.3,7+1.3,-104+Math.sin(a)*4.3);W.add(p);});}
   return {kind:'green',fx:'fireflies',cam:[-20,4.2,0],look:[30,6,0],lookP:[30,8,-10],up:[0,120,-40],
     eye:()=>4.2,clamp:(x,z)=>{const ax=Math.abs(x),az=Math.abs(z),sx=x<0?-1:1;if(ax<34&&az<2.2&&ax>24)return [x,Math.max(-1.6,Math.min(1.6,z))];
       if(ax<29.5&&az<58){if(ax>25||az>53){const out=(ax>27.3||az>55.5);if(out){if(ax>=25&&ax<29.5&&az<58)x=sx*29.5;if(az>=53)z=(z<0?-1:1)*58;}else{x=Math.max(-25,Math.min(25,x));z=Math.max(-53,Math.min(53,z));}}const d=Math.hypot(x,z);if(d<10.5){if(d<.01){x=10.5;z=0;}else{const k=10.5/d;x*=k;z*=k;}}return [x,z];}
@@ -2218,7 +2277,7 @@ const EMBLEM={harbor:'<path d="M12 4v15M8 8h8M5 13a7 6 0 0 0 14 0"/><circle cx="
   sky:'<path d="M6 17h11a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 6 17z"/><path d="M9 21h6"/>',forest:'<path d="M4 12a8 6 0 0 1 16 0z"/><path d="M10 12v8h4v-8"/>',
   mirror:'<circle cx="12" cy="7" r="3"/><path d="M3 12h18"/><circle cx="12" cy="17" r="3" opacity=".45"/>',green:'<path d="M4 20V11a8 7 0 0 1 16 0v9z"/><path d="M12 4v16M4 14h16"/>'};
 function build(kind,seed){{const k=document.getElementById('kind');k.innerHTML='<svg class="emb" viewBox="0 0 24 24" aria-hidden="true">'+(EMBLEM[kind]||'')+'</svg>';k.appendChild(document.createTextNode(KIND_NAME[kind]||'港町'));}document.body.dataset.w=kind;
-  const nm=document.getElementById('name');nm.classList.remove('arrive');void nm.offsetWidth;nm.classList.add('arrive');const B={desert:buildDesert,reef:buildReef,snow:buildSnow,sky:buildSky,forest:buildForest,mirror:buildMirror,green:buildGreen}[kind]||buildHarbor;return B(seed);}
+  const nm=document.getElementById('name');nm.classList.remove('arrive');void nm.offsetWidth;nm.classList.add('arrive');const B={desert:buildDesert,reef:buildReef,snow:buildSnow,sky:buildSky,forest:buildForest,mirror:buildMirror,green:buildGreen}[kind]||buildHarbor;const inf=B(seed);wrapWalks(inf);return inf;}
 function clearWorld(){lpCleanup.forEach(f=>f());lpCleanup.length=0;if(!world)return;scene.remove(world);world.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{['map','emissiveMap','bumpMap','alphaMap','envMap','roughnessMap'].forEach(k=>{if(x[k]&&x[k]!==glowTex&&x[k].dispose)x[k].dispose();});if(x.uniforms&&x.uniforms.map)x.uniforms.map.value.dispose();x.dispose();});});world=null;}
 
 /* ---------- 音: 五音音階を土台に、時々だけ存在しない音程（3倍音を13等分した音）が混ざる自動演奏 ---------- */
@@ -2415,7 +2474,7 @@ const _dn=new T.Raycaster(),_dv=new T.Vector3(0,-1,0),_o3=new T.Vector3(),NOBLOC
 const BLOCKK={house:1,tower:1,ruin:1,rock:1,lighthouse:1,gate:1};
 function pathCut(st,pts){const objs=pickables.filter(o=>{let x=o,k=null;while(x&&!k){k=x.userData.pick||null;x=x.parent;}if(!BLOCKK[k])return false;for(let y=o;y;y=y.parent)if(!y.visible)return false;return true;});
   const bad=(x,z)=>{const e=info.eye(x,z),fl=e-2.1;_o3.set(x,e-.1,z);_dn.set(_o3,_dv);_dn.far=e-.1-(fl+.55);const h=_dn.intersectObjects(objs,false);for(const r of h){if(r.object.isInstancedMesh&&r.instanceId!=null){r.object.getMatrixAt(r.instanceId,_pm);if(_pm.elements[0]===0&&_pm.elements[5]===0)continue;}return true;}return info.eyeMin&&e<info.eyeMin;};
-  const firstBad=(a,b,skip)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.min(90,Math.ceil(L/1.2));for(let i=1;i<=n;i++){if(i*L/n<=skip)continue;const k=i/n;if(bad(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k))return {k,n,L};}return null;};
+  const firstBad=(a,b,skip)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.min(90,Math.ceil(L/1.2));let pe=info.eye(a[0],a[1]);for(let i=1;i<=n;i++){{const k=i/n,e2=info.eye(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k);const j=Math.abs(e2-pe)>1.6;pe=e2;if(j&&i*L/n>skip)return {k,n,L};}if(i*L/n<=skip)continue;const k=i/n;if(bad(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k))return {k,n,L};}return null;};
   const okP=q=>{const c=info.clamp(q[0],q[1]);return Math.hypot(c[0]-q[0],c[1]-q[1])<.3&&!bad(q[0],q[1]);};
   const out=[],todo=pts.slice();let a=st,first=true,det=0;
   while(todo.length){const b=todo[0],fb=firstBad(a,b,first?1.6:0);
@@ -2466,7 +2525,7 @@ function freeStep(dt){const W=walker;let f=(mv.f?1:0)-(mv.b?1:0),tr=(mv.r?1:0)-(
   W.vt=(W.vt||0)+(tr*.62-(W.vt||0))*Math.min(1,dt*4);W.az-=W.vt*dt;const vaz=W.az-yaw;W.tAz=W.az;W.tEl=-.03;
   const want=f*(mv.fast?6.2:3.4);W.v+=(want-W.v)*Math.min(1,dt*(f?2.2:3.5));if(!f&&Math.abs(W.vt)>.01){W.car.y=info.eye(W.car.x,W.car.z);}if(Math.abs(W.v)<.01&&!f)return;
   /* 行けるかどうか: 範囲の外へ出る一歩は止める（横へ滑らせて試す）。離れた所へ飛ばすことはしない */
-  const off=(x,z)=>{const q=info.clamp(x,z);return Math.hypot(q[0]-x,q[1]-z);},cur=off(W.car.x,W.car.z),eyC=info.eye(W.car.x,W.car.z),ok=(x,z)=>{const o=off(x,z);if(info.eyeMin&&info.eye(x,z)<info.eyeMin&&info.eye(x,z)<eyC-.01)return false;if(routeFP)for(const f of routeFP){const R_=f.s!=null?f.s:f.r-1.3;if(R_<.3)continue;const dn=Math.hypot(x-f.x,z-f.z);if(dn<R_&&dn<Math.hypot(W.car.x-f.x,W.car.z-f.z)-.001)return false;}return o<.03||o<=cur+.001;};
+  const off=(x,z)=>{const q=info.clamp(x,z);return Math.hypot(q[0]-x,q[1]-z);},cur=off(W.car.x,W.car.z),eyC=info.eye(W.car.x,W.car.z),ok=(x,z)=>{const o=off(x,z);if(Math.abs(info.eye(x,z)-eyC)>1.3)return false;if(info.eyeMin&&info.eye(x,z)<info.eyeMin&&info.eye(x,z)<eyC-.01)return false;if(routeFP)for(const f of routeFP){const R_=f.s!=null?f.s:f.r-1.3;if(R_<.3)continue;const dn=Math.hypot(x-f.x,z-f.z);if(dn<R_&&dn<Math.hypot(W.car.x-f.x,W.car.z-f.z)-.001)return false;}return o<.03||o<=cur+.001;};
   const nx=W.car.x+Math.sin(vaz)*W.v*dt,nz=W.car.z+Math.cos(vaz)*W.v*dt;let c=null;
   if(ok(nx,nz))c=[nx,nz];else if(ok(nx,W.car.z))c=[nx,W.car.z];else if(ok(W.car.x,nz))c=[W.car.x,nz];
   if(!c){W.v*=.3;edgeT+=dt;if(edgeT>.25){edgeT=-3;toast('ここから先へは行けません');}return;}else if(edgeT>0)edgeT=0;
@@ -2498,7 +2557,8 @@ function walkerUpdate(dt,t){const W=walker;
     else if(d<.12){W.v=0;if(W.mode==='home'){W.car.copy(g);const fa=frontAngles();W.tAz=fa[0];W.tEl=fa[1];W.mode='idle';}else{W.mode='arrived';W.arrT=0;W.arrAz=W.az;if(!traveling&&((info.station&&W.car.distanceTo(info.station.board)<6)||(lightsG&&lightsG.children.some(g=>W.car.distanceTo(g.userData.gatePos)<5))))showGateChip();}}
     else{const s=Math.min(d,Math.max(.02,W.v)*dt);W.car.x+=dx/d*s;W.car.z+=dz/d*s;W.car.y=info.eye(W.car.x,W.car.z);W.dist+=s;growAdd(s);stepSound();}}
   else if(W.mode==='arrived'){W.arrT+=dt;const k=Math.max(0,1-W.arrT/10);W.tAz=W.arrAz+Math.sin(W.arrT*.6)*.9*k;W.tEl=.03;if(W.arrT>10)W.mode='idle';}
-  W.pos.lerp(W.car,Math.min(1,dt*3));if(!traveling){W.pos.y+=(W.car.y-W.pos.y)*Math.min(1,dt*5);const fy=info.eye(W.pos.x,W.pos.z)-.4;if(W.pos.y<fy)W.pos.y=fy;}{const tr=(W.mode==='goto'||W.mode==='home')?1.8:.8;W.az+=angD(W.tAz,W.az)*Math.min(1,dt*tr);W.el+=(W.tEl-W.el)*Math.min(1,dt*.8);}}
+  W.pos.lerp(W.car,Math.min(1,dt*3));if(!traveling){W.pos.y+=(W.car.y-W.pos.y)*Math.min(1,dt*5);const fy=info.eye(W.pos.x,W.pos.z)-.4;if(W.pos.y<fy)W.pos.y=fy;}if(info.walks)info.walks.forEach(w=>{const inn=Math.hypot(W.car.x-w.c[0],W.car.z-w.c[1])<=w.r&&W.car.y>w.y+1;if(inn&&!w.inside&&w.onTop){try{w.onTop();}catch(e){}}w.inside=inn;});
+  {const tr=(W.mode==='goto'||W.mode==='home')?1.8:.8;W.az+=angD(W.tAz,W.az)*Math.min(1,dt*tr);W.el+=(W.tEl-W.el)*Math.min(1,dt*.8);}}
 
 /* ---- 指の操作の振り分け ---- */
 let ptr=null,lastTap={t:0,x:0,y:0};
@@ -2920,6 +2980,26 @@ function fernGeo(){return geoC('fern',()=>{const parts=[],N=7;for(let i=0;i<N;i+
 function scatterIM(W,geo,mat,pts,opt){const im=new T.InstancedMesh(geo,mat,Math.max(1,pts.length)),o=new T.Object3D();im.count=pts.length;
   pts.forEach((p,i)=>{o.position.set(p.x,p.y,p.z);o.rotation.set(p.rx||0,p.ry||0,p.rz||0);const sc=p.s||1;o.scale.set(sc*(p.sx||1),sc*(p.sy||1),sc*(p.sz||1));o.updateMatrix();im.setMatrixAt(i,o.matrix);});
   im.frustumCulled=false;im.castShadow=!!(opt&&opt.cast);im.receiveShadow=true;if(opt&&opt.pick)im.userData.pick=opt.pick;W.add(im);return im;}
+/* 上って行ける見晴らし台: 螺旋か直線の階段と、上の床。目の高さと道筋は build のあとに差し込む */
+function lookout(W,o){const g=o.gfn,[cx,cz]=o.c,gy=g(cx,cz),top=gy+o.h,R=o.r||5.5,wood=o.mat||new T.MeshStandardMaterial({color:0x8a6a4a,roughness:.9}),path=[],pl=[];
+  if(o.kind==='spiral'){const rr=R+1.3,T0=o.a0||0,turns=o.turns||1.25,N=Math.max(24,Math.round(o.h*3.2));for(let i=0;i<=N;i++){const t=i/N,a=T0+t*turns*PI*2,x=cx+Math.cos(a)*rr,z=cz+Math.sin(a)*rr,y=t<.02?g(x,z):gy+o.h*t;path.push([x,z,y]);pl.push({x,y:y-.06,z,ry:-a});}
+    const x0=cx+Math.cos(T0)*(rr+4),z0=cz+Math.sin(T0)*(rr+4);path.unshift([x0,z0,g(x0,z0)]);
+    scatterIM(W,geoC('lkStep',()=>rbox(2.4,.14,.8,.05)),wood,pl,{pick:'ground'});
+    const posts=[];for(let i=0;i<pl.length;i+=3){const p=pl[i],a=-p.ry;posts.push({x:cx+Math.cos(a)*(rr+1.25),y:p.y+.6,z:cz+Math.sin(a)*(rr+1.25)});}scatterIM(W,geoC('lkPost',()=>new T.CylinderGeometry(.06,.07,1.2,6)),wood,posts);}
+  else{const d=o.dir||0,ux=Math.sin(d),uz=Math.cos(d),L=o.h*1.7,ex=cx+ux*(R-.3),ez=cz+uz*(R-.3),sx=ex+ux*L,sz=ez+uz*L,N=Math.round(L/.6);
+    for(let i=0;i<=N;i++){const t=i/N,x=sx+(ex-sx)*t,z=sz+(ez-sz)*t,y=g(sx,sz)+(top-g(sx,sz))*t;path.push([x,z,y]);pl.push({x,y:y-.06,z,ry:d});}
+    scatterIM(W,geoC('lkStepS',()=>rbox(2.6,.14,.62,.05)),wood,pl,{pick:'ground'});
+    [-1,1].forEach(sg=>{const pts=pl.filter((_,i)=>i%2===0).map(p=>new T.Vector3(p.x+uz*1.35*sg,p.y+1,p.z-ux*1.35*sg));if(pts.length>1){W.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),40,.05,6),wood));}});}
+  {const L=path[path.length-1],dx=L[0]-cx,dz=L[1]-cz,d=Math.hypot(dx,dz)||1;path.push([cx+dx/d*(R-1.6),cz+dz/d*(R-1.6),top]);}
+  const fl=new T.Mesh(new T.CylinderGeometry(R,R*.96,.45,40),wood);fl.position.set(cx,top-.22,cz);fl.userData.pick='ground';fl.receiveShadow=fl.castShadow=true;W.add(fl);
+  const rail=new T.Mesh(new T.TorusGeometry(R-.15,.06,6,48),wood);rail.rotation.x=PI/2;rail.position.set(cx,top+1,cz);W.add(rail);
+  const walks=W.userData.walks||(W.userData.walks=[]),wk={c:[cx,cz],r:R-.7,y:top,path,eo:o.eo,onTop:o.onTop,inside:false};walks.push(wk);return wk;}
+function wrapWalks(inf){const walks=world&&world.userData.walks;if(!walks||!walks.length)return;const be=inf.eye,bw=inf.way;
+  const onW=(w,x,z)=>Math.hypot(x-w.c[0],z-w.c[1])<=w.r,onP=(w,x,z)=>{let best=null;for(let i=0;i<w.path.length-1;i++){const a=w.path[i],b=w.path[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/L2)),px=a[0]+dx*t,pz=a[1]+dz*t,d=Math.hypot(x-px,z-pz);if(d<1.25&&(!best||d<best.d))best={d,y:a[2]+(b[2]-a[2])*t,i};}return best;};
+  inf.eye=(x,z)=>{for(const w of walks){if(onW(w,x,z))return w.y+w.eo;}for(const w of walks){const p=onP(w,x,z);if(p&&p.i>0)return p.y+w.eo;}return be(x,z);};
+  const which=q=>walks.findIndex(w=>onW(w,q[0],q[1]));
+  inf.way=(a,b)=>{const wa=which(a),wb=which(b);if(wa===wb)return bw?bw(a,b):null;const out=[];if(wa>=0)walks[wa].path.slice().reverse().forEach(p=>out.push([p[0],p[1]]));const mid=bw?bw(out.length?out[out.length-1]:a,wb>=0?walks[wb].path[0]:b):null;if(mid)out.push(...mid);if(wb>=0)walks[wb].path.forEach(p=>out.push([p[0],p[1]]));return out;};
+  inf.walks=walks;}
 function trailMesh(W,pts,gfn,w,col){const cu=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p[0],0,p[1]))),N=Math.max(20,Math.round(cu.getLength()/1.5)),pos=[],uv=[],idx=[];
   for(let i=0;i<=N;i++){const t=i/N,p=cu.getPointAt(t),tg=cu.getTangentAt(t),nx=tg.z,nz=-tg.x,ww=w*(.85+.15*Math.sin(i*.7));[-1,1].forEach(sg=>{const x=p.x+nx*ww*sg,z=p.z+nz*ww*sg;pos.push(x,gfn(x,z)+.06,z);uv.push(sg<0?0:1,t*N*.25);});if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
