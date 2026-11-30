@@ -2406,7 +2406,7 @@ function walkerUpdate(dt,t){const W=walker;
       const a=W.curve.getPointAt((W.u+7/W.len)%1);W.tAz=Math.atan2(a.x-W.pos.x,a.z-W.pos.z)+Math.sin(t*.19)*.22;W.tEl=-.04+Math.sin(t*.13)*.05;}
     W.v+=(target-W.v)*Math.min(1,dt*(target<W.v?1.4:.45));if(W.stopT<=0&&W.v<.03&&target>.5)W.v=.03;
     W.u=(W.u+W.v*dt/W.len)%1;const p=W.curve.getPointAt(W.u);W.car.set(p.x,info.eye(p.x,p.z),p.z);W.dist+=W.v*dt;growAdd(W.v*dt);stepSound();}
-  else if(W.mode==='goto'||W.mode==='home'){const g=W.goal,dx=g.x-W.car.x,dz=g.z-W.car.z,d=Math.hypot(dx,dz),more=W.goalQ&&W.goalQ.length,hd=Math.atan2(dx,dz),herr=Math.abs(angD(hd,W.az)),target=((d<3&&!more)?.15+d*.3:Math.min(3.2,1.2+d*.06)*(W.hurry||1))*(d>1.2?Math.max(0,1-herr/1.1):1);W.v+=(target-W.v)*Math.min(1,dt*(target<W.v?2.5:.9));if(d>1.2){W.tAz=hd;W.tEl=-.04;}
+  else if(W.mode==='goto'||W.mode==='home'){const g=W.goal,dx=g.x-W.car.x,dz=g.z-W.car.z,d=Math.hypot(dx,dz),more=W.goalQ&&W.goalQ.length,hd=Math.atan2(dx,dz),herr=Math.max(Math.abs(angD(hd,W.az)),Math.abs(angD(hd,W.az-yaw))),target=((d<3&&!more)?.15+d*.3:Math.min(3.2,1.2+d*.06)*(W.hurry||1))*(d>1.2?Math.max(0,1-herr/1.1):1);W.v+=(target-W.v)*Math.min(1,dt*(target<W.v?2.5:.9));if(d>1.2){W.tAz=hd;W.tEl=-.04;}
     if(more&&d<.8){const n=W.goalQ.shift();W.goal.set(n[0],n.length>2?n[2]:0,n[1]);}
     else if(d<.12){W.v=0;if(W.mode==='home'){W.car.copy(g);const fa=frontAngles();W.tAz=fa[0];W.tEl=fa[1];W.mode='idle';}else{W.mode='arrived';W.arrT=0;W.arrAz=W.az;if(!traveling&&((info.station&&W.car.distanceTo(info.station.board)<6)||(lightsG&&lightsG.children.some(g=>W.car.distanceTo(g.userData.gatePos)<5))))showGateChip();}}
     else{const s=Math.min(d,Math.max(.02,W.v)*dt);W.car.x+=dx/d*s;W.car.z+=dz/d*s;W.car.y=info.eye(W.car.x,W.car.z);W.dist+=s;growAdd(s);stepSound();}}
@@ -3094,7 +3094,7 @@ function addGate(){addStation();try{cutRailCorridor();clearRailCorridor();if(wor
 /* ---- 旅 ---- */
 function travel(e,via){if(traveling||fading||!e||!info.station)return;traveling=true;document.body.classList.add('traveling');closePanels();hideChip();coachHit('trip');calmT=0;
   const S=TSTY[e.st]||TSTY.warp,W=walker;hazeTint.setRGB(S.haze[0],S.haze[1],S.haze[2]);
-  if(walkOn)setWalk(false,true);W.loopD=0;const bp=info.station.board,c=info.clamp(bp.x,bp.z);W.goal.set(c[0],0,c[1]);W.mode='goto';W.hurry=3;
+  if(walkOn)setWalk(false,true);W.loopD=0;const bp=info.station.board,c=info.clamp(bp.x,bp.z);let pth=[c];try{const v=(info.way&&info.way([W.car.x,W.car.z],c))||[];const q=pathCut([W.car.x,W.car.z],v.concat([c]));if(q.length&&Math.hypot(q[q.length-1][0]-c[0],q[q.length-1][1]-c[1])<.5)pth=q;}catch(_){}W.goalQ=pth.slice(1);W.goal.set(pth[0][0],0,pth[0][1]);W.mode='goto';W.hurry=3;resetLook=true;attractP=null;
   const wait=Math.max(RAIL.minWait,Math.min(RAIL.maxWait,nextTrainIn()));
   tripT={ph:'walkto',t:0,t0:0,dur:40,e,S,wait,via,evDone:{}};setTimeout(()=>setCap('駅へ',''),300);}
 function railSkip(){const P=tripT;if(!P)return;if(P.ph==='wait'&&P.hurry)return;if(P.ph==='wait'&&!P.v){P.hurry=1;if(!P.passing)P.evDone.pass=1;if(P.dur-P.t>14.5){P.t0-=(P.dur-P.t-14.5)*1000;}P.lastRem=-1;setCap('次の汽車まで',mmss(Math.max(0,P.dur-P.t)));}else if(P.ph==='wait'&&P.v){P.hurry=1;const u=(P.t-P.comeT0)/13;if(u<.55)P.comeT0-=(.55-u)*13;setCap(P.see?'汽車を見送ります':'汽車が来ます','');}
@@ -3319,7 +3319,7 @@ function dbSync(){if(!hicOK||!dboard.hit||!dboard.mesh)return;const el=dboard.hi
   el.style.transform='matrix3d('+_dbS.elements.map(v=>+v.toFixed(6)).join(',')+')';el.style.pointerEvents='auto';}
 /* 流れ: 駅に触れる → ホームまで歩く → 発車標の前で行き先を押す → 待つ → 乗る */
 function toPlatform(){if(traveling||fading||!info.station)return;traveling=true;document.body.classList.add('traveling');closePanels();hideChip();calmT=0;const W=walker;
-  if(walkOn)setWalk(false,true);W.loopD=0;const bp=info.station.board,c=info.clamp(bp.x,bp.z);W.goal.set(c[0],0,c[1]);W.mode='goto';W.hurry=3;
+  if(walkOn)setWalk(false,true);W.loopD=0;const bp=info.station.board,c=info.clamp(bp.x,bp.z);let pth=[c];try{const v=(info.way&&info.way([W.car.x,W.car.z],c))||[];const q=pathCut([W.car.x,W.car.z],v.concat([c]));if(q.length&&Math.hypot(q[q.length-1][0]-c[0],q[q.length-1][1]-c[1])<.5)pth=q;}catch(_){}W.goalQ=pth.slice(1);W.goal.set(pth[0][0],0,pth[0][1]);W.mode='goto';W.hurry=3;resetLook=true;attractP=null;
   const e0=(TRIP[curKind]||[])[0],S0=(e0&&TSTY[e0.st])||TSTY.warp;hazeTint.setRGB(S0.haze[0],S0.haze[1],S0.haze[2]);tripT={ph:'walkto',t:0,t0:0,dur:40,e:null,S:S0,evDone:{}};setTimeout(()=>{if(tripT&&tripT.ph==='walkto')setCap('駅へ','');},300);}
 /* 切符: 行き先ごとの硬券。押すと鋏が入り、選んだ一枚は旅のあいだ手元に残る */
 const tkEl=document.getElementById('tickets'),TKC={harbor:'#e8dcc0',desert:'#ecd3b6',reef:'#cfe4dc',snow:'#dde4ec',sky:'#ece2c6',forest:'#d5e0c8',mirror:'#e7e2ec',green:'#dfe4d2'};
