@@ -1427,6 +1427,7 @@ function buildDesert(seed){
   /* オアシス: 椰子と泉、丸い砂岩、遠くの台地 */
   {const R=rngOf(seed*43+5),av=(x,z)=>(Math.abs(z-14)<12&&Math.abs(x)<50)||Math.hypot(x,z-40)<10;
     const ox2=-36,oz2=-18;let py=1e9;for(let i=0;i<16;i++){const a=i/16*6.28;py=Math.min(py,dh(ox2+Math.cos(a)*9,oz2+Math.sin(a)*9));}
+    trailMesh(W,[[2,6],[-8,-2],[-20,-10],[ox2+8,oz2+4]],dh,1.6,0xb89070);
     const pond=new T.Mesh(new T.CircleGeometry(9.5,40),new T.MeshStandardMaterial({color:0x3a8a8a,roughness:.1,metalness:.3,emissive:0x0a3a3a,emissiveIntensity:.3}));pond.rotation.x=-PI/2;pond.position.set(ox2,py+.25,oz2);pond.userData.pick='water';W.add(pond);
     const palmG=geoC('palm',()=>{const curve=new T.CatmullRomCurve3([new T.Vector3(0,0,0),new T.Vector3(.3,2.5,0),new T.Vector3(.9,5,0),new T.Vector3(1.6,7,0)]),tr=new T.TubeGeometry(curve,14,.28,8),tc=[],A=new T.Color(0x8a6a48);for(let k=0;k<tr.attributes.position.count;k++)tc.push(A.r,A.g,A.b);tr.setAttribute('color',new T.Float32BufferAttribute(tc,3));
       const parts=[tr];for(let i=0;i<8;i++){const g=new T.PlaneGeometry(.8,4.2,1,8),pa=g.attributes.position,col=[],L=new T.Color(0x3f7a3a),L2=new T.Color(0x86b060),C=new T.Color();for(let k=0;k<pa.count;k++){const y=pa.getY(k)+2.1,t=y/4.2;pa.setX(k,pa.getX(k)*Math.sin(Math.min(1,t*1.1)*PI));pa.setY(k,y);pa.setZ(k,-t*t*2.2);C.copy(L).lerp(L2,t);col.push(C.r,C.g,C.b);}
@@ -1742,7 +1743,8 @@ function buildSnow(seed){
   /* 雪原の小物: 灯りのともる小屋、雪の岩、柵、街灯、雪だるま */
   {const R=rngOf(seed*37+11),av=(x,z)=>(Math.abs(z+30)<16&&Math.abs(x)<60)||Math.hypot(x,z-22)<9||inLake(x,z)||Math.hypot(x-lake.x,z-lake.z)<lake.r+6;
     const logM=new T.MeshStandardMaterial({color:0x8a6446,roughness:.9}),roofM=new T.MeshStandardMaterial({color:0xf2f4f8,roughness:.8}),winM=new T.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb060,emissiveIntensity:1.1});
-    ringPts(R,7,0,-20,45,150,av).forEach(([x,z])=>{const g=new T.Group(),y=gh(x,z);g.position.set(x,y,z);g.rotation.y=R()*6.28;const b=new T.Mesh(geoC('cab',()=>rbox(6,3.2,4.6,.25)),logM);b.position.y=1.6;g.add(b);
+    const cabP=ringPts(R,7,0,-20,45,150,av);if(cabP.length){const c0=cabP.reduce((a,b)=>Math.hypot(a[0],a[1]+20)<Math.hypot(b[0],b[1]+20)?a:b);trailMesh(W,[[0,-14],[c0[0]*.35,(c0[1]-14)*.5],[c0[0]*.8,c0[1]*.85],[c0[0],c0[1]+3.5]],gh,1.5,0xc8ccd8);}
+    cabP.forEach(([x,z])=>{const g=new T.Group(),y=gh(x,z);g.position.set(x,y,z);g.rotation.y=R()*6.28;const b=new T.Mesh(geoC('cab',()=>rbox(6,3.2,4.6,.25)),logM);b.position.y=1.6;g.add(b);
       [-1,1].forEach(sg=>{const r=new T.Mesh(geoC('cabr',()=>rbox(7,.5,3.6,.2)),roofM);r.position.set(0,3.9,sg*1.25);r.rotation.x=sg*.62;g.add(r);});
       const ch=new T.Mesh(geoC('cabc',()=>rbox(.7,1.6,.7,.08)),new T.MeshStandardMaterial({color:0x8a7a6a,roughness:.9}));ch.position.set(1.8,4.6,-.6);g.add(ch);
       [-1.4,1.4].forEach(wx=>{const w=new T.Mesh(geoC('cabw',()=>new T.PlaneGeometry(.9,1)),winM);w.position.set(wx,1.8,2.31);g.add(w);});g.userData.pick='house';W.add(g);});
@@ -1839,9 +1841,42 @@ function buildSky(seed){
     const isM=new T.MeshStandardMaterial({vertexColors:true,roughness:.95}),under=new T.MeshStandardMaterial({color:0xa8a29a,roughness:.95}),tM=new T.MeshStandardMaterial({vertexColors:true,color:0xd0e0c8,roughness:.9}),tops=[],cones=[],trs=[];
     for(let i=0;i<9;i++){const a=i/9*6.28+R()*.5,d=rr(90,230),x=Math.cos(a)*d,z=Math.sin(a)*d,y=rr(-25,25),r=rr(4,9);tops.push({x,y,z,s:r,sy:.3});cones.push({x,y:y-.2,z,s:r,sy:r*.18});for(let j=0;j<1+(R()*3|0);j++)trs.push({x:x+rr(-r*.4,r*.4),y:y+r*.22,z:z+rr(-r*.4,r*.4),s:rr(4,7),ry:R()*6});}
     scatterIM(W,boulderGeo(710,1,0x88b070,0x9a9488),isM,tops,{pick:'island'});scatterIM(W,geoC('isCone',()=>{const g=latheY([[0,-1],[.4,-.7],[.8,-.25],[1,0]],16);return g;}),under,cones.map(c=>({...c,sy:.9})),{pick:'island'});scatterIM(W,roundTreeGeo(),tM,trs,{pick:'tree'});}
+  /* 歩いて渡れる浮島: 吊り橋でつながる花畑・天文台・風車の島 */
+  const WI=[{x:-70,y:3,z:-46,r:17,kind:'flower'},{x:8,y:6,z:-92,r:15,kind:'obs'},{x:74,y:2,z:-34,r:16,kind:'mill'}];
+  const islH=(I,x,z)=>{const d=Math.min(1,Math.hypot(x-I.x,z-I.z)/I.r);return I.y+(1-d*d)*1.2;};
+  WI.forEach(I=>{const dx=I.x,dz=I.z,L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L;I.a=[ux*30,uz*30];I.b=[I.x-ux*(I.r-2),I.z-uz*(I.r-2)];I.ya=topH(I.a[0],I.a[1]);I.yb=islH(I,I.b[0],I.b[1]);I.g=mkIsland(I.x,I.y,I.z,I.r);I.g.userData.static=1;});
+  const brY=(I,t)=>I.ya+(I.yb-I.ya)*t-Math.sin(PI*t)*1.1;
+  {const plankM=new T.MeshStandardMaterial({color:0x8a6a4a,roughness:.9}),ropeM=new T.MeshStandardMaterial({color:0xb8a080,roughness:.9}),pl=[],po=[];
+    WI.forEach(I=>{const dx=I.b[0]-I.a[0],dz=I.b[1]-I.a[1],L=Math.hypot(dx,dz),ry=Math.atan2(dx,dz),nx=dz/L,nz=-dx/L;
+      for(let d=0;d<=L;d+=.7){const t=d/L;pl.push({x:I.a[0]+dx*t,y:brY(I,t)-.08,z:I.a[1]+dz*t,ry});}
+      for(let d=0;d<=L+.1;d+=3.2){const t=Math.min(1,d/L);[-1,1].forEach(sg=>po.push({x:I.a[0]+dx*t+nx*1.45*sg,y:brY(I,t)+.55,z:I.a[1]+dz*t+nz*1.45*sg}));}
+      [-1,1].forEach(sg=>{const pts=[];for(let i=0;i<=24;i++){const t=i/24;pts.push(new T.Vector3(I.a[0]+dx*t+nx*1.45*sg,brY(I,t)+1.1+Math.sin(PI*t)*.25,I.a[1]+dz*t+nz*1.45*sg));}const rope=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),48,.05,6),ropeM);W.add(rope);});});
+    scatterIM(W,geoC('brPlank',()=>rbox(2.8,.12,.6,.04)),plankM,pl,{pick:'ground'});scatterIM(W,geoC('brPost',()=>new T.CylinderGeometry(.07,.09,1.3,8)),plankM,po);}
+  {const F=WI[0],q=rngOf(seed*7+1),stemM=new T.MeshStandardMaterial({color:0x5a8a48,roughness:.8}),fl=[],st=[],cols=[0xf0c8d8,0xf6e2a8,0xd8c8f0,0xf2f0e8];
+    const petM=new T.MeshStandardMaterial({vertexColors:false,color:0xffffff,roughness:.7}),bloomG=geoC('bloom',()=>{const g=latheY([[0,.0],[.22,.06],[.3,.16],[.2,.22],[0,.2]],10);return g;});
+    for(let i=0;i<70;i++){const a=q()*6.28,d=Math.sqrt(q())*(F.r-3),x=F.x+Math.cos(a)*d,z=F.z+Math.sin(a)*d,y=islH(F,x,z),h=.5+q()*.4;st.push({x,y:y+h/2,z,sy:h});fl.push({x,y:y+h,z,s:1+q()*.6,c:cols[i%4]});}
+    scatterIM(W,geoC('stem',()=>new T.CylinderGeometry(.025,.03,1,5)),stemM,st);const im=scatterIM(W,bloomG,petM,fl,{pick:'flower'});fl.forEach((f,i)=>im.setColorAt(i,new T.Color(f.c)));im.instanceColor.needsUpdate=true;
+    const bench=new T.Mesh(geoC('skBench',()=>rbox(2.4,.5,.7,.1)),new T.MeshStandardMaterial({color:0x8a6a4a,roughness:.9}));bench.position.set(F.x+3,islH(F,F.x+3,F.z)+.25,F.z);W.add(bench);lampPost(W,F.x-2,islH(F,F.x-2,F.z+2),F.z+2,0xffc890,null,3);}
+  {const O=WI[1],g=new T.Group(),y=islH(O,O.x,O.z),wallM=new T.MeshStandardMaterial({color:0xe8dcc8,roughness:.8}),domeM=new T.MeshStandardMaterial({color:0xc8d0d8,metalness:.5,roughness:.35});g.position.set(O.x,y,O.z);
+    const base=new T.Mesh(new T.CylinderGeometry(4,4.3,4,28),wallM);base.position.y=2;g.add(base);const dome=new T.Mesh(new T.SphereGeometry(4.1,28,14,0,PI*2,0,PI/2),domeM);dome.position.y=4;g.add(dome);
+    const slit=new T.Mesh(new T.BoxGeometry(.9,.1,4.2),new T.MeshStandardMaterial({color:0x7a8a9a,roughness:.6}));slit.position.set(0,7.6,1.4);slit.rotation.x=-.5;g.add(slit);
+    const tube=new T.Mesh(new T.CylinderGeometry(.35,.45,4.4,16),new T.MeshStandardMaterial({color:0xb08a4a,metalness:.7,roughness:.35}));tube.position.set(0,7.4,2.2);tube.rotation.x=-.8;g.add(tube);
+    const door=new T.Mesh(geoC('obsDoor',()=>rbox(1.4,2.4,.2,.1)),new T.MeshStandardMaterial({color:0x7a5a3e,roughness:.9}));door.position.set(0,1.2,4.2);g.add(door);g.rotation.y=Math.atan2(-O.x,-O.z);g.userData.pick='tower';W.add(g);}
+  {const M=WI[2],g=new T.Group(),y=islH(M,M.x,M.z),wallM=new T.MeshStandardMaterial({color:0xece4d4,roughness:.85}),roofM2=new T.MeshStandardMaterial({color:0x9a5a46,roughness:.8}),sailM=new T.MeshStandardMaterial({color:0xf2ecdc,roughness:.8,side:T.DoubleSide});g.position.set(M.x,y,M.z);
+    const tw=new T.Mesh(latheY([[2.6,0],[2.4,3],[2,6.5],[1.8,8]],24),wallM);g.add(tw);const rf=new T.Mesh(new T.ConeGeometry(2.3,2.2,24),roofM2);rf.position.y=9.1;g.add(rf);
+    const hub=new T.Group();hub.position.set(0,7.6,2.2);g.add(hub);for(let i=0;i<4;i++){const arm=new T.Group();arm.rotation.z=i*PI/2;const sp=new T.Mesh(geoC('millSp',()=>new T.BoxGeometry(.18,6.4,.12)),roofM2);sp.position.y=3.2;arm.add(sp);const sl=new T.Mesh(geoC('millSl',()=>new T.PlaneGeometry(1.4,5)),sailM);sl.position.set(.8,3.6,.05);arm.add(sl);hub.add(arm);}
+    const door=new T.Mesh(geoC('obsDoor',()=>rbox(1.4,2.4,.2,.1)),roofM2);door.position.set(0,1.2,2.55);g.add(door);g.rotation.y=Math.atan2(-M.x,-M.z);g.userData.pick='tower';W.add(g);ups.push((t,dt)=>{hub.rotation.z-=dt*.35;});}
+  const onMain=(x,z)=>Math.hypot(x,z)<=28.5,onIsl=(I,x,z)=>Math.hypot(x-I.x,z-I.z)<=I.r-3,brT=(I,x,z)=>{const dx=I.b[0]-I.a[0],dz=I.b[1]-I.a[1],L2=dx*dx+dz*dz,t=((x-I.a[0])*dx+(z-I.a[1])*dz)/L2;const tc=Math.max(0,Math.min(1,t)),px=I.a[0]+dx*tc,pz=I.a[1]+dz*tc;return {t:tc,d:Math.hypot(x-px,z-pz),px,pz};};
+  const skyEye=(x,z)=>{for(const I of WI){if(onIsl(I,x,z))return islH(I,x,z)+4.4;const b=brT(I,x,z);if(b.d<1.4&&!onMain(x,z))return brY(I,b.t)+4.3;}return topH(x,z)+4.4;};
+  const skyClamp=(x,z)=>{if(onMain(x,z))return [x,z];for(const I of WI){if(onIsl(I,x,z))return [x,z];const b=brT(I,x,z);if(b.d<=1.2)return [x,z];}
+    const C=[];{const d=Math.hypot(x,z),m=28/d;C.push([x*m,z*m]);}WI.forEach(I=>{const dx=x-I.x,dz=z-I.z,d=Math.hypot(dx,dz),m=(I.r-3)/d;C.push([I.x+dx*m,I.z+dz*m]);const b=brT(I,x,z),k=Math.min(1,1.1/Math.max(1e-6,b.d));C.push([b.px+(x-b.px)*k,b.pz+(z-b.pz)*k]);});
+    let best=C[0],bd=1e9;C.forEach(c=>{const d=Math.hypot(c[0]-x,c[1]-z);if(d<bd){bd=d;best=c;}});return best;};
+  const region=(q)=>{for(let i=0;i<WI.length;i++)if(onIsl(WI[i],q[0],q[1]))return i;return -1;};
+  const skyWay=(a,b)=>{const ra=region(a),rb=region(b);if(ra===rb)return null;const out=[];if(ra>=0){out.push(WI[ra].b,WI[ra].a);}if(rb>=0){out.push(WI[rb].a,WI[rb].b);}return out;};
+  const skyRoute=[[0,24],[18,16],[25,-2]];{const I=WI[2];skyRoute.push(I.a,I.b,[I.x,I.z+4],I.b,I.a);}skyRoute.push([14,-22]);{const I=WI[1];skyRoute.push(I.a,I.b,[I.x-4,I.z],I.b,I.a);}skyRoute.push([-4,-26],[-24,-6]);{const I=WI[0];skyRoute.push(I.a,I.b,[I.x+3,I.z+3],I.b,I.a);}skyRoute.push([-26,10],[-14,22]);
   return {kind:'sky',fx:'petals',cam:[0,5.5,24],look:[0,4,-80],lookP:[-8,6,-80],up:[0,140,-160],
-    groundAt:(x,z)=>Math.hypot(x,z)<33?topH(x,z):null,eye:(x,z)=>topH(x,z)+4.4,clamp:(x,z)=>{const d=Math.hypot(x,z),m=Math.min(1,28/d);return [x*m,z*m];},
-    route:{pts:[[0,24],[18,16],[25,-2],[14,-22],[-4,-26],[-24,-6],[-26,10],[-14,22]],stops:[{i:2,look:[200,20,0],dur:6},{i:4,look:[-14,14,-16]},{i:5,look:[-300,-60,-100]},{i:0,look:[0,-60,300],dur:6}]},
+    groundAt:(x,z)=>Math.hypot(x,z)<33?topH(x,z):(skyClamp(x,z)[0]===x?skyEye(x,z)-4.4:null),eye:skyEye,clamp:skyClamp,way:skyWay,
+    route:{pts:skyRoute,stops:[{i:2,look:[200,20,0],dur:6},{i:5,look:[WI[2].x,WI[2].y+8,WI[2].z]},{i:11,look:[WI[1].x,WI[1].y+6,WI[1].z]},{i:18,look:[WI[0].x,WI[0].y+2,WI[0].z]},{i:0,look:[0,-60,300],dur:6}]},
     soundPos:{bell:[-14,21,-16],whale:()=>[wh.position.x,wh.position.y,wh.position.z]},act:{bell:()=>{bellG.material.opacity=1.6;},whale:()=>{whaleFast=1;}},
     onSky:d=>(nk_()>.3||skyK>.5)&&touchConstellation(d)};
 }
@@ -2377,7 +2412,8 @@ function widen(pts,cx,cz,f){return pts.map((p,i)=>i===0?p:[cx+(p[0]-cx)*f,cz+(p[
 function goTo(p){if(traveling)return;const w=walker.car;let c=info.clamp(p.x,p.z);if(Math.hypot(c[0]-p.x,c[1]-p.z)>2){let best=null;for(let i=1;i<=60;i++){const k=i/60,x=w.x+(p.x-w.x)*k,z=w.z+(p.z-w.z)*k,q=info.clamp(x,z);if(Math.hypot(q[0]-x,q[1]-z)<1)best=q;}if(best&&Math.hypot(best[0]-w.x,best[1]-w.z)>Math.hypot(c[0]-w.x,c[1]-w.z)*.6)c=best;}let path=(info.way&&info.way([w.x,w.z],c))||[];path=pathCut([w.x,w.z],path.concat([c]));if(!path.length)return;walker.goalQ=path.slice(1);walker.goal.set(path[0][0],0,path[0][1]);walker.mode='goto';resetLook=true;if(walkOn)setWalk(false,true);}
 /* 道筋に家や木などがあれば、その手前で止まる（壁抜け・地中抜けを防ぐ） */
 const _dn=new T.Raycaster(),_dv=new T.Vector3(0,-1,0),_o3=new T.Vector3(),NOBLOCK={ground:1,land:1,water:1,moon:1,train:1,beast:1,bird:1,fish:1,flower:1,station:1};
-function pathCut(st,pts){const objs=pickables.filter(o=>{let x=o,k=null;while(x&&!k){k=x.userData.pick||null;x=x.parent;}if(NOBLOCK[k])return false;for(let y=o;y;y=y.parent)if(!y.visible)return false;return true;});
+const BLOCKK={house:1,tower:1,ruin:1,rock:1,lighthouse:1,gate:1};
+function pathCut(st,pts){const objs=pickables.filter(o=>{let x=o,k=null;while(x&&!k){k=x.userData.pick||null;x=x.parent;}if(!BLOCKK[k])return false;for(let y=o;y;y=y.parent)if(!y.visible)return false;return true;});
   const bad=(x,z)=>{const e=info.eye(x,z),fl=e-2.1;_o3.set(x,e-.1,z);_dn.set(_o3,_dv);_dn.far=e-.1-(fl+.55);const h=_dn.intersectObjects(objs,false);for(const r of h){if(r.object.isInstancedMesh&&r.instanceId!=null){r.object.getMatrixAt(r.instanceId,_pm);if(_pm.elements[0]===0&&_pm.elements[5]===0)continue;}return true;}return info.eyeMin&&e<info.eyeMin;};
   const firstBad=(a,b,skip)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.min(90,Math.ceil(L/1.2));for(let i=1;i<=n;i++){if(i*L/n<=skip)continue;const k=i/n;if(bad(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k))return {k,n,L};}return null;};
   const okP=q=>{const c=info.clamp(q[0],q[1]);return Math.hypot(c[0]-q[0],c[1]-q[1])<.3&&!bad(q[0],q[1]);};
@@ -2430,7 +2466,7 @@ function freeStep(dt){const W=walker;let f=(mv.f?1:0)-(mv.b?1:0),tr=(mv.r?1:0)-(
   W.vt=(W.vt||0)+(tr*.62-(W.vt||0))*Math.min(1,dt*4);W.az-=W.vt*dt;const vaz=W.az-yaw;W.tAz=W.az;W.tEl=-.03;
   const want=f*(mv.fast?6.2:3.4);W.v+=(want-W.v)*Math.min(1,dt*(f?2.2:3.5));if(!f&&Math.abs(W.vt)>.01){W.car.y=info.eye(W.car.x,W.car.z);}if(Math.abs(W.v)<.01&&!f)return;
   /* 行けるかどうか: 範囲の外へ出る一歩は止める（横へ滑らせて試す）。離れた所へ飛ばすことはしない */
-  const off=(x,z)=>{const q=info.clamp(x,z);return Math.hypot(q[0]-x,q[1]-z);},cur=off(W.car.x,W.car.z),eyC=info.eye(W.car.x,W.car.z),ok=(x,z)=>{const o=off(x,z);if(info.eyeMin&&info.eye(x,z)<info.eyeMin&&info.eye(x,z)<eyC-.01)return false;if(routeFP)for(const f of routeFP){const R_=f.r-1.3;if(R_<.3)continue;const dn=Math.hypot(x-f.x,z-f.z);if(dn<R_&&dn<Math.hypot(W.car.x-f.x,W.car.z-f.z)-.001)return false;}return o<.03||o<=cur+.001;};
+  const off=(x,z)=>{const q=info.clamp(x,z);return Math.hypot(q[0]-x,q[1]-z);},cur=off(W.car.x,W.car.z),eyC=info.eye(W.car.x,W.car.z),ok=(x,z)=>{const o=off(x,z);if(info.eyeMin&&info.eye(x,z)<info.eyeMin&&info.eye(x,z)<eyC-.01)return false;if(routeFP)for(const f of routeFP){const R_=f.s!=null?f.s:f.r-1.3;if(R_<.3)continue;const dn=Math.hypot(x-f.x,z-f.z);if(dn<R_&&dn<Math.hypot(W.car.x-f.x,W.car.z-f.z)-.001)return false;}return o<.03||o<=cur+.001;};
   const nx=W.car.x+Math.sin(vaz)*W.v*dt,nz=W.car.z+Math.cos(vaz)*W.v*dt;let c=null;
   if(ok(nx,nz))c=[nx,nz];else if(ok(nx,W.car.z))c=[nx,W.car.z];else if(ok(W.car.x,nz))c=[W.car.x,nz];
   if(!c){W.v*=.3;edgeT+=dt;if(edgeT>.25){edgeT=-3;toast('ここから先へは行けません');}return;}else if(edgeT>0)edgeT=0;
@@ -2884,6 +2920,11 @@ function fernGeo(){return geoC('fern',()=>{const parts=[],N=7;for(let i=0;i<N;i+
 function scatterIM(W,geo,mat,pts,opt){const im=new T.InstancedMesh(geo,mat,Math.max(1,pts.length)),o=new T.Object3D();im.count=pts.length;
   pts.forEach((p,i)=>{o.position.set(p.x,p.y,p.z);o.rotation.set(p.rx||0,p.ry||0,p.rz||0);const sc=p.s||1;o.scale.set(sc*(p.sx||1),sc*(p.sy||1),sc*(p.sz||1));o.updateMatrix();im.setMatrixAt(i,o.matrix);});
   im.frustumCulled=false;im.castShadow=!!(opt&&opt.cast);im.receiveShadow=true;if(opt&&opt.pick)im.userData.pick=opt.pick;W.add(im);return im;}
+function trailMesh(W,pts,gfn,w,col){const cu=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p[0],0,p[1]))),N=Math.max(20,Math.round(cu.getLength()/1.5)),pos=[],uv=[],idx=[];
+  for(let i=0;i<=N;i++){const t=i/N,p=cu.getPointAt(t),tg=cu.getTangentAt(t),nx=tg.z,nz=-tg.x,ww=w*(.85+.15*Math.sin(i*.7));[-1,1].forEach(sg=>{const x=p.x+nx*ww*sg,z=p.z+nz*ww*sg;pos.push(x,gfn(x,z)+.06,z);uv.push(sg<0?0:1,t*N*.25);});if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+  const tx=qcache('trailA',()=>{const c=cv(64,8),x=c.getContext('2d'),gr=x.createLinearGradient(0,0,64,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.3,'rgba(255,255,255,1)');gr.addColorStop(.7,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,8);return new T.CanvasTexture(c);});
+  const m=new T.Mesh(g,new T.MeshStandardMaterial({color:col,roughness:1,transparent:true,alphaMap:tx,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.receiveShadow=true;m.renderOrder=1;W.add(m);return m;}
 function ringPts(R,n,cx,cz,r0,r1,avoid){n=Math.round(n*DENS);const P=[];let g=0;while(P.length<n&&g++<n*30){const a=R()*6.2832,d=r0+(r1-r0)*Math.sqrt(R()),x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;if(avoid&&avoid(x,z))continue;if(P.some(p=>Math.hypot(p[0]-x,p[1]-z)<1.2))continue;P.push([x,z]);}return P;}
 function latheZ(prof,seg){const g=new T.LatheGeometry(prof.map(([z,r])=>new T.Vector2(Math.max(0,r),z)),seg||28);g.rotateX(PI/2);return g;}
 function extrudeZ(pts,len,bev,holes){const sh=new T.Shape(pts.map(([x,y])=>new T.Vector2(x,y)));(holes||[]).forEach(h=>{const p=new T.Path(h.map(([x,y])=>new T.Vector2(x,y)));sh.holes.push(p);});
@@ -3134,10 +3175,11 @@ function clearRailCorridor(){const ST=info.station;if(!ST||!world)return;const S
   world.children.slice().forEach(c=>walk(c,0));return n;}
 /* 散歩の道が木の幹・岩・家の中を通らないように、道の点を物の外へ押し出す */
 function routeAvoid(){if(!info.route||!world)return;const pts=info.route.pts,box=new T.Box3(),fp=[];world.updateMatrixWorld(true);
+  const kindOf=o=>{let x=o;while(x&&x!==world){if(x.userData.pick)return x.userData.pick;x=x.parent;}return null;};
   const take=(o,d)=>{if(o.userData.pick==='sky'||o.userData.pick==='train'||o.isLight||o.isSprite||o.isPoints)return;if(o.isInstancedMesh){const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();const r=g.boundingSphere.radius;const M=new T.Matrix4(),P=new T.Vector3(),Q=new T.Quaternion(),S=new T.Vector3();
-      for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);M.premultiply(o.matrixWorld).decompose(P,Q,S);const rr=r*Math.max(S.x,S.z);if(rr>.3&&rr<9&&S.y*r>.8)fp.push({x:P.x,z:P.z,r:rr*.7+.9});}return;}
+      for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);M.premultiply(o.matrixWorld).decompose(P,Q,S);const rr=r*Math.max(S.x,S.z);if(rr>.3&&rr<9&&S.y*r>.8){const k=kindOf(o);fp.push({x:P.x,z:P.z,r:rr*.7+.9,s:k==='rock'||k==='ruin'?rr*.75:k==='tree'?rr*.1+.35:k==='house'||k==='tower'?rr*.8:rr*.15+.25});}}return;}
     if(o.isMesh){box.setFromObject(o);if(box.isEmpty())return;const w=box.max.x-box.min.x,dd=box.max.z-box.min.z,h=box.max.y-box.min.y;if(h<1.2||Math.max(w,dd)>30)return;const e=info.eye((box.min.x+box.max.x)/2,(box.min.z+box.max.z)/2);if(box.min.y>e||box.max.y<e-3)return;
-      fp.push({x:(box.min.x+box.max.x)/2,z:(box.min.z+box.max.z)/2,r:Math.max(w,dd)/2+1.8});return;}
+      {const k=kindOf(o),hw=Math.max(w,dd)/2;fp.push({x:(box.min.x+box.max.x)/2,z:(box.min.z+box.max.z)/2,r:hw+1.8,s:k==='tree'?Math.min(hw,.6)+.2:k==='house'||k==='tower'||k==='ruin'||k==='rock'||k==='lighthouse'||k==='station'?hw+.3:Math.min(hw,.8)+.2});}return;}
     if(d<5)o.children.forEach(c=>take(c,d+1));};
   world.children.forEach(c=>take(c,0));routeFP=fp;
   pts.forEach(p=>{for(let it=0;it<5;it++){let moved=false;fp.forEach(f=>{const dx=p[0]-f.x,dz=p[1]-f.z,d=Math.hypot(dx,dz);if(d<f.r){const k=d<.01?1:f.r/d;const nx=d<.01?f.x+f.r:f.x+dx*k,nz=d<.01?f.z:f.z+dz*k;const c=info.clamp(nx,nz);p[0]=c[0];p[1]=c[1];moved=true;}});if(!moved)break;}});
