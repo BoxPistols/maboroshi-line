@@ -1,0 +1,17 @@
+# このリポジトリでの作業の決まり
+
+まぼろし線は、`index.html`の1つのファイルで動く3Dの作品です。しくみは`ARCHITECTURE.md`、見た目の決まりは`DESIGN.md`にあります。利用者への説明は日本語で行います。
+
+## 駅のBlenderの部品
+
+- `models/*.glb`（駅の待合室・時計・ベンチ・ホームの縁石と骨組み）は、別のリポジトリBoxPistols/blender-ai-guideの`maboroshi-station/`で作って写したものです。ここで直接直さず、元のスクリプトから作り直します
+- 部品を直すときは`station-glb`スキル（`.claude/skills/station-glb/SKILL.md`）の手順に従います。部品の一覧、コードとの約束、作業で分かったことは`docs/blender-parts.md`にあります
+- `git commit`の前に、フック（`.claude/hooks/check-glb.py`）がglbの大きさと、コードが頼る物の名前（`Glass`、`Lamp`）を確かめます
+- Blenderを動かす`bl.sh`とgitは、Claude Codeのsandboxの外で実行します。Blenderを画面なしで動かしたか、画面のBlenderで動かしたかを、報告に毎回書きます
+
+## 確かめ方
+
+- ローカルで配信し、`?dev`を付けて開くと点検画面が出ます。`__dev.setTod(h)`で時刻、`__dev.view(p,l)`で視点（駅の原点からの座標）を決めて撮ります
+- 見た目に関わる変更は、昼（12時）と夜（22時）の両方を撮って確かめます
+- Playwrightで撮るときは、読み込むたびにURLの問い合わせ（`?`の後ろ）を変えます。`#`の後ろだけを変えても読み込み直されません
+- `main`にpushするとVercelに配信されます。変更はブランチからPRで入れます
