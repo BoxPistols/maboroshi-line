@@ -3179,7 +3179,11 @@ function stnRoom(S,st,x,z,y0,side,lamps,M){const g=new T.Group();g.position.set(
   const facePlane=(w,h,px,py,pz,m)=>{const p=add(new T.Mesh(new T.PlaneGeometry(w,h),m),px,py,pz);p.rotation.y=fx*PI/2;return p;};
   if(st.room==='brick'){roomGlb().then(src=>{if(!g.parent)return;const m=src.clone(true);m.rotation.y=side<0?0:PI;m.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;
       /* 夜は強さが1.4倍になるので、光の色を0.55倍にして白く飛ばさず町の窓の琥珀色に揃える */
-      if(/Glass/.test(o.name)){o.material=new T.MeshStandardMaterial({color:0x26292e,emissive:new T.Color(0xffc878).multiplyScalar(.55),emissiveIntensity:1,roughness:.2});lamps.push(o);}});g.add(m);}).catch(e=>console.warn('roomGlb',e));}/* 硝子が自分で光るので、窓の前のにじみは置かない。重ねると夜に白く飛ぶ */
+      if(/Glass/.test(o.name)){o.material=new T.MeshStandardMaterial({color:0x26292e,emissive:new T.Color(0xffc878).multiplyScalar(.55),emissiveIntensity:1,roughness:.2,side:T.DoubleSide});lamps.push(o);}
+      /* 天井の灯りの玉。部屋の中だけを照らす影なしの光を付け、強さは玉の光り方（夜に上がる）に合わせる */
+      else if(/Lamp/.test(o.name)){o.castShadow=false;o.material=new T.MeshStandardMaterial({color:0x3a3228,emissive:0xffd29a,emissiveIntensity:1,roughness:.3});lamps.push(o);
+        const pl=new T.PointLight(0xffc880,0,7,2);pl.castShadow=false;o.geometry.computeBoundingSphere();pl.position.copy(o.geometry.boundingSphere.center);pl.position.y-=.15;o.add(pl);
+        o.onBeforeRender=()=>{pl.intensity=Math.max(0,o.material.emissiveIntensity-.3)*6;};}});g.add(m);}).catch(e=>console.warn('roomGlb',e));}/* 硝子が自分で光るので、窓の前のにじみは置かない。重ねると夜に白く飛ぶ */
   else if(st.room==='dome'){const sm_=new T.MeshStandardMaterial({color:0xd0a47a,roughness:1,map:ashlarTex('rgb(200,160,120)',[3,1]).map});add(new T.Mesh(new T.CylinderGeometry(2.4,2.5,2.8,20),sm_),0,1.4,0);
     const d=add(new T.Mesh(new T.SphereGeometry(2.4,20,10,0,PI*2,0,PI/2),sm_),0,2.8,0);add(new T.Mesh(new T.ConeGeometry(.12,.7,6),new T.MeshStandardMaterial({color:0xb08a3a,metalness:.6,roughness:.4})),0,5.4,0);
     facePlane(1.0,1.9,fx*2.42,.95,0,new T.MeshStandardMaterial({color:0x6a4a32,side:T.DoubleSide}));add(new T.Mesh(new T.CylinderGeometry(.5,.5,.06,16,1,false,0,PI),new T.MeshStandardMaterial({color:0x6a4a32,side:T.DoubleSide})),fx*2.42,1.9,0).rotation.set(0,0,fx*PI/2);
