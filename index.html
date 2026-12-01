@@ -2908,7 +2908,7 @@ function frameBody(now){
   const U=info.up,c0=info.cam,azU=Math.atan2(U[0]-c0[0],U[2]-c0[2]),elU=Math.atan2(U[1]-c0[1],Math.hypot(U[0]-c0[0],U[2]-c0[2]));
   idleK+=((walker.mode==='idle'&&!ptr?1:0)-idleK)*Math.min(1,dt*.35);driftAz+=((Math.sin(t*.043)*.07+Math.sin(t*.017)*.05)*idleK-driftAz)*Math.min(1,dt*1.5);const az=walker.az+angD(azU,walker.az)*k*.5-yaw-px*.35+driftAz,el=Math.max(-1.2,Math.min(1.45,walker.el+(elU-walker.el)*k+pitch-py*.2));
   camera.position.set(walker.pos.x,walker.pos.y+Math.sin(walker.dist*2.4)*.05*Math.min(1,walker.v)+Math.sin(t*.4)*.03,walker.pos.z);
-  ld.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));camera.lookAt(camera.position.x+ld.x,camera.position.y+ld.y,camera.position.z+ld.z);
+  ld.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));camera.lookAt(camera.position.x+ld.x,camera.position.y+ld.y,camera.position.z+ld.z);if(DEV.cam){camera.position.copy(DEV.cam.p);camera.lookAt(DEV.cam.l);}
   setListener(ac);setListener(fxAc);
   {const V=tripT&&tripT.v,I=V&&V.userData.interior;if(I&&V.parent){cabinLight.intensity=.7;cabinLight.position.copy(I.userData.lampAt);I.localToWorld(cabinLight.position);}else cabinLight.intensity=0;}try{tick(t,dt,skyK);}catch(err){if(frameErr++<5)console.error('tick',err);}if(envDirty||now-envAt>9000){envAt=now;envDirty=0;envUpdate();}tripFog();dbSync();if(dboard.pending)dbUpload();{const uk=Math.max(0,Math.min(1,(-camera.matrixWorld.elements[9]-.22)/.25)),nt=tod<6.5||tod>18.5;consLines.forEach(c=>{c.m.opacity=Math.max(c.m.opacity,uk*(c.always||nt?.62:.48));});}if(!(compiling&&performance.now()-compileAt<4000)){if(post&&qualLevel==='rich'&&standby==='none'){post.bl.strength=BLOOM[curKind]||.3;post.c.render();}else renderer.render(scene,camera);}tripFogEnd();if(standby==='none')grainTick(now);
   if(!fpsDone&&standby==='none'&&t>5){fpsAcc+=dt;fpsN++;if(fpsAcc>8){fpsDone=true;const avg=fpsN/fpsAcc;if(avg<30&&qualLevel!=='light'){qualLevel=qualLevel==='rich'?'normal':'light';applyQuality();window.__qualPaint&&window.__qualPaint();toast(qualLevel==='normal'?'この端末に合わせて描画を「ふつう」にしました。設定の「描画」で戻せます':'この端末に合わせて描画を軽くしました（影なし）。設定の「描画」で戻せます');if(qualLevel==='normal'){fpsDone=false;fpsAcc=0;fpsN=0;}}}}
@@ -3168,14 +3168,18 @@ function stnLamp(S,st,x,z,y0,lamps,M){const g=new T.Group();g.position.set(x,y0,
   else if(st.lamp==='mush'){add(new T.Mesh(new T.CylinderGeometry(.1,.16,3,8),new T.MeshStandardMaterial({color:0xd8d4c4,roughness:.9})),0,1.5,0);const c=add(new T.Mesh(new T.SphereGeometry(.7,16,8,0,PI*2,0,PI/2),em(lc,.85)),0,3,0);c.scale.y=.55;c.material.side=T.DoubleSide;lamps.push(c);gl(3.4,0,2.9,0);}
   else {add(new T.Mesh(new T.CylinderGeometry(.02,.02,3.6,6),new T.MeshStandardMaterial({color:0xf4f4f6,roughness:.4})),0,1.8,0);const d=add(new T.Mesh(new T.CylinderGeometry(.34,.34,.04,24),em(lc)),0,3.62,0);lamps.push(d);gl(2.6,0,3.55,0);}
   return g;}
+/* 駅の物（待合室・時計・ベンチ・ホームの縁石と骨組み）はBlenderで作ったglb。一度だけ読み、使う所で複製する */
+const glbP={};function stnGlb(name){return glbP[name]||(glbP[name]=import('three/addons/loaders/GLTFLoader.js').then(m=>new Promise((ok,ng)=>new m.GLTFLoader().load('models/'+name+'.glb',gl=>{gl.scene.traverse(o=>{if(o.isMesh&&o.material.map){o.material.map.colorSpace=T.SRGBColorSpace;o.material.map.anisotropy=8;o.material.needsUpdate=true;}});ok(gl.scene);},undefined,ng))));}
+function roomGlb(){return stnGlb('station_room_harbor');}
+/* glbを複製してgに入れ、影を付ける。駅を作り直して外れていたら何もしない */
+function putGlb(g,name,each){stnGlb(name).then(src=>{if(!g.parent)return;const m=src.clone(true);m.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;if(each)each(o);});g.add(m);}).catch(e=>console.warn(name,e));}
 /* 待合室: 線路の向かい（中心 x, z）。地面 y0 */
 function stnRoom(S,st,x,z,y0,side,lamps,M){const g=new T.Group();g.position.set(x,y0,z);S.add(g);const add=(o,px,py,pz)=>{o.position.set(px,py,pz);g.add(o);return o;};const fx=side;// 戸口は線路側（-x 方向に side を掛けた向き）
   const winM=new T.MeshBasicMaterial({color:0xffc878,side:T.DoubleSide});const wl=(px,py,pz,sz)=>{const s=glow(0xffc878,sz||2,.6);add(s,px,py,pz);lamps.push(s);};
   const facePlane=(w,h,px,py,pz,m)=>{const p=add(new T.Mesh(new T.PlaneGeometry(w,h),m),px,py,pz);p.rotation.y=fx*PI/2;return p;};
-  if(st.room==='brick'){const bm=new T.MeshStandardMaterial({color:0x8a4634,roughness:.95,map:ashlarTex('rgb(150,80,60)',[3,2]).map});add(new T.Mesh(new T.BoxGeometry(3.4,3.2,5.2),bm),0,1.6,0);
-    const rf=new T.MeshStandardMaterial({color:0x6a3a2c,roughness:.9});[-1,1].forEach(s=>{const r=add(new T.Mesh(new T.BoxGeometry(2.3,.14,5.8),rf),s*.95,3.75,0);r.rotation.z=-s*.55;});
-    add(new T.Mesh(new T.BoxGeometry(.5,1.2,.5),bm),.8,4.3,1.6);[-1.3,1.3].forEach(dz=>{facePlane(.8,1.2,fx*1.72,1.9,dz,winM);add(new T.Mesh(new T.CylinderGeometry(.4,.4,.06,16,1,false,0,PI),winM),fx*1.72,2.5,dz).rotation.set(0,0,fx*PI/2);});
-    facePlane(.95,2.1,fx*1.72,1.05,0,new T.MeshStandardMaterial({color:0x22303a,roughness:.8,side:T.DoubleSide}));wl(fx*1.9,2,0,2.4);}
+  if(st.room==='brick'){roomGlb().then(src=>{if(!g.parent)return;const m=src.clone(true);m.rotation.y=side<0?0:PI;m.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;
+      /* 夜は強さが1.4倍になるので、光の色を0.55倍にして白く飛ばさず町の窓の琥珀色に揃える */
+      if(/Glass/.test(o.name)){o.material=new T.MeshStandardMaterial({color:0x26292e,emissive:new T.Color(0xffc878).multiplyScalar(.55),emissiveIntensity:1,roughness:.2});lamps.push(o);}});g.add(m);}).catch(e=>console.warn('roomGlb',e));}/* 硝子が自分で光るので、窓の前のにじみは置かない。重ねると夜に白く飛ぶ */
   else if(st.room==='dome'){const sm_=new T.MeshStandardMaterial({color:0xd0a47a,roughness:1,map:ashlarTex('rgb(200,160,120)',[3,1]).map});add(new T.Mesh(new T.CylinderGeometry(2.4,2.5,2.8,20),sm_),0,1.4,0);
     const d=add(new T.Mesh(new T.SphereGeometry(2.4,20,10,0,PI*2,0,PI/2),sm_),0,2.8,0);add(new T.Mesh(new T.ConeGeometry(.12,.7,6),new T.MeshStandardMaterial({color:0xb08a3a,metalness:.6,roughness:.4})),0,5.4,0);
     facePlane(1.0,1.9,fx*2.42,.95,0,new T.MeshStandardMaterial({color:0x6a4a32,side:T.DoubleSide}));add(new T.Mesh(new T.CylinderGeometry(.5,.5,.06,16,1,false,0,PI),new T.MeshStandardMaterial({color:0x6a4a32,side:T.DoubleSide})),fx*2.42,1.9,0).rotation.set(0,0,fx*PI/2);
@@ -3234,8 +3238,8 @@ function addStation(){if(!world||!info.route)return;const c0=info.cam,L0=info.lo
   const st_=stnOf(curKind),M_={woodM,ironS,brassM,ironM};
   /* ホーム: 世界ごとの床、縁石、下は支柱 */
   const plat=new T.Mesh(new T.BoxGeometry(3.6,.22,22),stnPlatMat(st_,plankM));plat.position.set(side*3.5,.9,0);plat.userData.pick='station';S.add(plat);
-  const edge=new T.Mesh(new T.BoxGeometry(.46,.27,22.3),new T.MeshStandardMaterial({color:st_.edge,roughness:1}));edge.position.set(side*1.9,.9,0);S.add(edge);
-  for(let i=0;i<6;i++)[1.9,5.1].forEach(xx=>{const p=new T.Mesh(new T.BoxGeometry(.22,.8,.22),woodM);p.position.set(side*xx,.4,-10+i*4);S.add(p);});
+  /* 縁石と床下の骨組み。glbは線路の右側の形なので、左側ではxを裏返す。縁石の色は世界ごとに掛ける */
+  {const pg=new T.Group();pg.scale.x=side;S.add(pg);putGlb(pg,'station_plat_frame');putGlb(pg,'station_plat_edge',o=>{o.material=o.material.clone();o.material.color.set(st_.edge);});}
   const back=new T.Mesh(new T.BoxGeometry(.1,.9,22),plankM);back.position.set(side*5.3,.45,0);S.add(back);
   /* 駅名票: 琺瑯の板。向かい側の鉄柱に */
   const name=document.getElementById('name').textContent;
@@ -3243,17 +3247,13 @@ function addStation(){if(!world||!info.route)return;const c0=info.cam,L0=info.lo
   [-4.4,-1.6].forEach(z=>{const p=new T.Mesh(new T.CylinderGeometry(.06,.08,3.2,8),ironM);p.position.set(-side*4.2,1.6,z);S.add(p);const cap=new T.Mesh(new T.SphereGeometry(.1,8,6),ironS);cap.position.set(-side*4.2,3.22,z);S.add(cap);});
   /* 時計: 真鍮の縁、古びた文字盤 */
   const clk=new T.Group();clk.position.set(-side*4.2,4.1,5);clk.rotation.y=side*PI/2;
-  const face=new T.Mesh(new T.CircleGeometry(.52,32),new T.MeshStandardMaterial({map:clockFace(),roughness:.6,side:T.DoubleSide}));clk.add(face);const rim=new T.Mesh(new T.TorusGeometry(.54,.05,10,40),brassM);clk.add(rim);
+  const face=new T.Mesh(new T.CircleGeometry(.52,32),new T.MeshStandardMaterial({map:clockFace(),roughness:.6,side:T.DoubleSide}));clk.add(face);
+  /* 柱・胴・縁はglb。文字盤と針はここで作る */
+  putGlb(clk,'station_clock');
   const hh=new T.Mesh(new T.BoxGeometry(.05,.3,.015),ironS),mh=new T.Mesh(new T.BoxGeometry(.04,.44,.015),ironS);hh.position.set(0,.12,.02);mh.position.set(0,.19,.03);const hp=new T.Group(),mp=new T.Group();hp.add(hh);mp.add(mh);clk.add(hp,mp);const pin=new T.Mesh(new T.SphereGeometry(.035,8,6),brassM);pin.position.z=.04;clk.add(pin);S.add(clk);
-  const cp=new T.Mesh(new T.CylinderGeometry(.07,.1,3.6,8),ironM);cp.position.set(-side*4.2,1.8,5);S.add(cp);const arm=new T.Mesh(new T.BoxGeometry(.06,.06,.6),ironS);arm.position.set(-side*4.2,3.55,5);S.add(arm);
   /* ベンチ: 木の桟と鉄の脚 */
   const bench=new T.Group();
-  const legG=geoC('benchLeg',()=>{const sh=new T.Shape();sh.moveTo(-.3,0);sh.quadraticCurveTo(-.22,.18,-.26,.44);sh.lineTo(.3,.44);sh.quadraticCurveTo(.3,.6,.36,.68);sh.quadraticCurveTo(.46,.92,.42,1.08);sh.lineTo(.37,1.08);sh.quadraticCurveTo(.4,.9,.3,.72);sh.quadraticCurveTo(.22,.6,.22,.5);sh.lineTo(-.18,.5);sh.quadraticCurveTo(-.15,.62,-.26,.66);sh.quadraticCurveTo(-.32,.6,-.28,.5);sh.lineTo(-.34,.5);sh.quadraticCurveTo(-.3,.2,-.38,0);sh.closePath();
-    const h=new T.Path();h.moveTo(-.18,.08);h.quadraticCurveTo(0,.32,.18,.08);h.quadraticCurveTo(0,.2,-.18,.08);sh.holes.push(h);const ge=new T.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2,curveSegments:12});ge.translate(0,0,-.025);return ge;});
-  const slatG=geoC('benchSlat',()=>rbox(.13,.045,2.3,.02));
-  [-.22,-.06,.1,.26].forEach(xx=>{const sl=new T.Mesh(slatG,woodM);sl.position.set(xx,.5,0);bench.add(sl);});
-  [[.33,.74],[.36,.88],[.39,1.02]].forEach(([xx,yy])=>{const sl=new T.Mesh(slatG,woodM);sl.position.set(xx,yy,0);sl.rotation.z=-.28;sl.scale.set(1,1.4,1);bench.add(sl);});
-  [-1.02,1.02].forEach(z=>{const lg=new T.Mesh(legG,ironS);lg.position.set(0,0,z);bench.add(lg);});
+  putGlb(bench,'station_bench');
   bench.position.set(side*4.3,1.0,2.4);bench.rotation.y=side>0?PI:0;S.add(bench);
   /* 灯り・上屋: 世界ごと */
   const lamps=[];[-9,9].forEach(z=>stnLamp(S,st_,side*4.6,z,1.01,lamps,M_));stnCanopy(S,st_,side,M_,info.eye(px,pz)+.9-gy);
@@ -3720,7 +3720,9 @@ if(DEV.on){
       if(m.vertexColors&&!o.geometry.attributes.color)why='頂点色が無い（黒く出る）';else{c.copy(m.color);const L=.2126*c.r+.7152*c.g+.0722*c.b,E=m.emissive?(m.emissive.r+m.emissive.g+m.emissive.b)*(m.emissiveIntensity||0):0;if(L<.012&&E<.05&&!m.map)why='ほぼ黒 #'+m.color.getHexString();}
       if(why){const k=why+'|'+(o.geometry.type||'');const v=out.get(k)||{why,geo:o.geometry.type,n:0,ex:o};v.n++;out.set(k,v);}});});
     const L=[...out.values()].sort((a,b)=>a.why<b.why?-1:1);$('devLint').innerHTML=L.length?L.map(v=>`<div class="${v.why.startsWith('頂点')?'ng':''}">${v.why}（${v.geo} ×${v.n}）</div>`).join(''):'見つかりませんでした';console.log('lint',L);};
-  window.__dev={swap,run,lint,errs:DEV.errs};setTimeout(paint,300);
+  /* 比較画像を同じ角度で撮るため、駅を基準にした位置へ視点を固定する */
+  const view=(p,l)=>{const S=info.station&&info.station.g;if(!S){DEV.cam=null;return false;}S.updateMatrixWorld(true);DEV.cam={p:S.localToWorld(new T.Vector3(...p)),l:S.localToWorld(new T.Vector3(...l))};return true;};const setTod=h=>{todMode=String(h);paint();};
+  window.__dev={swap,run,lint,errs:DEV.errs,view,setTod,info:()=>info,T,scene,renderer};setTimeout(paint,300);
 }
 })();
 </script>
