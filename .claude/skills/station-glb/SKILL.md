@@ -26,9 +26,9 @@ description: 駅の待合室・時計・ベンチ・ホームの縁石と骨組�
 
 ## コミットの前のフック
 
-`.claude/settings.json`のフックが、`git commit`の前に`.claude/hooks/check-glb.py`を流す。次のどれかに当たると、コミットを止めて理由を返す。
+`.claude/settings.json`のフックが、`git commit`の前に`.claude/hooks/check-glb.py`を流す。確かめるのは、コミットされるインデックスの中身。同じコマンドで`git add`してからコミットするときと、`commit -a`のときは、作業ツリーの中身も確かめる。次のどれかに当たると、コミットを止めて理由を返す。
 
-- glbとして読めない（先頭が`glTF`のバージョン2でない）
+- glbとして読めない（先頭が`glTF`のバージョン2でない、見出しの全長と実際の大きさが違う、チャンクが途中で切れている）
 - 部品1つが2MBを超える、または合わせて3MBを超える
 - `station_room_harbor.glb`に、名前に`Glass`か`Lamp`を含む物が無い
 
