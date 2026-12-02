@@ -3272,10 +3272,12 @@ function clearRailCorridor(){const ST=info.station;if(!ST||!world)return;const S
   const inv=new T.Matrix4().copy(S.matrixWorld).invert(),v=new T.Vector3(),box=new T.Box3(),sph=new T.Sphere(),M=new T.Matrix4(),p=new T.Vector3(),q=new T.Quaternion(),sc=new T.Vector3(),Z=new T.Matrix4().makeScale(0,0,0);
   /* 待合室の中に草木が生えないよう、部屋の床の範囲も空ける */
   const rooms=S.children.filter(c=>c.userData.room).map(c=>c.position);
-  const near=(wp,r)=>{v.copy(wp).applyMatrix4(inv);if(Math.abs(v.x)<2.6+r&&Math.abs(v.z)<172&&v.y>-2-r&&v.y<7)return true;for(const c of rooms){if(Math.abs(v.x-c.x)<2.6+r*.6&&Math.abs(v.z-c.z)<3.4+r*.6&&v.y<c.y+4.5)return true;}return false;};
+  const rail=(wp,r)=>{v.copy(wp).applyMatrix4(inv);return Math.abs(v.x)<2.6+r&&Math.abs(v.z)<172&&v.y>-2-r&&v.y<7;};
+  const inRoom=(wp,r)=>{v.copy(wp).applyMatrix4(inv);for(const c of rooms){if(Math.abs(v.x-c.x)<2.6+r*.6&&Math.abs(v.z-c.z)<3.4+r*.6&&v.y<c.y+4.5)return true;}return false;};
+  const near=(wp,r)=>rail(wp,r)||inRoom(wp,r),cw=new T.Vector3();
   let n=0;const walk=(o,d)=>{if(o===S||o.userData.keepRail||o.userData.pick==='train'||o.userData.pick==='sky'||o.isLight||o.isCamera||o.isPoints||o.isSprite)return;
     if(o.isInstancedMesh){const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();const gr=g.boundingSphere.radius;if(gr>14)return;let ch=0;
-      for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);const L=M.clone().premultiply(o.matrixWorld);L.decompose(p,q,sc);const r=gr*Math.max(sc.x,sc.z)*.55;if(r>0&&near(p,r)){o.setMatrixAt(i,Z);ch=1;n++;}}
+      for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);const L=M.clone().premultiply(o.matrixWorld);L.decompose(p,q,sc);const r=gr*Math.max(sc.x,sc.z)*.55;if(r>0&&(rail(p,r)||inRoom(cw.copy(g.boundingSphere.center).applyMatrix4(L),r))){o.setMatrixAt(i,Z);ch=1;n++;}}
       if(ch)o.instanceMatrix.needsUpdate=true;return;}
     box.setFromObject(o);if(box.isEmpty())return;box.getBoundingSphere(sph);
     if(sph.radius>14){if(d<4)o.children.slice().forEach(c=>walk(c,d+1));return;}
