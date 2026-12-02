@@ -3277,7 +3277,9 @@ function clearRailCorridor(){const ST=info.station;if(!ST||!world)return;const S
   const near=(wp,r)=>rail(wp,r)||inRoom(wp,r),cw=new T.Vector3();
   let n=0;const walk=(o,d)=>{if(o===S||o.userData.keepRail||o.userData.pick==='train'||o.userData.pick==='sky'||o.isLight||o.isCamera||o.isPoints||o.isSprite)return;
     if(o.isInstancedMesh){const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();const gr=g.boundingSphere.radius;if(gr>14)return;let ch=0;
-      for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);const L=M.clone().premultiply(o.matrixWorld);L.decompose(p,q,sc);const r=gr*Math.max(sc.x,sc.z)*.55;if(r>0&&(rail(p,r)||inRoom(cw.copy(g.boundingSphere.center).applyMatrix4(L),r))){o.setMatrixAt(i,Z);ch=1;n++;}}
+      /* 傾いた葉は先が部屋に入るので、形の中心に加えて一番高い所（葉先）でも待合室を判定する */
+      if(!g.userData.tip){const pa=g.attributes.position,t=new T.Vector3();let my=-1e9,n=0;for(let j=0;j<pa.count;j++)my=Math.max(my,pa.getY(j));for(let j=0;j<pa.count;j++)if(pa.getY(j)>my-1e-3){t.x+=pa.getX(j);t.y+=pa.getY(j);t.z+=pa.getZ(j);n++;}g.userData.tip=t.divideScalar(n||1);}
+      for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);const L=M.clone().premultiply(o.matrixWorld);L.decompose(p,q,sc);const r=gr*Math.max(sc.x,sc.z)*.55;if(r>0&&(rail(p,r)||inRoom(cw.copy(g.boundingSphere.center).applyMatrix4(L),r)||inRoom(cw.copy(g.userData.tip).applyMatrix4(L),0))){o.setMatrixAt(i,Z);ch=1;n++;}}
       if(ch)o.instanceMatrix.needsUpdate=true;return;}
     box.setFromObject(o);if(box.isEmpty())return;box.getBoundingSphere(sph);
     if(sph.radius>14){if(d<4)o.children.slice().forEach(c=>walk(c,d+1));return;}
