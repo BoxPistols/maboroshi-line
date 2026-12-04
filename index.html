@@ -3174,7 +3174,7 @@ function roomGlb(){return stnGlb('station_room_harbor');}
 /* glbを複製してgに入れ、影を付ける。駅を作り直して外れていたら何もしない */
 function putGlb(g,name,each){stnGlb(name).then(src=>{if(!g.parent)return;const m=src.clone(true);m.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;if(each)each(o);});g.add(m);}).catch(e=>console.warn(name,e));}
 /* 待合室: 線路の向かい（中心 x, z）。地面 y0 */
-function stnRoom(S,st,x,z,y0,side,lamps,M){const g=new T.Group();g.position.set(x,y0,z);S.add(g);const add=(o,px,py,pz)=>{o.position.set(px,py,pz);g.add(o);return o;};const fx=side;// 戸口は線路側（-x 方向に side を掛けた向き）
+function stnRoom(S,st,x,z,y0,side,lamps,M){const g=new T.Group();g.position.set(x,y0,z);g.userData.room=true;g.userData.keepRail=true;S.add(g);const add=(o,px,py,pz)=>{o.position.set(px,py,pz);g.add(o);return o;};const fx=side;// 戸口は線路側（-x 方向に side を掛けた向き）
   const winM=new T.MeshBasicMaterial({color:0xffc878,side:T.DoubleSide});const wl=(px,py,pz,sz)=>{const s=glow(0xffc878,sz||2,.6);add(s,px,py,pz);lamps.push(s);};
   const facePlane=(w,h,px,py,pz,m)=>{const p=add(new T.Mesh(new T.PlaneGeometry(w,h),m),px,py,pz);p.rotation.y=fx*PI/2;return p;};
   if(st.room==='brick'){roomGlb().then(src=>{if(!g.parent)return;const m=src.clone(true);m.rotation.y=side<0?0:PI;m.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;
@@ -3182,8 +3182,8 @@ function stnRoom(S,st,x,z,y0,side,lamps,M){const g=new T.Group();g.position.set(
       if(/Glass/.test(o.name)){o.material=new T.MeshStandardMaterial({color:0x26292e,emissive:new T.Color(0xffc878).multiplyScalar(.55),emissiveIntensity:1,roughness:.2,side:T.DoubleSide});lamps.push(o);}
       /* 天井の灯りの玉。部屋の中だけを照らす影なしの光を付け、強さは玉の光り方（夜に上がる）に合わせる */
       else if(/Lamp/.test(o.name)){o.castShadow=false;o.material=new T.MeshStandardMaterial({color:0x3a3228,emissive:0xffd29a,emissiveIntensity:1,roughness:.3});lamps.push(o);
-        const pl=new T.PointLight(0xffc880,0,7,2);pl.castShadow=false;o.geometry.computeBoundingSphere();pl.position.copy(o.geometry.boundingSphere.center);pl.position.y-=.15;o.add(pl);
-        o.onBeforeRender=()=>{pl.intensity=Math.max(0,o.material.emissiveIntensity-.3)*6;};}});g.add(m);}).catch(e=>console.warn('roomGlb',e));}/* 硝子が自分で光るので、窓の前のにじみは置かない。重ねると夜に白く飛ぶ */
+        const pl=new T.PointLight(0xffc880,0,9,2);pl.castShadow=false;o.geometry.computeBoundingSphere();pl.position.copy(o.geometry.boundingSphere.center);pl.position.y-=.15;o.add(pl);
+        /* 灯りが画面の外でも部屋を照らすよう、明るさは毎こまの処理で合わせる */o.userData.pl=pl;}});g.add(m);}).catch(e=>console.warn('roomGlb',e));}/* 硝子が自分で光るので、窓の前のにじみは置かない。重ねると夜に白く飛ぶ */
   else if(st.room==='dome'){const sm_=new T.MeshStandardMaterial({color:0xd0a47a,roughness:1,map:ashlarTex('rgb(200,160,120)',[3,1]).map});add(new T.Mesh(new T.CylinderGeometry(2.4,2.5,2.8,20),sm_),0,1.4,0);
     const d=add(new T.Mesh(new T.SphereGeometry(2.4,20,10,0,PI*2,0,PI/2),sm_),0,2.8,0);add(new T.Mesh(new T.ConeGeometry(.12,.7,6),new T.MeshStandardMaterial({color:0xb08a3a,metalness:.6,roughness:.4})),0,5.4,0);
     facePlane(1.0,1.9,fx*2.42,.95,0,new T.MeshStandardMaterial({color:0x6a4a32,side:T.DoubleSide}));add(new T.Mesh(new T.CylinderGeometry(.5,.5,.06,16,1,false,0,PI),new T.MeshStandardMaterial({color:0x6a4a32,side:T.DoubleSide})),fx*2.42,1.9,0).rotation.set(0,0,fx*PI/2);
@@ -3266,14 +3266,20 @@ function addStation(){if(!world||!info.route)return;const c0=info.cam,L0=info.lo
   S.userData.pick='station';S.traverse(o=>{if(o.isMesh&&o!==plat)o.castShadow=true;});
   const bp=worldOf(side*3.5,0,1.5);bp.y=info.eye(bp.x,bp.z)+.9;const ride=new T.Vector3(0,(GATE_EYE[curKind]||4.2)+1.2,-6.6);
   info.station={g:S,pos:new T.Vector3(px,gy,pz),dir,railY:gy,board:bp,rideOff:ride,lamps,sign};try{dbAttach();}catch(err){console.warn('dboard',err);}
-  growAcc=0;addSapling();loadRings();const t0=tick;tick=(t,dt,sk)=>{t0(t,dt,sk);ringsTick(t);const d=new Date(),ha=(d.getHours()%12+d.getMinutes()/60)/12*PI*2,ma=(d.getMinutes()+d.getSeconds()/60)/60*PI*2;hp.rotation.z=-ha;mp.rotation.z=-ma;const nk=1-palette(tod).day;lamps.forEach((l,i)=>{if(l.isSprite)l.material.opacity=.2+nk*.7+Math.sin(t*2+i)*.04;else l.material.emissiveIntensity=.2+nk*1.2;});if(vehicle)puffsTick(vehicle,dt);};}
+  growAcc=0;addSapling();loadRings();const t0=tick;tick=(t,dt,sk)=>{t0(t,dt,sk);ringsTick(t);const d=new Date(),ha=(d.getHours()%12+d.getMinutes()/60)/12*PI*2,ma=(d.getMinutes()+d.getSeconds()/60)/60*PI*2;hp.rotation.z=-ha;mp.rotation.z=-ma;const nk=1-palette(tod).day;lamps.forEach((l,i)=>{if(l.isSprite)l.material.opacity=.2+nk*.7+Math.sin(t*2+i)*.04;else{l.material.emissiveIntensity=.2+nk*1.2;if(l.userData.pl)l.userData.pl.intensity=Math.max(0,l.material.emissiveIntensity-.3)*8;}});if(vehicle)puffsTick(vehicle,dt);};}
 /* 線路の帯（左右 2.6m＋物の大きさ）には何も置かない。木・岩・家などが線路に乗っていたら外す */
 function clearRailCorridor(){const ST=info.station;if(!ST||!world)return;const S=ST.g;world.updateMatrixWorld(true);
   const inv=new T.Matrix4().copy(S.matrixWorld).invert(),v=new T.Vector3(),box=new T.Box3(),sph=new T.Sphere(),M=new T.Matrix4(),p=new T.Vector3(),q=new T.Quaternion(),sc=new T.Vector3(),Z=new T.Matrix4().makeScale(0,0,0);
-  const near=(wp,r)=>{v.copy(wp).applyMatrix4(inv);return Math.abs(v.x)<2.6+r&&Math.abs(v.z)<172&&v.y>-2-r&&v.y<7;};
+  /* 待合室の中に草木が生えないよう、部屋の床の範囲も空ける */
+  const rooms=S.children.filter(c=>c.userData.room).map(c=>c.position);
+  const rail=(wp,r)=>{v.copy(wp).applyMatrix4(inv);return Math.abs(v.x)<2.6+r&&Math.abs(v.z)<172&&v.y>-2-r&&v.y<7;};
+  const inRoom=(wp,r)=>{v.copy(wp).applyMatrix4(inv);for(const c of rooms){if(Math.abs(v.x-c.x)<2.6+r*.6&&Math.abs(v.z-c.z)<3.4+r*.6&&v.y<c.y+4.5)return true;}return false;};
+  const near=(wp,r)=>rail(wp,r)||inRoom(wp,r),cw=new T.Vector3();
   let n=0;const walk=(o,d)=>{if(o===S||o.userData.keepRail||o.userData.pick==='train'||o.userData.pick==='sky'||o.isLight||o.isCamera||o.isPoints||o.isSprite)return;
     if(o.isInstancedMesh){const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();const gr=g.boundingSphere.radius;if(gr>14)return;let ch=0;
-      for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);const L=M.clone().premultiply(o.matrixWorld);L.decompose(p,q,sc);const r=gr*Math.max(sc.x,sc.z)*.55;if(r>0&&near(p,r)){o.setMatrixAt(i,Z);ch=1;n++;}}
+      /* 傾いた葉は先が部屋に入るので、形の中心に加えて一番高い所（葉先）でも待合室を判定する */
+      if(!g.userData.tip){const pa=g.attributes.position,t=new T.Vector3();let my=-1e9,n=0;for(let j=0;j<pa.count;j++)my=Math.max(my,pa.getY(j));for(let j=0;j<pa.count;j++)if(pa.getY(j)>my-1e-3){t.x+=pa.getX(j);t.y+=pa.getY(j);t.z+=pa.getZ(j);n++;}g.userData.tip=t.divideScalar(n||1);}
+      for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);const L=M.clone().premultiply(o.matrixWorld);L.decompose(p,q,sc);const r=gr*Math.max(sc.x,sc.z)*.55;if(r>0&&(rail(p,r)||inRoom(cw.copy(g.boundingSphere.center).applyMatrix4(L),r)||inRoom(cw.copy(g.userData.tip).applyMatrix4(L),0))){o.setMatrixAt(i,Z);ch=1;n++;}}
       if(ch)o.instanceMatrix.needsUpdate=true;return;}
     box.setFromObject(o);if(box.isEmpty())return;box.getBoundingSphere(sph);
     if(sph.radius>14){if(d<4)o.children.slice().forEach(c=>walk(c,d+1));return;}
