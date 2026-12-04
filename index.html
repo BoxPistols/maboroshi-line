@@ -2373,6 +2373,8 @@ let seed=0,curKind='harbor';try{const m=(location.hash||'').slice(1).match(/^(?:
 const FIXED_SEED={harbor:96843,desert:24680,reef:13579,snow:555,sky:59036,forest:17592,mirror:36397,green:70707};seed=FIXED_SEED[curKind]||96843;
 const KIND_NAME={harbor:'港町',desert:'宇宙の砂漠',reef:'海底都市',snow:'雪原の駅',sky:'雲海の浮島',forest:'光る森',mirror:'鏡の塩原',green:'硝子の温室'},SKY_LABEL={harbor:['夜空を見る','港に戻る'],desert:['空を見る','地上に戻る'],reef:['見上げる','街に戻る'],snow:['夜空を見る','駅に戻る'],sky:['空を見上げる','島に戻る'],forest:['梢の空を見る','森に戻る'],mirror:['空を見る','地平に戻る']};
 const keyOf=(k,s)=>k==='harbor'?String(s):k+'-'+s,recKey=x=>keyOf(x.kind||'harbor',x.seed),curKey=()=>keyOf(curKind,seed);
+/* 星座の光(consBoost)と空の回り(skySpin)は、最初の世界を作るときに硝子の温室が映り込みのために一度動かす(tick)ので、それより前に置く */
+let consBoost=0,skySpin=0;
 let info=build(curKind,seed);musicSeed=seed;
 let skyOn=false,skyK=0,soundOn=false,px=0,py=0,tpx=0,tpy=0;
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2388,7 +2390,7 @@ function richShadows(){const big=qualLevel==='rich'?4096:2048,an=qualLevel==='ri
 window.addEventListener('resize',resize);resize();
 window.addEventListener('pointermove',e=>{if(reduce||e.pointerType!=='mouse')return;tpx=(e.clientX/window.innerWidth-.5)*.4;tpy=(e.clientY/window.innerHeight-.5)*.4;});
 /* ================= 触れる・寄ってくる・空をなでる・行きたい所へ・散歩 ================= */
-let yaw=0,pitch=0,vYaw=0,vPitch=0,resetLook=false,attractP=null,consBoost=0,skySpin=0;
+let yaw=0,pitch=0,vYaw=0,vPitch=0,resetLook=false,attractP=null;
 const viewEl=document.getElementById('view');
 const ray=new T.Raycaster(),ndc=new T.Vector2(),fw=new T.Vector3();
 let pickables=[];
