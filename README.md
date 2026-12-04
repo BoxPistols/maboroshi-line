@@ -30,7 +30,7 @@
 npx serve .
 ```
 
-- three.js 0.170 と書体を CDN（jsDelivr・Google Fonts）から読み込むので、通信が必要です
+- three.js 0.187 と書体を CDN（jsDelivr・Google Fonts）から読み込むので、通信が必要です
 - WebGL2 が使えるブラウザが必要です（今の iPhone / Android / Mac / Windows の主要ブラウザ）
 - ホーム画面への追加や、画面を閉じたあとの音の再生を確実にするには、HTTPS で配信してください（Vercel、GitHub Pages など）
 - Chrome 157 以降（パソコン）では、駅の発車標をじかに押して行き先を選べます（HTML-in-Canvas）。ほかの環境では手元の切符で選びます

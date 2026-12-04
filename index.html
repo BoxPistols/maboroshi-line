@@ -536,7 +536,7 @@ body.traveling .mvpad,body.calm .mvpad,body.standby .mvpad,body.choosing .mvpad{
 <div id="fade" aria-hidden="true"></div>
 <div id="fail" hidden>この端末では3D表示（WebGL）が使えないため、景色を表示できません。</div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -560,7 +560,7 @@ let renderer;
 try{renderer=new T.WebGLRenderer({canvas,antialias:true});}catch(e){document.getElementById('fail').hidden=false;document.getElementById('fade').style.opacity=0;return;}
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();const f=document.getElementById('fail');f.textContent='描画が止まりました。読み込み直します…';f.hidden=false;setTimeout(()=>location.reload(),1800);});
 T.ShaderLib.points.vertexShader=T.ShaderLib.points.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\n\tgl_PointSize=min(gl_PointSize,40.0);');
-renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
 /* 端末に合わせた描画の段: 豊か（パソコン）／ふつう（スマホ・タブレット）／軽い（影なし） */
 const IS_PC=(()=>{try{const fine=matchMedia('(pointer:fine)').matches&&matchMedia('(hover:hover)').matches,touch=navigator.maxTouchPoints>1&&!fine,mob=/iPhone|iPad|Android|Mobile/i.test(navigator.userAgent),mem=navigator.deviceMemory||8;return fine&&!touch&&!mob&&mem>=4&&Math.min(screen.width,screen.height)>=700;}catch(e){return false;}})();
 let qualLevel=(()=>{try{const q=JSON.parse(localStorage.getItem('town.settings')||'{}').qual;if(q==='light'||q==='normal'||q==='rich')return q;}catch(e){}return IS_PC?'rich':'normal';})();
