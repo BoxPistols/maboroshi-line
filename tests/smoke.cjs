@@ -11,11 +11,31 @@ const IGNORE = [/GPU stall due to ReadPixels/, /Automatic fallback to software W
 
 (async () => {
   const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1', '--directory', root], { stdio: 'ignore' });
-  await new Promise((r) => setTimeout(r, 1000));
+  try {
+    await waitForServer(`http://127.0.0.1:${PORT}/`);
+    process.exitCode = await run(paths);
+  } finally {
+    server.kill();
+  }
+})();
+
+/** 配信が応答するまで待つ（決め打ちの待ち時間にしない） */
+async function waitForServer(url, ms = 15_000) {
+  const end = Date.now() + ms;
+  for (;;) {
+    try { await fetch(url); return; } catch (e) {
+      if (Date.now() > end) throw new Error(`配信が始まりませんでした: ${url}`);
+      await new Promise((r) => setTimeout(r, 200));
+    }
+  }
+}
+
+async function run(paths) {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   let failed = 0;
   for (const path of paths) {
-    const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const page = await context.newPage();
     const errors = [];
     // CDNに届かない環境（手元の検証）では、CDN_DIR に置いた three を代わりに返す
     if (process.env.CDN_DIR) {
@@ -42,9 +62,8 @@ const IGNORE = [/GPU stall due to ReadPixels/, /Automatic fallback to software W
     }
     if (errors.length) { failed++; console.log(`✘ ${path}\n  ${errors.join('\n  ')}`); }
     else console.log(`✓ ${path}`);
-    await page.close();
+    await context.close();
   }
   await browser.close();
-  server.kill();
-  process.exit(failed ? 1 : 0);
-})();
+  return failed ? 1 : 0;
+}
