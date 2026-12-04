@@ -1,0 +1,27 @@
+name: smoke
+# 8つのワールドをURLで直接開き、ページのエラーが出ないことを確かめる。
+# 公開はVercelが行う（mainへのpushで自動デプロイ）。ここでは開いて止まらないことだけを見る
+on:
+  pull_request:
+    paths: ["index.html", "models/**", "tests/**", ".github/workflows/smoke.yml"]
+  push:
+    branches: [main]
+    paths: ["index.html", "models/**", "tests/**", ".github/workflows/smoke.yml"]
+concurrency:
+  group: smoke-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --prefix /tmp/pw playwright@1.65.2
+      - run: npx --prefix /tmp/pw playwright install --with-deps chromium
+      - name: 8つのワールドを直接開く
+        run: NODE_PATH=/tmp/pw/node_modules node tests/smoke.cjs . "" "#snow-1" "#green-1" "#desert-1" "#reef-1" "#sky-1" "#forest-1" "#mirror-1"
