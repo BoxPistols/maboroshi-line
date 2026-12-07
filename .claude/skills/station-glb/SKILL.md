@@ -10,7 +10,7 @@ description: 駅の待合室・時計・ベンチ・ホームの縁石と骨組�
 ## 前提
 
 - glbはこのリポジトリで直接直さない。元のスクリプト（blender-ai-guideの`maboroshi-station/`）を直し、作り直して写す
-- blender-ai-guideが手元に無ければ、`/Users/ai/dev/design/3D`のように取ってきて、`docs/setup.md`の手順でBlender 5.2 LTSと`bl.sh`を用意する
+- blender-ai-guideが手元に無ければ、`/Users/ai/dev/design/3D/blender-ai-guide`のように取ってきて、`docs/setup.md`の手順でBlender 5.2 LTSと`bl.sh`を用意する
 - `bl.sh`とgitは、Claude Codeのsandboxの外で実行する
 - Blenderを`bl.sh`（画面なし）で動かしたか、MCP（画面のBlender）で動かしたかを、報告に毎回書く。画面のBlenderのファイルは、利用者に聞いてから保存する
 
