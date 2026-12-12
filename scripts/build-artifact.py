@@ -18,6 +18,7 @@ import base64, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist-artifact'))
+MARK = '.artifact-build'
 ARTIFACT_URL = 'https://claude.ai/artifact/VQAUq1DxmLsGBY52FkZxhk'
 SEARCH = ('A 3D clock and ambient screen you can leave running. Eight imaginary worlds joined by one railway: '
           'a harbor town, a cosmic desert, an undersea city, a snowfield station, floating isles, a glowing forest, '
@@ -52,13 +53,30 @@ def main():
     page = must_replace(page, "if(window.claude&&claude.use){const db=await claude.use('db'),user=await claude.use('user');",
                         "if(false){const db=null,user=null;")
 
-    shutil.rmtree(OUT, ignore_errors=True)
+    models_dir = os.path.join(ROOT, 'models')
+    if not os.path.isdir(models_dir):
+        sys.exit(f'駅の部品のフォルダがありません: {models_dir}')
+    # 出力先を消して作り直すので、リポジトリ自身やその上、元の部品の中を指したら止める
+    root_real, out_real = os.path.realpath(ROOT), os.path.realpath(OUT)
+    if os.path.commonpath([root_real, out_real]) == out_real or \
+            os.path.commonpath([os.path.realpath(models_dir), out_real]) == os.path.realpath(models_dir):
+        sys.exit(f'この出力先は使えません（元のファイルを消してしまうため）: {OUT}')
+    # 消すのは、このスクリプトが前に作ったフォルダ（目印あり）か空のフォルダだけ
+    if os.path.exists(OUT):
+        if os.listdir(OUT) and not os.path.exists(os.path.join(OUT, MARK)):
+            sys.exit(f'出力先に別のファイルがあります。空のフォルダか、新しい名前を指定してください: {OUT}')
+        shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'models'))
-    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
-    for f in sorted(os.listdir(os.path.join(ROOT, 'models'))):
+    with open(os.path.join(OUT, MARK), 'w') as fh:
+        fh.write('scripts/build-artifact.py の出力先。作り直すたびに消されます\n')
+    with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8') as fh:
+        fh.write(page)
+    for f in sorted(os.listdir(models_dir)):
         if f.endswith('.glb'):
-            data = base64.b64encode(open(os.path.join(ROOT, 'models', f), 'rb').read()).decode()
-            json.dump({'glb': data}, open(os.path.join(OUT, 'models', f[:-4] + '.json'), 'w'))
+            with open(os.path.join(models_dir, f), 'rb') as fh:
+                data = base64.b64encode(fh.read()).decode()
+            with open(os.path.join(OUT, 'models', f[:-4] + '.json'), 'w') as fh:
+                json.dump({'glb': data}, fh)
     thumb = os.path.join(ROOT, 'docs', 'artifact-thumb.jpg')
     if os.path.exists(thumb):
         shutil.copy(thumb, os.path.join(OUT, 'thumb.jpg'))

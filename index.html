@@ -3776,7 +3776,7 @@ function showTip(txt,ms,force){if(!coach.tips&&!force)return;if(coachShown||tipB
 function hideTip(){coachOn(false);clearTimeout(tipT);setTimeout(()=>{tipBusy=false;const n=tipQ.shift();if(n)setTimeout(()=>showTip(n[0],n[1]),1500);},500);}
 function tipOnce(key,txt,ms){if(coach.seen[key])return;coach.seen[key]=1;saveCoach();showTip(txt,ms);}
 function coachArrive(){const ex=TRIP[curKind]||[];if(!coach.done)return;tipOnce('arr-'+curKind,KIND_NAME[curKind]+'から行ける場所：'+ex.map(e=>'「'+e.hint+'」→'+KIND_NAME[e.to]).join('、'),11000);}
-function restartCoach(){coach.i=0;coach.done=false;coach.tips=true;saveCoach();setHelp(false);segSync();showCoach();}
+function restartCoach(){clearTimeout(tipT);tipQ=[];tipBusy=false;coach.i=0;coach.done=false;coach.tips=true;saveCoach();setHelp(false);segSync();showCoach();}
 setTimeout(()=>{if(!coach.done)showCoach();else coachArrive();},2600);
 /* しばらく触られていなければ、置いたまま時計として使えることを一度だけ知らせる */
 let lastIn=Date.now();['pointerdown','keydown','wheel'].forEach(ev=>window.addEventListener(ev,()=>{lastIn=Date.now();},{passive:true}));
