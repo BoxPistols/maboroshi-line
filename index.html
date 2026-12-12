@@ -3780,7 +3780,7 @@ function restartCoach(){clearTimeout(tipT);tipQ=[];tipBusy=false;coach.i=0;coach
 setTimeout(()=>{if(!coach.done)showCoach();else coachArrive();},2600);
 /* しばらく触られていなければ、置いたまま時計として使えることを一度だけ知らせる */
 let lastIn=Date.now();['pointerdown','keydown','wheel'].forEach(ev=>window.addEventListener(ev,()=>{lastIn=Date.now();},{passive:true}));
-setInterval(()=>{if(coach.done&&standby==='none'&&!traveling&&!anyPanel()&&document.visibilityState==='visible'&&Date.now()-lastIn>90000)tipOnce('standby','置いたままにするなら、下の「待機」で時計つきの額縁になります。',14000);},5000);
+setInterval(()=>{if(coach.done&&coach.tips&&!coach.seen.standby&&standby==='none'&&!traveling&&!anyPanel()&&document.visibilityState==='visible'&&Date.now()-lastIn>90000){wake();tipOnce('standby','置いたままにするなら、下の「待機」で時計つきの額縁になります。',14000);}},5000);
 
 /* ================= 使い方 ================= */
 const helpEl=document.getElementById('help'),bHelp=document.getElementById('b-help');

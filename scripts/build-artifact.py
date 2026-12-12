@@ -65,10 +65,14 @@ def main():
             sys.exit(f'この出力先は使えません（元のファイルを消してしまうため）: {OUT}')
     # 消すのは、このスクリプトが作るファイルだけが入ったフォルダ（空のフォルダを含む）に限る
     if os.path.exists(OUT):
-        ok = {MARK, 'index.html', 'thumb.jpg', 'models'}
-        extra = [x for x in os.listdir(OUT) if x not in ok]
-        if os.path.isdir(os.path.join(OUT, 'models')):
-            extra += ['models/' + x for x in os.listdir(os.path.join(OUT, 'models')) if not x.endswith('.json')]
+        files_ok = {MARK, 'index.html', 'thumb.jpg'}
+        extra = [x for x in os.listdir(OUT)
+                 if not ((x in files_ok and os.path.isfile(os.path.join(OUT, x)) and not os.path.islink(os.path.join(OUT, x)))
+                         or (x == 'models' and os.path.isdir(os.path.join(OUT, x)) and not os.path.islink(os.path.join(OUT, x))))]
+        if 'models' not in extra and os.path.isdir(os.path.join(OUT, 'models')):
+            mo = os.path.join(OUT, 'models')
+            extra += ['models/' + x for x in os.listdir(mo)
+                      if not (x.endswith('.json') and os.path.isfile(os.path.join(mo, x)) and not os.path.islink(os.path.join(mo, x)))]
         if extra or (os.listdir(OUT) and not os.path.exists(os.path.join(OUT, MARK))):
             sys.exit(f'出力先にこのスクリプトが作っていないファイルがあります（{", ".join(extra[:3]) or "目印なし"}）。'
                      f'空のフォルダか、新しい名前を指定してください: {OUT}')
