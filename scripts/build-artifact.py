@@ -63,23 +63,24 @@ def main():
         sr = os.path.realpath(src_path)
         if os.path.commonpath([sr, out_real]) in (out_real, sr):
             sys.exit(f'この出力先は使えません（元のファイルを消してしまうため）: {OUT}')
-    # 消すのは、このスクリプトが作るファイルだけが入ったフォルダ（空のフォルダを含む）に限る
+    # 消すのは、前回このスクリプトが書いたファイル（目印のファイルに一覧を残す）だけが入ったフォルダか、空のフォルダに限る
     if os.path.exists(OUT):
-        files_ok = {MARK, 'index.html', 'thumb.jpg'}
-        extra = [x for x in os.listdir(OUT)
-                 if not ((x in files_ok and os.path.isfile(os.path.join(OUT, x)) and not os.path.islink(os.path.join(OUT, x)))
-                         or (x == 'models' and os.path.isdir(os.path.join(OUT, x)) and not os.path.islink(os.path.join(OUT, x))))]
-        if 'models' not in extra and os.path.isdir(os.path.join(OUT, 'models')):
-            mo = os.path.join(OUT, 'models')
-            extra += ['models/' + x for x in os.listdir(mo)
-                      if not (x.endswith('.json') and os.path.isfile(os.path.join(mo, x)) and not os.path.islink(os.path.join(mo, x)))]
-        if extra or (os.listdir(OUT) and not os.path.exists(os.path.join(OUT, MARK))):
-            sys.exit(f'出力先にこのスクリプトが作っていないファイルがあります（{", ".join(extra[:3]) or "目印なし"}）。'
+        found = set()
+        for d, dirs, files in os.walk(OUT, followlinks=False):
+            for x in files + [y for y in dirs if os.path.islink(os.path.join(d, y))]:
+                found.add(os.path.relpath(os.path.join(d, x), OUT).replace(os.sep, '/'))
+        listed = set()
+        try:
+            with open(os.path.join(OUT, MARK), encoding='utf-8') as fh:
+                listed = set(json.load(fh)['files']) | {MARK}
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+        extra = sorted(found - listed)
+        if extra:
+            sys.exit(f'出力先にこのスクリプトが作っていないファイルがあります（{", ".join(extra[:3])}）。'
                      f'空のフォルダか、新しい名前を指定してください: {OUT}')
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'models'))
-    with open(os.path.join(OUT, MARK), 'w') as fh:
-        fh.write('scripts/build-artifact.py の出力先。作り直すたびに消されます\n')
     with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8') as fh:
         fh.write(page)
     for f in sorted(os.listdir(models_dir)):
@@ -91,6 +92,9 @@ def main():
     thumb = os.path.join(ROOT, 'docs', 'artifact-thumb.jpg')
     if os.path.exists(thumb):
         shutil.copy(thumb, os.path.join(OUT, 'thumb.jpg'))
+    written = sorted(os.path.relpath(os.path.join(d, x), OUT).replace(os.sep, '/') for d, _, fs in os.walk(OUT) for x in fs)
+    with open(os.path.join(OUT, MARK), 'w', encoding='utf-8') as fh:
+        json.dump({'note': 'scripts/build-artifact.py の出力先。作り直すときは、ここに並ぶファイルだけがある場合に限って消す', 'files': written}, fh, ensure_ascii=False)
     print(json.dumps({'out': OUT, 'files': sorted(os.listdir(OUT)) + sorted('models/' + x for x in os.listdir(os.path.join(OUT, 'models')))}, ensure_ascii=False))
 
 
