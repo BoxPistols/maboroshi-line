@@ -25,3 +25,5 @@ jobs:
       - run: npx --prefix /tmp/pw playwright install --with-deps chromium
       - name: 8つのワールドを直接開く
         run: NODE_PATH=/tmp/pw/node_modules node tests/smoke.cjs . "" "#snow-1" "#green-1" "#desert-1" "#reef-1" "#sky-1" "#forest-1" "#mirror-1"
+      - name: 言葉の切り替え（既定は英語、日本語へ切り替えて保持）
+        run: NODE_PATH=/tmp/pw/node_modules node tests/i18n.cjs .
