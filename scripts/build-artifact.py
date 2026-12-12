@@ -56,15 +56,22 @@ def main():
     models_dir = os.path.join(ROOT, 'models')
     if not os.path.isdir(models_dir):
         sys.exit(f'駅の部品のフォルダがありません: {models_dir}')
-    # 出力先を消して作り直すので、リポジトリ自身やその上、元の部品の中を指したら止める
-    root_real, out_real = os.path.realpath(ROOT), os.path.realpath(OUT)
-    if os.path.commonpath([root_real, out_real]) == out_real or \
-            os.path.commonpath([os.path.realpath(models_dir), out_real]) == os.path.realpath(models_dir):
-        sys.exit(f'この出力先は使えません（元のファイルを消してしまうため）: {OUT}')
-    # 消すのは、このスクリプトが前に作ったフォルダ（目印あり）か空のフォルダだけ
+    # 出力先を消して作り直すので、元のファイル（index.html、models/、表紙画像）を含む場所や、その中を指したら止める
+    out_real = os.path.realpath(OUT)
+    sources = [os.path.join(ROOT, 'index.html'), models_dir, os.path.join(ROOT, 'docs', 'artifact-thumb.jpg')]
+    for src_path in sources:
+        sr = os.path.realpath(src_path)
+        if os.path.commonpath([sr, out_real]) in (out_real, sr):
+            sys.exit(f'この出力先は使えません（元のファイルを消してしまうため）: {OUT}')
+    # 消すのは、このスクリプトが作るファイルだけが入ったフォルダ（空のフォルダを含む）に限る
     if os.path.exists(OUT):
-        if os.listdir(OUT) and not os.path.exists(os.path.join(OUT, MARK)):
-            sys.exit(f'出力先に別のファイルがあります。空のフォルダか、新しい名前を指定してください: {OUT}')
+        ok = {MARK, 'index.html', 'thumb.jpg', 'models'}
+        extra = [x for x in os.listdir(OUT) if x not in ok]
+        if os.path.isdir(os.path.join(OUT, 'models')):
+            extra += ['models/' + x for x in os.listdir(os.path.join(OUT, 'models')) if not x.endswith('.json')]
+        if extra or (os.listdir(OUT) and not os.path.exists(os.path.join(OUT, MARK))):
+            sys.exit(f'出力先にこのスクリプトが作っていないファイルがあります（{", ".join(extra[:3]) or "目印なし"}）。'
+                     f'空のフォルダか、新しい名前を指定してください: {OUT}')
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'models'))
     with open(os.path.join(OUT, MARK), 'w') as fh:
