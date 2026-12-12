@@ -67,15 +67,20 @@ def main():
     if os.path.exists(OUT):
         found = set()
         for d, dirs, files in os.walk(OUT, followlinks=False):
-            for x in files + [y for y in dirs if os.path.islink(os.path.join(d, y))]:
-                found.add(os.path.relpath(os.path.join(d, x), OUT).replace(os.sep, '/'))
+            for x in files + dirs:
+                full = os.path.join(d, x)
+                rel = os.path.relpath(full, OUT).replace(os.sep, '/')
+                # フォルダは models だけ、ファイルは一覧どおりの通常のファイルだけを認める。リンクはどれも認めない
+                if os.path.islink(full) or (x in dirs and rel != 'models') or (x in files and not os.path.isfile(full)):
+                    rel += ' (種類が違う)'
+                found.add(rel)
         listed = set()
         try:
             with open(os.path.join(OUT, MARK), encoding='utf-8') as fh:
                 listed = set(json.load(fh)['files']) | {MARK}
         except (OSError, ValueError, KeyError, TypeError):
             pass
-        extra = sorted(found - listed)
+        extra = sorted(found - listed - {'models'})
         if extra:
             sys.exit(f'出力先にこのスクリプトが作っていないファイルがあります（{", ".join(extra[:3])}）。'
                      f'空のフォルダか、新しい名前を指定してください: {OUT}')
