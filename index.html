@@ -645,7 +645,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 window.__mlOK=true;
 /* 言葉を切り替えたら、駅名標（絵に描いた文字）も描き直す */
-I18N.onChange(()=>{if(window.__signRelang)window.__signRelang();});
+I18N.onChange(()=>{if(window.__signRelang)window.__signRelang();if(dboard.el)dbFill();});
 /* 移行の土台: これまでの明るさ・色の計算（旧来の光の扱い）を保つ。新しい版の材質と映り込みはそのまま使う */
 THREE.ColorManagement.enabled=false;
 {const SC=THREE.ShaderChunk;
@@ -3596,8 +3596,8 @@ function dbFill(){const el=dbEl(),hit=dboard.hit,rem=dbRem();
 function dbDraw2D(){const W=640,H=420;let cv=dboard.cv;if(!cv){cv=dboard.cv=document.createElement('canvas');cv.width=W;cv.height=H;}const g=cv.getContext('2d'),el=dboard.el;
   g.fillStyle=stnOf(curKind).board;g.fillRect(0,0,W,H);g.strokeStyle='rgba(232,222,196,.55)';g.lineWidth=2;g.strokeRect(10,10,W-20,H-20);g.strokeRect(16,16,W-32,H-32);
   g.fillStyle='#e8dec4';g.font='600 34px "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';g.textBaseline='middle';g.fillText(I18N.tr('発 車'),40,58);
-  g.font='22px "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';g.textAlign='right';g.fillText(el.querySelector('.db-st').textContent,W-40,58);g.textAlign='left';
-  g.fillStyle='rgba(232,222,196,.7)';g.fillText(I18N.tr('次の汽車')+'　'+el.querySelector('.db-time').textContent+'　'+el.querySelector('.db-rem').textContent,40,112);
+  g.font='22px "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';g.textAlign='right';g.fillText(I18N.tr(el.querySelector('.db-st').textContent),W-40,58);g.textAlign='left';
+  g.fillStyle='rgba(232,222,196,.7)';g.fillText(I18N.tr('次の汽車')+'　'+el.querySelector('.db-time').textContent+'　'+I18N.tr(el.querySelector('.db-rem').textContent),40,112);
   g.fillStyle='rgba(232,222,196,.35)';g.fillRect(40,136,W-80,1);
   const ex=dboard.edges;ex.forEach((e,i)=>{const y=180+i*62;if(dboard.sel===e){g.fillStyle='rgba(214,170,92,.18)';g.fillRect(28,y-28,W-56,56);}g.fillStyle='rgba(232,222,196,.6)';g.font='20px serif';g.fillText(I18N.tr((i+1)+'番線'),40,y);g.fillStyle='#e8dec4';g.font='30px "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';g.fillText(I18N.tr(KIND_NAME[e.to]+' ゆき'),130,y);});
   if(dboard.tex&&dboard.tex.isCanvasTexture)dboard.tex.needsUpdate=true;}
