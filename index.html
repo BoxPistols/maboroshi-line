@@ -645,7 +645,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 window.__mlOK=true;
 /* 言葉を切り替えたら、駅名標（絵に描いた文字）も描き直す */
-I18N.onChange(()=>{if(window.__signRelang)window.__signRelang();if(dboard.el)dbFill();});
+I18N.onChange(()=>{if(window.__signRelang)window.__signRelang();});
 /* 移行の土台: これまでの明るさ・色の計算（旧来の光の扱い）を保つ。新しい版の材質と映り込みはそのまま使う */
 THREE.ColorManagement.enabled=false;
 {const SC=THREE.ShaderChunk;
@@ -3570,6 +3570,8 @@ function afterTap(h){if(traveling)return;const k=h.sky?'sky':h.kind;if(k==='gate
 const HIC=(()=>{try{return typeof WebGLRenderingContext!=='undefined'&&'texElementSubImage2D' in WebGLRenderingContext.prototype&&'updateElementGeometry' in HTMLCanvasElement.prototype&&'getElementImageDefaultSize' in HTMLCanvasElement.prototype;}catch(e){return false;}})();
 let hicOK=HIC;
 const dboard={el:null,mesh:null,tex:null,w:0,h:0,open:false,pending:false,sel:null,edges:[],cv:null};
+/* 言葉を切り替えたら、できている発車標も描き直す（dboard と dbFill はこの関数の内側にある） */
+I18N.onChange(()=>{if(dboard.el)dbFill();});
 function dbEl(){if(dboard.el)return dboard.el;const mk=(id)=>{const el=document.createElement('div');el.id=id;el.className='dboard';el.setAttribute('drawable','');
   el.innerHTML='<div class="db-h"><span class="db-t">発 車</span><span class="db-st"></span></div><div class="db-next"><span class="db-nl">次の汽車</span><span class="db-time"></span><span class="db-rem"></span></div><div class="db-rows"></div><div class="db-f"><button type="button" class="db-x">ホームを離れる</button></div>';return el;};
   /* 見た目用（3D の板に描く）と、押す用（板の見え方に合わせて変形、描かない）の二枚 */
