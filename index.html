@@ -106,7 +106,6 @@ var mo=new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var r=rs[i
   else if(r.type==='attributes')doAttr(r.target,r.attributeName);
   else for(var j=0;j<r.addedNodes.length;j++)walk(r.addedNodes[j]);}});
 mo.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
-var META={title:['まぼろし線','Maboroshi Line']};
 function head(){document.documentElement.lang=LANG;document.title=LANG==='en'?'Maboroshi Line':'まぼろし線';
   var b=document.getElementById('b-lang');if(b){b.textContent=LANG==='en'?'日本語':'English';b.setAttribute('lang',LANG==='en'?'ja':'en');b.setAttribute('aria-label',LANG==='en'?'日本語で表示する':'Show in English');}
   var sg=document.querySelectorAll('#seg-lang button');for(var i=0;i<sg.length;i++)sg[i].setAttribute('aria-checked',String(sg[i].dataset.l===LANG));}
