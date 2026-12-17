@@ -2964,7 +2964,7 @@ function mediaMeta(){if(!('mediaSession' in navigator))return;try{navigator.medi
 function toggleSound(){soundOn=!soundOn;if(soundOn)coachHit('sound');
   if(soundOn){if(!startAudio(true)&&!bgOn){soundOn=false;setSoundLabel('この端末では音を出せません');return;}
     if(bgOn){const ready=loopUrl&&loopKey===loopKeyNow();if(!ready){loopEl.src=SILENT;}loopEl.play().catch(()=>{});if(ready){stopAudio(true);setTimeout(()=>{if(soundOn&&!ac)startAudio(false);},950);}else ensureLoop();}}
-  else{stopAudio(false);loopEl.pause();}
+  else{stopAudio(false);loopEl.pause();/* 音を消したあとは音の仕組みごと止める（消音のまま動き続けないように） */setTimeout(()=>{if(soundOn)return;try{if(ac)ac.suspend();if(fxAc)fxAc.suspend();}catch(e){}},900);}
   setSoundLabel();saveSettings();}
 /* 景色を変えたとき: 前の曲を0.8秒で消し、新しい景色の生演奏をすぐ始める。繰り返し音源が書き上がったらそちらへ移る */
 function switchSound(){if(!soundOn){loopKey='';return;}loopJob++;loopKey='';
