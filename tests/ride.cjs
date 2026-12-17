@@ -59,7 +59,8 @@ async function run() {
     check(!!(await until(async () => (await trip())?.ph === 'choose', 60_000)), `ホームで切符を選ぶ場面になる（${to}）`);
     await page.evaluate((to) => document.querySelector(`#tickets .tk[data-to="${to}"]`).click(), to);
     check(!!(await until(async () => (await trip())?.ph === 'wait', 10_000)), '汽車を待つ場面になる');
-    await page.waitForTimeout(500);
+    // CI の描画は遅く、待つ場面の字幕（と「汽車を早める」）は次のコマで出る。出るまで待つ
+    await until(() => page.evaluate(() => !!document.querySelector('#tripcap .tc-skip')), 15_000);
     const t0 = Date.now();
     const pressed = await page.evaluate(() => { const b = document.querySelector('#tripcap .tc-skip'); if (b) b.click(); return !!b; });
     if (!pressed) {
