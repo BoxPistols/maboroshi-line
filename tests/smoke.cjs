@@ -23,7 +23,8 @@ const IGNORE = [/GPU stall due to ReadPixels/, /Automatic fallback to software W
 async function waitForServer(url, ms = 15_000) {
   const end = Date.now() + ms;
   for (;;) {
-    try { await fetch(url); return; } catch (e) {
+    // 応答しないまま止まらないよう、1回の問い合わせは2秒で打ち切る
+    try { await fetch(url, { signal: AbortSignal.timeout(2000) }); return; } catch (e) {
       if (Date.now() > end) throw new Error(`配信が始まりませんでした: ${url}`);
       await new Promise((r) => setTimeout(r, 200));
     }
