@@ -52,3 +52,7 @@ jobs:
           claude_args: >-
             --allowedTools "mcp__github_inline_comment__create_inline_comment"
             --append-system-prompt "レビューのコメントは日本語で書く。"
+      # 一時的: 失敗の理由（結果の文面だけ）を出す
+      - name: 失敗の理由を出す
+        if: failure() && env.HAS_TOKEN == 'true'
+        run: jq -r '.[] | select(.type=="result") | .result' "$RUNNER_TEMP/claude-execution-output.json" || true
