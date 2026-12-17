@@ -2509,10 +2509,14 @@ const ray=new T.Raycaster(),ndc=new T.Vector2(),fw=new T.Vector3();
 let pickables=[];
 function collectPickables(){pickables=[];if(!world)return;scene.traverse(o=>{if(o.isInstancedMesh)o.frustumCulled=false;});world.traverse(o=>{if(!(o.isMesh||o.isInstancedMesh))return;if(o.userData.nopick)return;const m=o.material;if(m&&!Array.isArray(m)&&m.blending===T.AdditiveBlending)return;pickables.push(o);});}
 function rayAt(cx,cy){ndc.set(cx/window.innerWidth*2-1,-(cy/window.innerHeight)*2+1);ray.setFromCamera(ndc,camera);return ray.ray;}
-function nearRail(p){const ST=info&&info.station;if(!ST)return false;const dx=p.x-ST.pos.x,dz=p.z-ST.pos.z,al=dx*ST.dir.x+dz*ST.dir.z,lat=Math.abs(dx*ST.dir.z-dz*ST.dir.x);return lat<2.4&&Math.abs(al)<60&&Math.abs(p.y-ST.railY)<2;}
+/* 線路の上か。ホームの前（長さ22mの前後）だけを駅として扱い、遠くの線路は地面と同じにする */
+const PLAT_AL=13;
+function railAl(p,anyY){const ST=info&&info.station;if(!ST)return null;const dx=p.x-ST.pos.x,dz=p.z-ST.pos.z,lat=Math.abs(dx*ST.dir.z-dz*ST.dir.x);if(lat>=2.4||(!anyY&&Math.abs(p.y-ST.railY)>=2))return null;return Math.abs(dx*ST.dir.x+dz*ST.dir.z);}
+function nearRail(p){const a=railAl(p);return a!=null&&a<PLAT_AL;}
 const _pm=new T.Matrix4();function pickAt(cx,cy){rayAt(cx,cy);const ex=[];[vehicle,tripT&&tripT.passing,tripT&&tripT.v].forEach(v=>{if(v)v.traverse(o=>{if(o.isMesh)ex.push(o);});});const hits=ray.intersectObjects(ex.length?pickables.concat(ex):pickables,false);hits.sort((a,b)=>a.distance-b.distance);
   const shown=o=>{for(let x=o;x;x=x.parent)if(!x.visible)return false;return true;};
   for(const h of hits){if(!shown(h.object))continue;if(h.object.isInstancedMesh&&h.instanceId!=null){h.object.getMatrixAt(h.instanceId,_pm);if(_pm.elements[0]===0&&_pm.elements[5]===0)continue;}let o=h.object,kind=null;while(o&&!kind){if(o.userData.sky)return {sky:true,dir:ray.ray.direction.clone()};kind=o.userData.pick||null;if(!kind)o=o.parent;}
+    if(kind==='station'){const a=railAl(h.point,1);/* 線路・橋脚は駅の組に入っている */if(a!=null&&a>=PLAT_AL)kind='ground';}
     if((kind==='ground'||kind==='land'||kind==='water')&&nearRail(h.point))kind='station';
     return {kind:kind||'thing',point:h.point.clone(),obj:o||h.object,dist:h.distance};}
   return {sky:true,dir:ray.ray.direction.clone()};}
