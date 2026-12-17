@@ -58,7 +58,7 @@ function leftovers(page) {
 
 async function run() {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'en-US' });
   await ctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); } catch (e) {} });
   const page = await ctx.newPage();
   const errors = [], fails = [];
@@ -76,7 +76,7 @@ async function run() {
   const check = (ok, msg) => { if (!ok) fails.push(msg); console.log(`${ok ? '✓' : '✘'} ${msg}`); };
 
   await open('snow-1');
-  check(await lang() === 'en', '既定は英語で始まる');
+  check(await lang() === 'en', '英語の端末では英語で始まる');
   let left = await leftovers(page);
   check(left.length === 0, `英語の画面に日本語が残っていない${left.length ? ': ' + left.join(' / ') : ''}`);
   for (const id of ['b-tune', 'b-help', 'b-new', 'b-standby']) {
@@ -92,6 +92,22 @@ async function run() {
   check(await lang() === 'ja', '読み込み直しても日本語のまま');
   await page.evaluate(() => document.querySelector('#seg-lang [data-l="en"]').click()); await page.waitForTimeout(1200);
   check(await lang() === 'en', '設定の「Language / 言語」で英語に戻せる');
+  {
+    const jctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'ja-JP' });
+    await jctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); } catch (e) {} });
+    const jp = await jctx.newPage();
+    jp.on('pageerror', (e) => errors.push(e.message));
+    if (process.env.CDN_DIR) {
+      const fs = require('fs');
+      await jp.route('https://cdn.jsdelivr.net/npm/three@**', (r) => {
+        const f = process.env.CDN_DIR + new URL(r.request().url()).pathname.replace('/npm', '');
+        return fs.existsSync(f) ? r.fulfill({ path: f, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }) : r.continue();
+      });
+    }
+    await jp.goto(`http://127.0.0.1:${PORT}/?i18nja=${Date.now()}#harbor-1`, { waitUntil: 'load', timeout: 60_000 }); await jp.waitForTimeout(7000);
+    check(await jp.evaluate(() => document.documentElement.lang) === 'ja', '日本語の端末では、選ばなくても日本語で始まる');
+    await jctx.close();
+  }
   check(errors.length === 0, `ページのエラーなし${errors.length ? ': ' + errors.join(' / ') : ''}`);
   await browser.close();
   return fails.length || errors.length ? 1 : 0;
