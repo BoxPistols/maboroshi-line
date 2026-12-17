@@ -2539,7 +2539,7 @@ let fxAc=null,fxG2=null;
 function fxOut(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!fxAc){fxAc=new AC();const C=fxAc,g=C.createGain(),cp=C.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=4;cp.connect(C.destination);g.gain.value=Math.max(.2,vol);g.connect(cp);
     const d=C.createDelay(2);d.delayTime.value=.42;const fb=C.createGain();fb.gain.value=.35;const lp=C.createBiquadFilter();lp.frequency.value=1800;g.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(C.destination);fxG2=g;}
   fxAc.resume();fxG2.gain.value=Math.max(.2,vol);return fxG2;}
-['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,()=>{if(!soundOn)return;const o=fxOut();if(o&&!o.context._unl){o.context._unl=1;try{const b=o.context.createBuffer(1,1,22050),sr=o.context.createBufferSource();sr.buffer=b;sr.connect(o.context.destination);sr.start(0);}catch(_){}}},{capture:true,passive:true}));
+['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,()=>{if(!soundOn)return;if(ac&&ac.state==='suspended'&&!document.hidden)ac.resume();const o=fxOut();if(o&&!o.context._unl){o.context._unl=1;try{const b=o.context.createBuffer(1,1,22050),sr=o.context.createBufferSource();sr.buffer=b;sr.connect(o.context.destination);sr.start(0);}catch(_){}}},{capture:true,passive:true}));
 function spatial(dest,pos){const C=dest.context;if(!pos||!C.createPanner)return dest;const p=C.createPanner();p.panningModel='HRTF';p.distanceModel='inverse';p.refDistance=18;p.rolloffFactor=.7;p.maxDistance=2000;
   if(p.positionX){p.positionX.value=pos[0];p.positionY.value=pos[1];p.positionZ.value=pos[2];}else p.setPosition(pos[0],pos[1],pos[2]);p.connect(dest);return p;}
 function toneTo(dest,f,g0,at,dur,type,delay,bend){const C=dest.context,w=C.currentTime+(delay||0),o=C.createOscillator(),g=C.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,w);if(bend)o.frequency.exponentialRampToValueAtTime(bend,w+dur*.6);
@@ -2894,9 +2894,15 @@ document.getElementById('b-img').addEventListener('click',async()=>{const b=docu
   finally{b.disabled=false;setTimeout(()=>{b.textContent='画像として保存';},3000);}});
 window.addEventListener('hashchange',()=>{const m=(location.hash||'').slice(1).match(/^(?:(desert|reef|snow|sky|forest|mirror|green)-)?(\d+)$/);if(m){const k=m[1]||'harbor',n=parseInt(m[2],10);if(k!==curKind)goTown(n,k);}});
 /* ================= 画面を閉じても鳴る音（繰り返し音源） ================= */
-let bgOn=true,keepAwake=true,glanceBright=.6;
-try{const sv=JSON.parse(localStorage.getItem('town.settings')||'{}');if(typeof sv.bgOn==='boolean')bgOn=sv.bgOn;if(typeof sv.keepAwake==='boolean')keepAwake=sv.keepAwake;if(sv.glanceBright)glanceBright=sv.glanceBright;
+/* 「画面を閉じても鳴らす」（音を先に書き出して<audio>で流す）は、利用者が設定で選んだときだけ使う（初期値はオフ）。
+   選んでいない人の画面が隠れたら、音を止める（電池と発熱のため。下の visibilitychange）。
+   iPhone・iPadのSafari（とSafariと同じ中身のアプリ内ブラウザ）では、選んでいても使わず、設定の行も出さない。
+   Safariでは、その場の音（Web Audio）と<audio>を同時に鳴らすと激しいノイズになり、書き出しのあいだ画面が固まるため。iPhoneのChromeでは起きない */
+const IOS_SAFARI=(()=>{try{const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);return ios&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);}catch(e){return false;}})();
+let bgOn=false,bgChosen=false,keepAwake=true,glanceBright=.6;
+try{const sv=JSON.parse(localStorage.getItem('town.settings')||'{}');if(sv.bgChosen===true&&typeof sv.bgOn==='boolean'){bgOn=sv.bgOn;bgChosen=true;}/* 以前の版は選ばなくても bgOn:true を保存していたので、選んだ印がある時だけ読む */if(typeof sv.keepAwake==='boolean')keepAwake=sv.keepAwake;if(sv.glanceBright)glanceBright=sv.glanceBright;
   if(sv.tempoK)tempoK=sv.tempoK;if(sv.strangeP!=null)strangeP=sv.strangeP;if(sv.timbre&&sv.v>=2)timbre=sv.timbre;if(sv.padG!=null)padG=sv.padG;if(sv.vol!=null)vol=sv.vol;}catch(e){}
+const bgPref=bgOn;if(IOS_SAFARI)bgOn=false;/* 保存してある好みは残し、Safariでだけ使わない */
 /* 粒子の質感: 小さなノイズ片を敷き詰め、ゆっくり差し替える */
 const sv2=(()=>{try{return JSON.parse(localStorage.getItem('town.settings')||'{}');}catch(e){return {};}})();
 let grainOn=sv2.grain!==false;const grainCv=document.getElementById('grain'),gx=grainCv.getContext('2d');const gTiles=[];
@@ -2913,7 +2919,7 @@ if(qualLevel==='rich')initPost();
 const volpop=document.getElementById('volpop'),bVol=document.getElementById('b-vol'),vol2=document.getElementById('vol2');function syncVol(){vol2.value=Math.round(vol*100);document.getElementById('vol2-v').textContent=Math.round(vol*100);const v=document.getElementById('vol');if(v)v.value=Math.round(vol*100);}
 function setVolPop(on){volpop.hidden=!on;bVol.setAttribute('aria-pressed',on);if(on){placeTune();syncVol();}}
 bVol.addEventListener('click',()=>setVolPop(volpop.hidden));vol2.addEventListener('input',e=>{vol=e.target.value/100;if(ac&&soundOn)master.gain.setTargetAtTime(vol*1.1,ac.currentTime,.1);loopEl.volume=Math.min(1,vol);document.getElementById('vol2-v').textContent=e.target.value;const v=document.getElementById('vol');if(v)v.value=e.target.value;saveSettings();});
-function saveSettings(){try{localStorage.setItem('town.settings',JSON.stringify({v:2,bgOn,keepAwake,glanceBright,tempoK,strangeP,timbre,padG,vol,grain:grainOn,qual:qualManual?qualLevel:undefined}));}catch(e){}}
+function saveSettings(){try{localStorage.setItem('town.settings',JSON.stringify({v:2,bgOn:IOS_SAFARI?bgPref:bgOn,bgChosen,keepAwake,glanceBright,tempoK,strangeP,timbre,padG,vol,grain:grainOn,qual:qualManual?qualLevel:undefined}));}catch(e){}}
 const loopEl=document.createElement('audio');loopEl.loop=true;loopEl.preload='auto';loopEl.setAttribute('playsinline','');document.body.appendChild(loopEl);
 const SILENT='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA';
 let loopUrl=null,loopKey='',loopJob=0;
@@ -2986,6 +2992,9 @@ function exitStandby(){const was=standby;standby='none';document.body.classList.
 document.getElementById('sb-exit').addEventListener('click',exitStandby);document.getElementById('ao-exit').addEventListener('click',exitStandby);
 document.getElementById('sb-sound').addEventListener('click',()=>{toggleSound();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(standby==='frame'||standby==='glance'))holdWake(true);});
+/* 画面を閉じても鳴らすを選んでいない人は、タブを離れる・画面を消すと音を止め、戻ったら続きを鳴らす */
+function bgPause(hide){if(!soundOn||bgOn)return;try{if(hide){if(ac)ac.suspend();if(fxAc)fxAc.suspend();loopEl.pause();}else{if(ac)ac.resume();if(fxAc)fxAc.resume();}}catch(e){}}
+document.addEventListener('visibilitychange',()=>bgPause(document.hidden));addEventListener('pagehide',()=>bgPause(true));addEventListener('pageshow',()=>{if(!document.hidden)bgPause(false);});
 const sbPanel=document.getElementById('standbyp'),bSb=document.getElementById('b-standby');
 const setSb=on=>{if(on)closePanels();sbPanel.hidden=!on;bSb.setAttribute('aria-pressed',on);if(on)placeTune();};
 bSb.addEventListener('click',()=>setSb(sbPanel.hidden));document.getElementById('standbyp-close').addEventListener('click',()=>setSb(false));
@@ -2993,7 +3002,8 @@ sbPanel.querySelectorAll('.wopt').forEach(b=>b.addEventListener('click',()=>{set
 function closePanels(){[['tune','b-tune'],['shelf','b-shelf'],['worlds','b-new'],['standbyp','b-standby'],['help','b-help'],['volpop','b-vol']].forEach(([p,b])=>{if(p==='help')document.body.classList.remove('helpopen');const e=document.getElementById(p);if(e&&!e.hidden){e.hidden=true;document.getElementById(b).setAttribute('aria-pressed',false);}});}
 /* 設定の追加項目 */
 const gbr=document.getElementById('glance-br');
-segBind('seg-bg',()=>bgOn,v=>{bgOn=v;saveSettings();restartAudio();toast(v?'画面を閉じても音を鳴らし続けます':'画面を閉じたら音を止めます');});
+segBind('seg-bg',()=>bgOn,v=>{bgOn=v;bgChosen=true;saveSettings();restartAudio();toast(v?'画面を閉じても音を鳴らし続けます':'画面を閉じたら音を止めます');});
+if(IOS_SAFARI){const r=document.getElementById('seg-bg');if(r&&r.parentElement)r.parentElement.hidden=true;}
 segBind('seg-awake',()=>keepAwake,v=>{keepAwake=v;saveSettings();if(standby==='frame'||standby==='glance')holdWake(v);});
 gbr.value=Math.round(glanceBright*100);gbr.addEventListener('input',()=>{glanceBright=gbr.value/100;saveSettings();if(standby==='glance')applyPower();});
 
