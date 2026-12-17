@@ -83,7 +83,8 @@ async function run() {
   check(sec !== null && sec < 10, `「汽車を早める」から乗るまで10秒以内（${sec === null ? '乗れず' : sec.toFixed(1) + '秒'}）`);
   check(!!(await until(offShown, 5_000)), '乗ると「汽車を降りる」が出る');
   await until(async () => (await trip())?.ph === 'dep', 10_000);
-  await page.evaluate(() => document.getElementById('getoff').click());
+  // 押した直後にボタンが消える＝降りる操作を受け付けた（何もしない場合とふつうの到着を見分ける）
+  check(await page.evaluate(() => { const b = document.getElementById('getoff'); b.click(); return !b.classList.contains('on'); }), '「汽車を降りる」を押すと受け付ける');
   check(!!(await until(async () => (await trip()) === null, 20_000)), '出発してすぐ降りると、旅が終わる');
   check(await kind() === 'harbor', '出発してすぐ降りると、乗った駅（港町）に戻る');
   check(!(await offShown()), '降りたら「汽車を降りる」は消える');
@@ -93,7 +94,8 @@ async function run() {
   sec = await boardFast('snow');
   check(sec !== null, '二度目も乗れる');
   check(!!(await until(async () => (await trip())?.ph === 'jour', 30_000)), '車窓の場面になる');
-  await page.evaluate(() => document.getElementById('getoff').click());
+  // 押した直後にボタンが消える＝降りる操作を受け付けた（何もしない場合とふつうの到着を見分ける）
+  check(await page.evaluate(() => { const b = document.getElementById('getoff'); b.click(); return !b.classList.contains('on'); }), '「汽車を降りる」を押すと受け付ける');
   // 次の世界を組み立てるぶん、CI では時間がかかる
   const t1 = Date.now();
   const ended = !!(await until(async () => (await trip()) === null, 60_000));

@@ -3077,9 +3077,11 @@ const offEl=document.createElement('button');offEl.type='button';offEl.id='getof
 addEventListener('keydown',e=>{if(e.key==='Escape'&&offEl.classList.contains('on')){e.preventDefault();getOff();}});
 const RIDE_PH={board:1,dep:1,jour:1,between:1,arr:1},GETOFF_BACK=4;
 function offSync(){const P=tripT,on=!!(P&&P.v&&RIDE_PH[P.ph]&&!P.out&&!P.back&&!P.quick&&!P.see&&standby==='none');if(on!==offEl.classList.contains('on'))offEl.classList.toggle('on',on);}
+/* 入線を短くする。残りの時間より長くはしない（到着の直前に押しても待ちが延びない） */
+function arrQuick(P){const t=P.t0?P.t:0,rem=Math.max(0,P.dur-t),s=P.s0*(1-easeOut(Math.min(1,t/P.dur)));P.s0=s;P.t0=0;P.t=0;P.dur=Math.max(.1,Math.min(rem,Math.max(1.2,Math.min(3,Math.abs(s)/8))));P.quick=1;P.hz0=hazeK;}
 function getOff(){const P=tripT;if(!P||!P.v||!RIDE_PH[P.ph]||P.out||P.back||P.quick)return;
   if(P.ph==='board'||(P.ph==='dep'&&P.t<GETOFF_BACK)){P.back=1;hideCap();const W=walker;if(P.ph==='board'||(P.vel||0)<.3){P.ph='backoff';P.t0=0;P.dur=2.6;P.aFrom=W.car.clone();setCap('ホームに戻ります','');}else{P.ph='stopback';P.t0=0;P.v0=P.vel;P.dur=Math.max(1.4,P.vel/5);}offSync();return;}
-  if(P.ph==='arr'){const s=P.s0*(1-easeOut(Math.min(1,P.t/P.dur)));P.s0=s;P.t0=0;P.t=0;P.dur=Math.max(1.2,Math.min(3,Math.abs(s)/8));P.quick=1;P.hz0=hazeK;hideCap();offSync();return;}
+  if(P.ph==='arr'){arrQuick(P);hideCap();offSync();return;}
   P.out=1;P.outT=0;P.outH0=hazeK;hideCap();offSync();}
 function trainAway(v,s){if(!v)return;trainSound('depart',info.station.pos,.7);let vel=0;const tm=setInterval(()=>{const dt2=.04;vel=Math.min(26,vel+dt2*3);s+=vel*dt2;placeTrain(v,s);if(Math.random()<.5)puff(v,.6);if(s>300){clearInterval(tm);scene.remove(v);if(vehicle===v)vehicle=null;}},40);}
 /* 汽車を呼んで、正面から入ってこさせる。d は来はじめる距離、dur はホームに止まるまでの秒数 */
@@ -3435,6 +3437,8 @@ function railSkip(){const P=tripT;if(!P)return;if(P.ph==='wait'&&P.hurry)return;
   else if(P.ph==='dep'||P.ph==='between'||P.ph==='arr'||P.ph==='jour'){P.t0-=Math.max(0,(P.dur-P.t-1.2))*1000;if(P.ph==='jour'&&J)J.t=Math.max(J.t,P.dur-1.2);}}
 function tripMove(dt){const P=tripT;
   /* 途中で降りた: 霧で覆ってから、次の世界の駅へ着く */
+  /* 霧のあいだに汽車がふつうに着いていたら、二度目の到着はしない。残りの入線を短くするだけ */
+  if(P&&P.out&&P.ph!=='dep'&&P.ph!=='jour'){P.out=0;if(P.ph==='arr')arrQuick(P);}
   if(P&&P.out){P.outT+=Math.min(dt,.1);if(P.outT>=1.3){P.out=0;if(J)journeyEnd();arriveWorld(P);P.ph='arr';P.t0=0;P.t=0;P.dur=3.4;P.s0=-16;P.quick=1;P.hz0=.92;hazeK=.92;P.stopSnd=0;return;}}
   tripMoveCore(dt);const Q=tripT;if(Q&&Q.out)hazeK=Math.max(hazeK,Q.outH0+(.92-Q.outH0)*sm(Q.outT/1.2));}
 function tripMoveCore(dt){const P=tripT,W=walker;if(!P)return;if(!P.t0)P.t0=performance.now();P.t=(performance.now()-P.t0)/1000;const k=Math.min(1,P.t/P.dur),S=P.S,ST=info.station;
@@ -3469,7 +3473,7 @@ function tripMoveCore(dt){const P=tripT,W=walker;if(!P)return;if(!P.t0)P.t0=perf
   if(P.ph==='stopback'){P.vel=P.v0*(1-sm(k));P.s+=P.vel*dt;placeTrain(P.v,P.s);const rp=ridePos(P.v);W.car.copy(rp);W.pos.copy(rp);W.tAz=rideAz();W.tEl=-.03;if(P.vel>1&&Math.random()<dt*2)puff(P.v,.5);
     if(k>=1){P.vel=0;trainSound('stop',P.v.position);touchSound('bell',ST.pos,.5);P.ph='backoff';P.t0=0;P.dur=2.6;P.aFrom=W.car.clone();setCap('ホームに戻ります','');}return;}
   if(P.ph==='backoff'){W.car.lerpVectors(P.aFrom,ST.board,sm(k));const fa=frontAngles(),a0=Math.atan2(ST.dir.x,ST.dir.z);W.tAz=a0+angD(fa[0],a0)*sm(k);W.tEl=fa[1]*sm(k);
-    if(k>=1){ticketsHide();tripT=null;traveling=false;document.body.classList.remove('traveling','choosing');dboard.open=false;dboard.sel=null;dbFill();hazeK=0;arrivedAt=performance.now();calmT=0;W.mode='idle';W.loopD=0;setTimeout(hideCap,1200);trainAway(P.v,P.s||0);if(walkOn)startRoute();}return;}
+    if(k>=1){ticketsHide();tripT=null;tripQueue=[];traveling=false;document.body.classList.remove('traveling','choosing');dboard.open=false;dboard.sel=null;dbFill();hazeK=0;arrivedAt=performance.now();calmT=0;W.mode='idle';W.loopD=0;setTimeout(hideCap,1200);trainAway(P.v,P.s||0);if(walkOn)startRoute();}return;}
   if(P.ph==='alight'){W.car.lerpVectors(P.aFrom,ST.board,sm(k));const fa=frontAngles();W.tAz=Math.atan2(ST.dir.x,ST.dir.z)+angD(fa[0],Math.atan2(ST.dir.x,ST.dir.z))*sm(k);W.tEl=fa[1]*sm(k);
     if(k>=1){const v=P.v;ticketsHide();tripT=null;traveling=false;document.body.classList.remove('traveling');hazeK=0;arrivedAt=performance.now();walker.loopD=0;calmT=0;W.mode='idle';W.loopD=0;setTimeout(hideCap,1500);
       trainSound('depart',ST.pos,.7);let s=0,vel=0;const t0=performance.now();const tm=setInterval(()=>{const dt2=.04;vel=Math.min(26,vel+dt2*3);s+=vel*dt2;placeTrain(v,s);if(Math.random()<.5)puff(v,.6);if(s>300){clearInterval(tm);scene.remove(v);if(vehicle===v)vehicle=null;}},40);
