@@ -49,7 +49,7 @@ async function run() {
   page.on('console', (m) => { if (m.type() === 'error') console.log('  console.error: ' + m.text().slice(0, 300)); });
   const check = (ok, msg) => { if (!ok) fails.push(msg); console.log(`${ok ? '✓' : '✘'} ${msg}`); };
   const trip = () => page.evaluate(() => window.__dev && window.__dev.trip());
-  const kind = () => page.evaluate(() => window.__dev.kind());
+  const kind = () => page.evaluate(() => window.__dev && window.__dev.kind());
   const offShown = () => page.evaluate(() => document.getElementById('getoff').classList.contains('on'));
   /** 条件がそろうまで待つ。そろわなければ null */
   const until = async (fn, ms) => { const end = Date.now() + ms; for (;;) { const v = await fn(); if (v) return v; if (Date.now() > end) return null; await page.waitForTimeout(250); } };
