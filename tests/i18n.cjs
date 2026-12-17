@@ -93,6 +93,8 @@ async function run() {
   await page.evaluate(() => document.querySelector('#seg-lang [data-l="en"]').click()); await page.waitForTimeout(1200);
   check(await lang() === 'en', '設定の「Language / 言語」で英語に戻せる');
   {
+    // 重い描画が2つ同時に動くと読み込みが終わらないので、先のページを閉じてから開く
+    await page.close();
     const jctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'ja-JP' });
     await jctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); } catch (e) {} });
     const jp = await jctx.newPage();
@@ -104,7 +106,7 @@ async function run() {
         return fs.existsSync(f) ? r.fulfill({ path: f, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }) : r.continue();
       });
     }
-    await jp.goto(`http://127.0.0.1:${PORT}/?i18nja=${Date.now()}#harbor-1`, { waitUntil: 'load', timeout: 60_000 }); await jp.waitForTimeout(7000);
+    await jp.goto(`http://127.0.0.1:${PORT}/?i18nja=${Date.now()}#harbor-1`, { waitUntil: 'domcontentloaded', timeout: 60_000 }); await jp.waitForTimeout(3000);
     check(await jp.evaluate(() => document.documentElement.lang) === 'ja', '日本語の端末では、選ばなくても日本語で始まる');
     await jctx.close();
   }
