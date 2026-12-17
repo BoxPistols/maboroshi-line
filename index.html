@@ -266,6 +266,8 @@ body.calm #skydown{opacity:.28}
 #toast[hidden]{display:none}
 #lookhint{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:5;margin:0;font-size:12px;color:var(--ink-dim);text-shadow:0 0 8px #000;opacity:0;transition:opacity 1.2s;pointer-events:none;white-space:nowrap}
 @media (max-width:640px){#lookhint{white-space:normal;width:calc(100% - 32px);text-align:center;line-height:1.6}}
+/* iPhoneのSafariで、ボタンやスイッチを続けて押したときに画面が拡大しないようにする。ピンチでの拡大は残す（文字を大きくして読む人のため） */
+html,body,button,a,input,select,label,summary,[role=button],[role=switch],[role=radio],[role=tab]{touch-action:manipulation}
 #view{touch-action:none;cursor:grab}
 #view:active{cursor:grabbing}
 #dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:20;transition:opacity 1.2s}
