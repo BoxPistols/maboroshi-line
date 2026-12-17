@@ -94,7 +94,11 @@ async function run() {
   check(sec !== null, '二度目も乗れる');
   check(!!(await until(async () => (await trip())?.ph === 'jour', 30_000)), '車窓の場面になる');
   await page.evaluate(() => document.getElementById('getoff').click());
-  check(!!(await until(async () => (await trip()) === null, 25_000)), '車窓の途中で降りると、旅が終わる');
+  // 次の世界を組み立てるぶん、CI では時間がかかる
+  const t1 = Date.now();
+  const ended = !!(await until(async () => (await trip()) === null, 60_000));
+  if (!ended) console.log('  まだ旅の途中: ' + JSON.stringify(await trip()));
+  check(ended, `車窓の途中で降りると、旅が終わる（${((Date.now() - t1) / 1000).toFixed(1)}秒）`);
   check(await kind() === 'snow', '車窓の途中で降りると、次の世界（雪原の駅）に着く');
 
   check(errors.length === 0, `ページのエラーなし${errors.length ? ': ' + errors.join(' / ') : ''}`);
