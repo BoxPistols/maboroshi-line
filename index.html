@@ -3078,7 +3078,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&offEl.classList.contains('on
 const RIDE_PH={board:1,dep:1,jour:1,between:1,arr:1},GETOFF_BACK=4;
 function offSync(){const P=tripT,on=!!(P&&P.v&&RIDE_PH[P.ph]&&!P.out&&!P.back&&!P.quick&&!P.see&&standby==='none');if(on!==offEl.classList.contains('on'))offEl.classList.toggle('on',on);}
 /* 入線を短くする。残りの時間より長くはしない（到着の直前に押しても待ちが延びない） */
-function arrQuick(P){const t=P.t0?P.t:0,rem=Math.max(0,P.dur-t),s=P.s0*(1-easeOut(Math.min(1,t/P.dur)));P.s0=s;P.t0=0;P.t=0;P.dur=Math.max(.1,Math.min(rem,Math.max(1.2,Math.min(3,Math.abs(s)/8))));P.quick=1;P.hz0=hazeK;}
+function arrQuick(P){const t=P.t0?P.t:0,rem=P.dur-t;if(rem<=.05)return;/* ほぼ着いている: そのまま次の描画で到着する */const s=P.s0*(1-easeOut(Math.min(1,t/P.dur)));P.s0=s;P.t0=0;P.t=0;P.dur=Math.min(rem,Math.max(1.2,Math.min(3,Math.abs(s)/8)));P.quick=1;P.hz0=hazeK;}
 function getOff(){const P=tripT;if(!P||!P.v||!RIDE_PH[P.ph]||P.out||P.back||P.quick)return;
   if(P.ph==='board'||(P.ph==='dep'&&P.t<GETOFF_BACK)){P.back=1;hideCap();const W=walker;if(P.ph==='board'||(P.vel||0)<.3){P.ph='backoff';P.t0=0;P.dur=2.6;P.aFrom=W.car.clone();setCap('ホームに戻ります','');}else{P.ph='stopback';P.t0=0;P.v0=P.vel;P.dur=Math.max(1.4,P.vel/5);}offSync();return;}
   if(P.ph==='arr'){arrQuick(P);hideCap();offSync();return;}
