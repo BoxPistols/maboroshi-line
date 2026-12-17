@@ -38,7 +38,7 @@ async function run() {
   await ctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); } catch (e) {} });
   const page = await ctx.newPage();
   const errors = [], fails = [];
-  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('pageerror', (e) => { errors.push(e.message); console.log('  pageerror: ' + e.message + (e.stack ? '\n' + e.stack.split('\n').slice(0, 4).join('\n') : '')); });
   if (process.env.CDN_DIR) {
     const fs = require('fs');
     await page.route('https://cdn.jsdelivr.net/npm/three@**', (r) => {
@@ -46,6 +46,7 @@ async function run() {
       return fs.existsSync(f) ? r.fulfill({ path: f, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }) : r.continue();
     });
   }
+  page.on('console', (m) => { if (m.type() === 'error') console.log('  console.error: ' + m.text().slice(0, 300)); });
   const check = (ok, msg) => { if (!ok) fails.push(msg); console.log(`${ok ? '✓' : '✘'} ${msg}`); };
   const trip = () => page.evaluate(() => window.__dev && window.__dev.trip());
   const kind = () => page.evaluate(() => window.__dev.kind());
@@ -60,7 +61,15 @@ async function run() {
     check(!!(await until(async () => (await trip())?.ph === 'wait', 10_000)), '汽車を待つ場面になる');
     await page.waitForTimeout(500);
     const t0 = Date.now();
-    await page.evaluate(() => document.querySelector('#tripcap .tc-skip').click());
+    const pressed = await page.evaluate(() => { const b = document.querySelector('#tripcap .tc-skip'); if (b) b.click(); return !!b; });
+    if (!pressed) {
+      const st = await page.evaluate(() => ({ trip: window.__dev.trip(), cap: document.getElementById('tripcap').outerHTML.slice(0, 300) }));
+      await page.waitForTimeout(1500);
+      st.trip2 = await trip();
+      console.log('  「汽車を早める」が見つからない: ' + JSON.stringify(st));
+      check(false, '待つあいだ「汽車を早める」が出ている');
+      return null;
+    }
     const ok = await until(async () => (await trip())?.ph === 'board', 20_000);
     return ok ? (Date.now() - t0) / 1000 : null;
   };
