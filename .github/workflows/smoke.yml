@@ -27,3 +27,5 @@ jobs:
         run: NODE_PATH=/tmp/pw/node_modules node tests/smoke.cjs . "" "#snow-1" "#green-1" "#desert-1" "#reef-1" "#sky-1" "#forest-1" "#mirror-1"
       - name: 言葉の切り替え（既定は英語、日本語へ切り替えて保持）
         run: NODE_PATH=/tmp/pw/node_modules node tests/i18n.cjs .
+      - name: 汽車の乗り方（早めるとすぐ乗れる、途中で降りられる）
+        run: NODE_PATH=/tmp/pw/node_modules node tests/ride.cjs .
