@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>音の切り分け</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#272822);--ink:light-dark(#1d1d1b,#f2f1ea);--sub:light-dark(#5b5b57,#b9b8ae);--line:light-dark(#d8d7d2,#4a4b42);--ac:light-dark(oklch(.55 .14 250),oklch(.78 .12 230))}
+*{box-sizing:border-box}
+html,body,button{touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Hiragino Sans",sans-serif;-webkit-font-smoothing:antialiased;padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:0 auto}
+h1{font-size:20px;margin:0 0 8px}
+p{margin:0 0 14px;color:var(--sub)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row b{font-size:28px;min-width:1.4em;text-align:center}
+.row span{flex:1}
+button{font:inherit;font-size:16px;padding:10px 18px;min-height:44px;border-radius:10px;border:1px solid var(--ac);background:transparent;color:var(--ink);cursor:pointer}
+button.on{background:var(--ac);color:var(--bg)}
+#stop{margin-top:14px;width:100%}
+#info{font-size:13px;color:var(--sub);white-space:pre-wrap;word-break:break-all;border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>音の切り分け（押すたびに1通り）</h1>
+<p>番号の「鳴らす」を押すと、その鳴らし方で約8秒鳴ります。ノイズが出た番号を教えてください。1つ聞いたら次へ進んでください。</p>
+<div id="list"></div>
+<button id="stop" type="button">止める</button>
+<div id="info"></div>
+</main>
+<script>
+{
+const AC=window.AudioContext||window.webkitAudioContext;
+const OLD_SILENT='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA';
+const wav=(f,sr)=>{const n=f.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  let o=44;for(let i=0;i<n;i++){v.setInt16(o,Math.max(-1,Math.min(1,f[i]))*0x7fff,true);o+=2;}return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));};
+const NEW_SILENT=wav(new Float32Array(24000),24000);
+const TONE=(()=>{const sr=24000,f=new Float32Array(sr*4);for(let i=0;i<f.length;i++)f[i]=Math.sin(2*Math.PI*330*i/sr)*.15;return wav(f,sr);})();
+const CASES=[
+  ['いまのアプリと同じ（その場の音だけ）',{}],
+  ['元のアプリの最初（その場の音＋ごく短い無音ファイルのくり返し）',{file:OLD_SILENT}],
+  ['作り直した無音（その場の音＋1秒の無音ファイルのくり返し）',{file:NEW_SILENT}],
+  ['3のあと、4秒目で書き出した音に切り替える（元のアプリの後半と同じ流れ）',{file:NEW_SILENT,swap:true}],
+  ['2のあと、4秒目で書き出した音に切り替える',{file:OLD_SILENT,swap:true}]
+];
+const $=id=>document.getElementById(id);
+$('list').innerHTML=CASES.map((c,i)=>`<div class="row"><b>${i+1}</b><span>${c[0]}</span><button type="button" data-i="${i}">鳴らす</button></div>`).join('');
+let ac=null,el=null,nodes=[],timers=[];
+const info=t=>{$('info').textContent=[t||'',ac?`音の仕組み: ${ac.sampleRate}Hz / ${ac.state}`:'','ブラウザ: '+navigator.userAgent].filter(Boolean).join('\n');};
+const stop=()=>{timers.forEach(clearTimeout);timers=[];nodes.forEach(n=>{try{n.stop&&n.stop();}catch(e){}try{n.disconnect();}catch(e){}});nodes=[];if(el){el.pause();}document.querySelectorAll('button.on').forEach(b=>b.classList.remove('on'));};
+/* アプリの曲の土台と同じ作り方（ざーっという層＋持続音＋和音） */
+const live=C=>{const m=C.createGain();m.gain.value=.5;m.connect(C.destination);nodes.push(m);
+  const nb=C.createBuffer(1,C.sampleRate*4,C.sampleRate),d=nb.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.98+(Math.random()*2-1)*.02;d[i]=l*6;}
+  const ns=C.createBufferSource();ns.buffer=nb;ns.loop=true;const nf=C.createBiquadFilter();nf.type='lowpass';nf.frequency.value=480;const ng=C.createGain();ng.gain.value=.2;ns.connect(nf);nf.connect(ng);ng.connect(m);ns.start();nodes.push(ns,nf,ng);
+  [[110,.05],[330,.012],[220,.02]].forEach(([f,g])=>{const o=C.createOscillator(),gg=C.createGain();o.frequency.value=f;gg.gain.value=g;o.connect(gg);gg.connect(m);o.start();nodes.push(o,gg);});
+  [0,4,7].forEach(s=>{const o=C.createOscillator(),f=C.createBiquadFilter(),g=C.createGain();o.type='triangle';o.frequency.value=220*Math.pow(2,s/12);f.type='lowpass';f.frequency.value=700;g.gain.value=.05;o.connect(f);f.connect(g);g.connect(m);o.start();nodes.push(o,f,g);});};
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();const c=CASES[+b.dataset.i][1];b.classList.add('on');
+  if(!ac)ac=new AC();ac.resume();live(ac);
+  if(c.file){if(!el){el=document.createElement('audio');el.loop=true;el.setAttribute('playsinline','');document.body.appendChild(el);}el.src=c.file;el.play().then(()=>info('音声ファイル: 鳴っています')).catch(err=>info('音声ファイル: 止められました（'+err.name+'）'));}
+  if(c.swap)timers.push(setTimeout(()=>{nodes.forEach(n=>{try{n.stop&&n.stop();}catch(_){}try{n.disconnect();}catch(_){}});nodes=[];el.src=TONE;el.play().catch(err=>info('切り替え: 止められました（'+err.name+'）'));},4000));
+  timers.push(setTimeout(stop,8000));info(c.file?'':'音声ファイル: 使っていません');});
+$('stop').addEventListener('click',stop);info();
+}
+</script>
+</body>
+</html>

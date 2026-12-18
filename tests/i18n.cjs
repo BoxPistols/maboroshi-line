@@ -2,6 +2,7 @@
 // - 何も選んでいなければ英語で始まり、画面に日本語が残っていない（言語ボタンの「日本語」は除く）
 // - 主なパネルを開いても日本語が残っていない
 // - 日本語に切り替えると日本語になり、読み込み直しても日本語のまま。英語に戻せる
+// - 選んでいなければ、端末の言語が日本語か端末の時刻が日本のとき日本語で始まる
 // 使い方: node i18n.cjs <配る直下のフォルダ>
 // ボタンは JavaScript から押す（ソフトウェア描画では描画が重く、Playwright の click が待ちきれないため）
 const { chromium } = require('playwright');
@@ -58,7 +59,7 @@ function leftovers(page) {
 
 async function run() {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'en-US' });
   await ctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); } catch (e) {} });
   const page = await ctx.newPage();
   const errors = [], fails = [];
@@ -76,7 +77,7 @@ async function run() {
   const check = (ok, msg) => { if (!ok) fails.push(msg); console.log(`${ok ? '✓' : '✘'} ${msg}`); };
 
   await open('snow-1');
-  check(await lang() === 'en', '既定は英語で始まる');
+  check(await lang() === 'en', '英語の端末では英語で始まる');
   let left = await leftovers(page);
   check(left.length === 0, `英語の画面に日本語が残っていない${left.length ? ': ' + left.join(' / ') : ''}`);
   for (const id of ['b-tune', 'b-help', 'b-new', 'b-standby']) {
@@ -92,6 +93,39 @@ async function run() {
   check(await lang() === 'ja', '読み込み直しても日本語のまま');
   await page.evaluate(() => document.querySelector('#seg-lang [data-l="en"]').click()); await page.waitForTimeout(1200);
   check(await lang() === 'en', '設定の「Language / 言語」で英語に戻せる');
+  {
+    // 重い描画が2つ同時に動くと読み込みが終わらないので、先のページを閉じてから開く
+    await page.close();
+    const jctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'ja-JP' });
+    await jctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); } catch (e) {} });
+    const jp = await jctx.newPage();
+    jp.on('pageerror', (e) => errors.push(e.message));
+    if (process.env.CDN_DIR) {
+      const fs = require('fs');
+      await jp.route('https://cdn.jsdelivr.net/npm/three@**', (r) => {
+        const f = process.env.CDN_DIR + new URL(r.request().url()).pathname.replace('/npm', '');
+        return fs.existsSync(f) ? r.fulfill({ path: f, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }) : r.continue();
+      });
+    }
+    await jp.goto(`http://127.0.0.1:${PORT}/?i18nja=${Date.now()}#harbor-1`, { waitUntil: 'domcontentloaded', timeout: 60_000 }); await jp.waitForTimeout(3000);
+    check(await jp.evaluate(() => document.documentElement.lang) === 'ja', '日本語の端末では、選ばなくても日本語で始まる');
+    await jctx.close();
+    // 言語が英語でも、端末の時刻が日本なら日本語で始まる
+    const tctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US', timezoneId: 'Asia/Tokyo' });
+    await tctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); } catch (e) {} });
+    const tp = await tctx.newPage();
+    tp.on('pageerror', (e) => errors.push(e.message));
+    if (process.env.CDN_DIR) {
+      const fs = require('fs');
+      await tp.route('https://cdn.jsdelivr.net/npm/three@**', (r) => {
+        const f = process.env.CDN_DIR + new URL(r.request().url()).pathname.replace('/npm', '');
+        return fs.existsSync(f) ? r.fulfill({ path: f, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }) : r.continue();
+      });
+    }
+    await tp.goto(`http://127.0.0.1:${PORT}/?i18ntz=${Date.now()}#harbor-1`, { waitUntil: 'domcontentloaded', timeout: 60_000 }); await tp.waitForTimeout(3000);
+    check(await tp.evaluate(() => document.documentElement.lang) === 'ja', '端末の時刻が日本なら、英語の端末でも日本語で始まる');
+    await tctx.close();
+  }
   check(errors.length === 0, `ページのエラーなし${errors.length ? ': ' + errors.join(' / ') : ''}`);
   await browser.close();
   return fails.length || errors.length ? 1 : 0;
