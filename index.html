@@ -128,7 +128,7 @@ window.I18N={tr:tr,get lang(){return LANG;},set:setLang,onChange:function(f){hoo
 <script>
 /* 訪問数と流入元（Vercel Web Analytics）。本番のVercel版だけで読み込む。
    手元・プレビュー・?dev・アーティファクト版では読み込まない（アーティファクトへ写すときはこの塊を外す） */
-(function(){try{if(location.hostname!=='maboroshi-line.vercel.app'||/[?&]dev(\b|=)/.test(location.search))return;
+(function(){try{if(location.hostname!=='maboroshi-line.vercel.app'||/[?&]dev(=|&|$)/.test(location.search))return;
 window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
 var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);}catch(e){}})();
 </script>
