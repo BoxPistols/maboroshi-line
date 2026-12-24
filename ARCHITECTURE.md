@@ -10,6 +10,7 @@
 - **画像・音声のファイルは使っていません。** 地形、建物、生き物、模様（テクスチャ）、音楽、効果音は、実行時にコードで作ります。3Dモデルのファイルは、駅の待合室・時計・ベンチ・ホームの縁石と骨組みのglb（`models/`）だけです。Blenderで作って焼き付けたもので、作り方は[docs/blender-parts.md](docs/blender-parts.md)にあります。
 - 置いてあるほかのファイルは、共有用の画像（`og.jpg`）、ホーム画面用のアイコン、`manifest.webmanifest`、README の画像（`docs/`）だけです。
 - 公開は Vercel です。GitHub の `main` に push すると自動で配信されます（静的ファイルの配信だけで、サーバー側の処理はありません）。
+- 訪問数と流入元は Vercel Web Analytics で取ります。`index.html` の `</head>` の直前の塊が、本番（maboroshi-line.vercel.app）でだけ `/_vercel/insights/script.js` を読み込みます。手元・プレビュー・`?dev`・アーティファクト版では読み込みません。アーティファクトへ写すときはこの塊を外します。
 
 ```mermaid
 flowchart TB
