@@ -85,8 +85,8 @@ var RULES=[
  [/^(.+) から$/,function(m){return 'from '+tr(m[1]);}],
  [/^(.+?)を経て(.+?)へ向かいます$/,function(m){return 'Heading to '+tr(m[2])+' via '+list(m[1],'、');}],
  [/^汽車で (.+) へ$/,function(m){return 'Train to '+tr(m[1]);}],
- [/^([^：]+)：(.+→.+)$/,function(m){return tr(m[1])+': '+m[2].split('、').map(function(p){var q=p.match(/^(.+)→(.+)$/);return q?tr(q[1])+' \u2192 '+tr(q[2]):tr(p);}).join(', ');}],
  [/^(.+?)から行ける場所：(.+)$/,function(m){return 'From '+tr(m[1])+': '+m[2].split('、').map(function(p){var q=p.match(/^「(.+)」→(.+)$/);return q?tr(q[1])+' \u2192 '+tr(q[2]):tr(p);}).join(', ');}],
+ [/^([^：]+)：(.+→.+)$/,function(m){return tr(m[1])+': '+m[2].split('、').map(function(p){var q=p.match(/^(.+)→(.+)$/);return q?tr(q[1])+' \u2192 '+tr(q[2]):tr(p);}).join(', ');}],
  [/^(.+)（いまここ）$/,function(m){return tr(m[1])+' (you are here)';}],
  [/^(.+?)へ旅をする（途中の世界を経由）$/,function(m){return 'Travel to '+tr(m[1])+' (via other worlds)';}],
  [/^(.+?)へ旅をする$/,function(m){return 'Travel to '+tr(m[1]);}],
@@ -1300,7 +1300,9 @@ function buildHarbor(seed){
   const lcap=new T.Mesh(new T.ConeGeometry(1.5,1.4,10),new T.MeshStandardMaterial({color:0x3a1d18}));lcap.position.y=15.3;lh.add(lcap);
   const lg=glow(0xffe6a8,11,1);lg.position.y=13.8;lh.add(lg);nightGlows.push(lg);
   const beamG=new T.ConeGeometry(9,150,20,1,true);beamG.rotateZ(PI/2);beamG.translate(75,0,0);
-  const beamM=new T.MeshBasicMaterial({color:0xffe9b8,transparent:true,opacity:.05,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false});
+  /* 光の筋: 縁と先のほうを溶かす */
+  const beamM=new T.ShaderMaterial({transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false,uniforms:{o:{value:.05}},vertexShader:'varying vec3 vN,vW;varying float vX;void main(){vX=position.x/150.;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*vec3(0.,position.yz));gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader:'varying vec3 vN,vW;varying float vX;uniform float o;void main(){float e=abs(dot(normalize(vN),normalize(cameraPosition-vW)));gl_FragColor=vec4(vec3(1.,.91,.72)*o*4.*e*e*exp(-vX*2.6)*smoothstep(1.,.7,vX),1.);}'});
   const beams=new T.Group();beams.position.y=13.8;const b1=new T.Mesh(beamG,beamM),b2=new T.Mesh(beamG,beamM);b2.rotation.y=PI;beams.add(b1,b2);lh.add(beams);W.add(lh);
   ups.push((t)=>{beams.rotation.y=t*.35;});
 
@@ -1501,7 +1503,7 @@ function buildHarbor(seed){
     nightGlows.forEach(g=>{if(g.userData.base==null)g.userData.base=g.material.opacity;g.material.opacity=g.userData.base*nk;});
     nightLights.forEach(l=>{l.intensity=1.5*nk;});nightEm.forEach(m=>{if(m.userData.base==null)m.userData.base=m.emissiveIntensity;m.emissiveIntensity=m.userData.base*(nk*.9+.1);});
     clouds.forEach(c=>{c.position.x+=dt*c.userData.v;if(c.position.x>900)c.position.x=-1000;c.material.opacity=Math.max(dk,P.sunI*.6)*.5;c.material.color.setRGB(1,.75+dk*.25,.65+dk*.35);});
-    coachM.emissiveIntensity=1.3*(nk*.9+.1);streakMat.uniforms.k.value=nk;beamM.opacity=.05*nk+beamBoost*.22;lg.scale.setScalar(11+beamBoost*16);beamBoost=Math.max(0,beamBoost-dt*.3);mistM.color.setRGB(.43+dk*.4,.51+dk*.35,.66+dk*.25);
+    coachM.emissiveIntensity=1.3*(nk*.9+.1);streakMat.uniforms.k.value=nk;beamM.uniforms.o.value=.05*nk+beamBoost*.22;lg.scale.setScalar(11+beamBoost*16);beamBoost=Math.max(0,beamBoost-dt*.3);mistM.color.setRGB(.43+dk*.4,.51+dk*.35,.66+dk*.25);
     ups.forEach(f=>f(t,dt));};
   ups.push((t,dt)=>pullPoints(spg.attributes.position,SN,dt,t,220,.9));
   sky.userData.sky=true;flowers.forEach(f=>{f[0].userData.pick='flower';});beast.userData.pick='beast';lh.userData.pick='lighthouse';sea.userData.pick='water';plat.userData.pick='ground';terr.userData.pick='land';
@@ -3573,7 +3575,7 @@ function addStation(){if(!world||!info.route)return;const c0=info.cam,L0=info.lo
   const back=new T.Mesh(new T.BoxGeometry(.1,.9,22),plankM);back.position.set(side*5.3,.45,0);S.add(back);
   /* 駅名票: 琺瑯の板。向かい側の鉄柱に */
   const name=document.getElementById('name').textContent;
-  const sign=new T.Mesh(new T.PlaneGeometry(3.2,1),new T.MeshStandardMaterial({map:enamelSign(name,KIND_NAME[curKind],st_.sign[0],st_.sign[1]),roughness:.4,metalness:.15,side:T.DoubleSide}));window.__signRelang=()=>{const o=sign.material.map;sign.material.map=enamelSign(name,KIND_NAME[curKind],st_.sign[0],st_.sign[1]);sign.material.needsUpdate=true;o.dispose();};sign.position.set(-side*4.2,2.7,-3);sign.rotation.y=side*PI/2;sign.rotation.z=.012;S.add(sign);
+  const sign=new T.Mesh(new T.PlaneGeometry(3.2,1),new T.MeshStandardMaterial({map:enamelSign(name,KIND_NAME[curKind],st_.sign[0],st_.sign[1]),roughness:.4,metalness:.15}));{const bk=new T.Mesh(sign.geometry,sign.material);bk.rotation.y=PI;bk.position.z=-.02;sign.add(bk);}/* 裏からも、鏡文字でなく同じ向きで読めるようにする */window.__signRelang=()=>{const o=sign.material.map;sign.material.map=enamelSign(name,KIND_NAME[curKind],st_.sign[0],st_.sign[1]);sign.material.needsUpdate=true;o.dispose();};sign.position.set(-side*4.2,2.7,-3);sign.rotation.y=side*PI/2;sign.rotation.z=.012;S.add(sign);
   [-4.4,-1.6].forEach(z=>{const p=new T.Mesh(new T.CylinderGeometry(.06,.08,3.2,8),ironM);p.position.set(-side*4.2,1.6,z);S.add(p);const cap=new T.Mesh(new T.SphereGeometry(.1,8,6),ironS);cap.position.set(-side*4.2,3.22,z);S.add(cap);});
   /* 時計: 真鍮の縁、古びた文字盤 */
   const clk=new T.Group();clk.position.set(-side*4.2,4.1,5);clk.rotation.y=side*PI/2;
