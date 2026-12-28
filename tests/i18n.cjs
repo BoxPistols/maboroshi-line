@@ -89,7 +89,7 @@ async function run() {
   check(await lang() === 'en', '英語の端末では英語で始まる');
   let left = await leftovers(page);
   check(left.length === 0, `英語の画面に日本語が残っていない${left.length ? ': ' + left.join(' / ') : ''}`);
-  for (const id of ['b-tune', 'b-help', 'b-bag', 'b-new', 'b-standby']) {
+  for (const id of ['b-menu', 'b-tune', 'b-help', 'b-bag', 'b-new', 'b-standby']) {
     await press(id); await page.waitForTimeout(1200);
     left = await leftovers(page);
     check(left.length === 0, `${id} を開いても日本語が残っていない${left.length ? ': ' + left.join(' / ') : ''}`);

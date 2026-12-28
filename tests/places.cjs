@@ -64,6 +64,22 @@ async function run() {
     check(r.stand < 0.01 && r.eye >= P.eye[0] && r.eye <= P.eye[1], `${P.name}: 立てる（目の高さ ${r.eye.toFixed(1)}）`);
     for (const [k, t] of [['行き', r.go], ['帰り', r.back]]) check(t.out < 0.6 && t.step < 1.3, `${P.name}: ${k}の道が範囲の中（はみ出し ${t.out.toFixed(2)}、段差 ${t.step.toFixed(2)}）`);
   }
+  // 見回したあとに行き先を選んでも、景色が一回りせず、近いほうの向きへ回って歩き出す
+  await page.goto(`http://127.0.0.1:${PORT}/?dev&turn=${Date.now()}#harbor-1`, { waitUntil: 'load', timeout: 60_000 });
+  await page.waitForFunction(() => window.__dev && document.body.classList.contains('ready'), null, { timeout: 120_000 });
+  const turned = await page.evaluate(() => new Promise((done) => {
+    const D = window.__dev, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+    D.turn(5.5);
+    const h = D.heading();
+    D.goTo(D.walker.car.x + Math.sin(h) * 8, D.walker.car.z + Math.cos(h) * 8);
+    let prev = h, sum = 0;
+    const t0 = performance.now(), tick = () => {
+      const n = D.heading(); sum += Math.abs(wrap(n - prev)); prev = n;
+      if (performance.now() - t0 < 4000) requestAnimationFrame(tick); else done(sum * 180 / Math.PI);
+    };
+    requestAnimationFrame(tick);
+  }));
+  check(turned < 60, `見回したあとに歩き出しても、景色が一回りしない（回った角度 ${turned.toFixed(0)}度）`);
   check(errors.length === 0, `ページのエラーが無い${errors.length ? `: ${errors.join(' / ')}` : ''}`);
   await browser.close();
   return fails.length ? 1 : 0;
