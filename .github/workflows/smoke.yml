@@ -29,3 +29,5 @@ jobs:
         run: NODE_PATH=/tmp/pw/node_modules node tests/i18n.cjs .
       - name: 汽車の乗り方（早めるとすぐ乗れる、途中で降りられる）
         run: NODE_PATH=/tmp/pw/node_modules node tests/ride.cjs .
+      - name: 音のかけら（8つの世界に5つずつ、拾った記録が残る）
+        run: NODE_PATH=/tmp/pw/node_modules node tests/shards.cjs .
