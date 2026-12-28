@@ -76,7 +76,8 @@ async function run() {
   };
 
   await page.goto(`http://127.0.0.1:${PORT}/?dev&ride=${Date.now()}#harbor-1`, { waitUntil: 'load', timeout: 60_000 });
-  await page.waitForTimeout(8000);
+  await page.waitForFunction(() => window.__dev && document.body.classList.contains('ready'), null, { timeout: 120_000 });
+  await page.waitForTimeout(1000);
 
   // 1. 早めると、すぐ乗れる。出発してすぐ降りると、元のホームへ
   let sec = await boardFast('snow');

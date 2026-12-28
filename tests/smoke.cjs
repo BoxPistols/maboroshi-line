@@ -57,7 +57,9 @@ async function run(paths) {
     const url = `http://127.0.0.1:${PORT}/${p}${sep}smoke=${Date.now()}${hash ? '#' + hash : ''}`;
     try {
       await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
-      await page.waitForTimeout(6000);
+      // 起動画面が終わり、景色が出るまで待つ。そのあと数コマ動かして、描いているあいだのエラーも拾う
+      await page.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 120_000 });
+      await page.waitForTimeout(2500);
     } catch (e) {
       errors.push(`goto: ${e.message}`);
     }

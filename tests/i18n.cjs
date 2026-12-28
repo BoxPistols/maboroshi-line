@@ -60,7 +60,7 @@ function leftovers(page) {
 async function run() {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'en-US' });
-  await ctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); localStorage.setItem('town.start', '0'); } catch (e) {} });
   const page = await ctx.newPage();
   const errors = [], fails = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -71,16 +71,25 @@ async function run() {
       return fs.existsSync(f) ? r.fulfill({ path: f, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }) : r.continue();
     });
   }
-  const open = async (hash) => { await page.goto(`http://127.0.0.1:${PORT}/?i18n=${Date.now()}#${hash}`, { waitUntil: 'load', timeout: 60_000 }); await page.waitForTimeout(7000); };
+  const open = async (hash) => { await page.goto(`http://127.0.0.1:${PORT}/?i18n=${Date.now()}#${hash}`, { waitUntil: 'load', timeout: 60_000 }); await page.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 120_000 }); await page.waitForTimeout(1500); };
   const press = (id) => page.evaluate((id) => document.getElementById(id).click(), id);
   const lang = () => page.evaluate(() => document.documentElement.lang);
   const check = (ok, msg) => { if (!ok) fails.push(msg); console.log(`${ok ? '✓' : '✘'} ${msg}`); };
+
+  // 初めての人には起動画面で音の有無を聞く。その画面にも日本語が残らない
+  await page.addInitScript(() => { if (location.search.includes('first')) localStorage.removeItem('town.start'); });
+  await page.goto(`http://127.0.0.1:${PORT}/?first=${Date.now()}#snow-1`, { waitUntil: 'load', timeout: 60_000 });
+  await page.waitForFunction(() => !document.getElementById('bt-b').hidden, null, { timeout: 120_000 });
+  let first = await leftovers(page);
+  check(first.length === 0, `起動画面に日本語が残っていない${first.length ? ': ' + first.join(' / ') : ''}`);
+  await press('bt-off'); await page.waitForTimeout(800);
+  check(await page.evaluate(() => document.body.classList.contains('entered') && localStorage.getItem('town.start') === '0'), '「音なしで始める」で町に入り、次から聞かない');
 
   await open('snow-1');
   check(await lang() === 'en', '英語の端末では英語で始まる');
   let left = await leftovers(page);
   check(left.length === 0, `英語の画面に日本語が残っていない${left.length ? ': ' + left.join(' / ') : ''}`);
-  for (const id of ['b-tune', 'b-help', 'b-new', 'b-standby']) {
+  for (const id of ['b-tune', 'b-help', 'b-bag', 'b-new', 'b-standby']) {
     await press(id); await page.waitForTimeout(1200);
     left = await leftovers(page);
     check(left.length === 0, `${id} を開いても日本語が残っていない${left.length ? ': ' + left.join(' / ') : ''}`);
@@ -97,7 +106,7 @@ async function run() {
     // 重い描画が2つ同時に動くと読み込みが終わらないので、先のページを閉じてから開く
     await page.close();
     const jctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'ja-JP' });
-    await jctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); } catch (e) {} });
+    await jctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); localStorage.setItem('town.start', '0'); } catch (e) {} });
     const jp = await jctx.newPage();
     jp.on('pageerror', (e) => errors.push(e.message));
     if (process.env.CDN_DIR) {
@@ -112,7 +121,7 @@ async function run() {
     await jctx.close();
     // 言語が英語でも、端末の時刻が日本なら日本語で始まる
     const tctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US', timezoneId: 'Asia/Tokyo' });
-    await tctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); } catch (e) {} });
+    await tctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); localStorage.setItem('town.start', '0'); } catch (e) {} });
     const tp = await tctx.newPage();
     tp.on('pageerror', (e) => errors.push(e.message));
     if (process.env.CDN_DIR) {

@@ -46,7 +46,7 @@ async function run() {
   const check = (ok, msg) => { if (!ok) fails.push(msg); console.log(`${ok ? '✓' : '✘'} ${msg}`); };
   for (const P of PLACES) {
     await page.goto(`http://127.0.0.1:${PORT}/?dev&places=${Date.now()}#${P.hash}`, { waitUntil: 'load', timeout: 60_000 });
-    await page.waitForFunction(() => window.__dev, null, { timeout: 60_000 });
+    await page.waitForFunction(() => window.__dev && document.body.classList.contains('ready'), null, { timeout: 120_000 });
     const r = await page.evaluate((at) => {
       const I = window.__dev.info(), off = (x, z) => { const c = I.clamp(x, z); return Math.hypot(c[0] - x, c[1] - z); };
       const trace = (from, to) => {
