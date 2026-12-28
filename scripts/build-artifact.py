@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """アーティファクト版（Claudeの探索・プロフィールに載せる版）を index.html から作る。
 
-使い方: python3 scripts/build-artifact.py [出力先フォルダ]（既定は dist-artifact/）
+使い方: python3 scripts/build-artifact.py [出力先フォルダ] [--full]（既定は dist-artifact/）
+--full を付けると、外枠（doctype、html、head、body）も付ける。外枠を付け直さない公開のしかた（コネクタの publish_files）で使う
 
 Vercel版との違い:
 - ページの外枠（doctype、head、body）と、アプリ用の設定（manifest、アイコン、OG）を外す。
   アーティファクトは公開時に外枠を付け直すため
+- 訪問数の計測（Vercel Web Analytics）の塊を外す
 - 探索で見つけてもらうための説明（claude:search）と、表紙画像（thumb.jpg）を付ける
 - 駅の部品（.glb）はアーティファクトで配れない種類なので、JSONに包んで添え、ページの中で元に戻す
 - 「番号付きリンク」を、枠の内側のアドレスではなく公開ページのアドレスで作る
@@ -17,15 +19,25 @@ Vercel版との違い:
 import base64, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist-artifact'))
+FULL = '--full' in sys.argv[1:]
+ARGS = [a for a in sys.argv[1:] if a != '--full']
+OUT = os.path.abspath(ARGS[0] if ARGS else os.path.join(ROOT, 'dist-artifact'))
 MARK = '.artifact-build'
 ARTIFACT_URL = 'https://claude.ai/artifact/VQAUq1DxmLsGBY52FkZxhk'
 SEARCH = ('A 3D clock and ambient screen you can leave running. Eight imaginary worlds joined by one railway: '
           'a harbor town, a cosmic desert, an undersea city, a snowfield station, floating isles, a glowing forest, '
           'a mirror salt flat and a glasshouse. The sky, the light and the clock follow your own local time wherever you are, '
-          'so it works as a desk clock, a screensaver or a standby screen; standby mode hides the controls and shows the time large. '
+          'so it works as a desk clock, a screensaver or a standby screen with a large clock. '
           'Or walk around, touch things that answer with sound and light, and ride a steam train between worlds. '
-          'Each world has its own music. In English and Japanese.')
+          'Each world has its own music and five sound fragments to gather. In English and Japanese.')
+
+
+# 公開時に付く外枠と同じもの（--full のとき）
+WRAP_HEAD = ('<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">'
+             '<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
+             'html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}'
+             'img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>')
+WRAP_TAIL = '\n</body></html>'
 
 
 def must_replace(s, old, new):
@@ -45,6 +57,9 @@ def main():
     head = must_replace(head, '<title>Maboroshi Line</title>',
                         '<title>Maboroshi Line</title>\n<link rel="artifact-thumbnail" href="thumb.jpg">\n'
                         f'<meta name="claude:search" content="{SEARCH}">\n<meta name="claude:viewport-fit-sides" content="cover">')
+    head, n = re.subn(r'<script>\n/\* 訪問数と流入元（Vercel Web Analytics）.*?</script>\n', '', head, flags=re.S)
+    if n != 1 or '_vercel/insights' in head + body:
+        sys.exit('訪問数の計測の塊を外せませんでした')
     page = head + '\n' + body
     page = must_replace(page, "new m.GLTFLoader().load('models/'+name+'.glb',gl=>{",
                         "(L=>({load:(u,a,b,c)=>fetch('models/'+name+'.json').then(r=>r.json()).then(j=>{const t=atob(j.glb),u8=new Uint8Array(t.length);"
@@ -87,7 +102,7 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'models'))
     with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8') as fh:
-        fh.write(page)
+        fh.write(WRAP_HEAD + '\n' + page + WRAP_TAIL if FULL else page)
     for f in sorted(os.listdir(models_dir)):
         if f.endswith('.glb'):
             with open(os.path.join(models_dir, f), 'rb') as fh:
