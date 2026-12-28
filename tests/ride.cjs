@@ -35,7 +35,8 @@ async function waitForServer(url, ms = 15_000) {
 async function run() {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  await ctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); } catch (e) {} });
+  // 汽車は実際の時刻で動く。CI のソフトウェア描画では1コマが1秒を超えることがあり、待ち時間に描画の遅さが混ざるので、軽い画質で見る
+  await ctx.addInitScript(() => { try { localStorage.setItem('town.tour', 'done'); localStorage.setItem('town.settings', JSON.stringify({ qual: 'light' })); } catch (e) {} });
   const page = await ctx.newPage();
   const errors = [], fails = [];
   page.on('pageerror', (e) => { errors.push(e.message); console.log('  pageerror: ' + e.message + (e.stack ? '\n' + e.stack.split('\n').slice(0, 4).join('\n') : '')); });
@@ -61,6 +62,7 @@ async function run() {
     check(!!(await until(async () => (await trip())?.ph === 'wait', 10_000)), '汽車を待つ場面になる');
     // CI の描画は遅く、待つ場面の字幕（と「汽車を早める」）は次のコマで出る。出るまで待つ
     await until(() => page.evaluate(() => !!document.querySelector('#tripcap .tc-skip')), 15_000);
+    await page.evaluate(() => { let a = performance.now(); window.__slow = 0; const f = () => { const n = performance.now(); window.__slow = Math.max(window.__slow, n - a); a = n; requestAnimationFrame(f); }; requestAnimationFrame(f); });
     const t0 = Date.now();
     const pressed = await page.evaluate(() => { const b = document.querySelector('#tripcap .tc-skip'); if (b) b.click(); return !!b; });
     if (!pressed) {
@@ -72,7 +74,10 @@ async function run() {
       return null;
     }
     const ok = await until(async () => (await trip())?.ph === 'board', 20_000);
-    return ok ? (Date.now() - t0) / 1000 : null;
+    const sec = (Date.now() - t0) / 1000;
+    // 時間を超えたとき、描画の遅さのせいかを見分けられるように残す
+    console.log(`  待つあいだのいちばん長い1コマ: ${(await page.evaluate(() => window.__slow) / 1000).toFixed(1)}秒`);
+    return ok ? sec : null;
   };
 
   await page.goto(`http://127.0.0.1:${PORT}/?dev&ride=${Date.now()}#harbor-1`, { waitUntil: 'load', timeout: 60_000 });

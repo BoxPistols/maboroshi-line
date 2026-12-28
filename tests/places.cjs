@@ -67,18 +67,19 @@ async function run() {
   // 見回したあとに行き先を選んでも、景色が一回りせず、近いほうの向きへ回って歩き出す
   await page.goto(`http://127.0.0.1:${PORT}/?dev&turn=${Date.now()}#harbor-1`, { waitUntil: 'load', timeout: 60_000 });
   await page.waitForFunction(() => window.__dev && document.body.classList.contains('ready'), null, { timeout: 120_000 });
-  const turned = await page.evaluate(() => new Promise((done) => {
+  const { turned, moved } = await page.evaluate(() => new Promise((done) => {
     const D = window.__dev, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
     D.turn(5.5);
-    const h = D.heading();
+    const h = D.heading(), from = D.walker.car.clone();
     D.goTo(D.walker.car.x + Math.sin(h) * 8, D.walker.car.z + Math.cos(h) * 8);
     let prev = h, sum = 0;
     const t0 = performance.now(), tick = () => {
       const n = D.heading(); sum += Math.abs(wrap(n - prev)); prev = n;
-      if (performance.now() - t0 < 4000) requestAnimationFrame(tick); else done(sum * 180 / Math.PI);
+      if (performance.now() - t0 < 4000) requestAnimationFrame(tick); else done({ turned: sum * 180 / Math.PI, moved: D.walker.car.distanceTo(from) });
     };
     requestAnimationFrame(tick);
   }));
+  check(moved > 0.5, `見回したあとに行き先を選ぶと、歩き出す（${moved.toFixed(1)}m）`);
   check(turned < 60, `見回したあとに歩き出しても、景色が一回りしない（回った角度 ${turned.toFixed(0)}度）`);
   check(errors.length === 0, `ページのエラーが無い${errors.length ? `: ${errors.join(' / ')}` : ''}`);
   await browser.close();
