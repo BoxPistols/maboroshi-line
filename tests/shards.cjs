@@ -70,6 +70,8 @@ async function run() {
   await load({ snow: [0.1, 0.2, '3', 9, -1] });
   check(await label() === '音のかけら 0／5', '読み込みで、正しくない番号は数えない');
   await load({ snow: [0, 1, 1] });
+  // 遅い機械では読み込みに時間がかかるので、数字が変わるまで待つ
+  await page.waitForFunction(() => document.querySelector('#b-shard .sh-n').textContent === '音のかけら 2／5', null, { timeout: 10_000 }).catch(() => {});
   check(await label() === '音のかけら 2／5' && await page.evaluate(() => window.__dev.shards().filter((s) => !s.on).length) === 2, '読み込んだ記録が、見えているかけらにも反映される');
   // 保存できない端末でも、その場では5つ集められる
   await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; [2, 3, 4].forEach((i) => window.__dev.takeShard(i)); });

@@ -16,4 +16,6 @@
 - Playwrightで撮るときは、読み込むたびにURLの問い合わせ（`?`の後ろ）を変えます。`#`の後ろだけを変えても読み込み直されません
 - PRでは、8つのワールドをURLで直接開いてページのエラーが無いかをCI（`.github/workflows/smoke.yml`、`tests/smoke.cjs`）が確かめます。手元でCDNに届かないときは `CDN_DIR` に three を置いて代わりに返せます
 - 言葉の切り替え（選んでいなければ、端末の言語が日本語か端末の時刻が日本なら日本語・それ以外は英語で始まる。切り替えは保持、英語の画面に日本語が残らない）は `tests/i18n.cjs` がCIで確かめます。文言を足したら `index.html` の辞書にも英語を足します
+- 歩いて行ける場所（沖の東屋・大きな木の島・海底の見晴らし台）は `tests/places.cjs` がCIで確かめます
+- アーティファクト版は `python3 scripts/build-artifact.py dist-artifact --full` で作り、`main` へのマージに合わせて公開し直します（自動では変わりません）
 - `main`にpushするとVercelに配信されます。変更はブランチからPRで入れます

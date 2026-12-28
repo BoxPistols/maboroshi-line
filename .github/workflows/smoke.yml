@@ -31,3 +31,5 @@ jobs:
         run: NODE_PATH=/tmp/pw/node_modules node tests/ride.cjs .
       - name: 音のかけら（8つの世界に5つずつ、拾った記録が残る）
         run: NODE_PATH=/tmp/pw/node_modules node tests/shards.cjs .
+      - name: 歩いて行ける場所（沖の東屋、大きな木の島、海底の見晴らし台）
+        run: NODE_PATH=/tmp/pw/node_modules node tests/places.cjs .
