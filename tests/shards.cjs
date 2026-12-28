@@ -61,6 +61,19 @@ async function run() {
   check(await label() === '音のかけら 2／5', '読み込み直しても残っている');
   await page.evaluate(() => [2, 3, 4].forEach((i) => window.__dev.takeShard(i)));
   check(await label() === '曲を聴く', '5つそろうと曲を聴ける');
+  // 記録の読み込み: 正しくない番号は数えず、見えているかけらにもすぐ反映する
+  await open(WORLDS.snow);
+  const load = async (shards) => {
+    await page.setInputFiles('#f-import', { name: 'a.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'まぼろし線', v: 1, shards })) });
+    await page.waitForTimeout(800);
+  };
+  await load({ snow: [0.1, 0.2, '3', 9, -1] });
+  check(await label() === '音のかけら 0／5', '読み込みで、正しくない番号は数えない');
+  await load({ snow: [0, 1, 1] });
+  check(await label() === '音のかけら 2／5' && await page.evaluate(() => window.__dev.shards().filter((s) => !s.on).length) === 2, '読み込んだ記録が、見えているかけらにも反映される');
+  // 保存できない端末でも、その場では5つ集められる
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; [2, 3, 4].forEach((i) => window.__dev.takeShard(i)); });
+  check(await label() === '曲を聴く', '保存できなくても、開いているあいだは集められる');
   check(errors.length === 0, `ページのエラーが無い${errors.length ? ': ' + errors.join(' / ') : ''}`);
   await browser.close();
   return fails.length ? 1 : 0;
