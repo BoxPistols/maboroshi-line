@@ -74,6 +74,8 @@ async function run() {
   // 保存できない端末でも、その場では5つ集められる
   await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; [2, 3, 4].forEach((i) => window.__dev.takeShard(i)); });
   check(await label() === '曲を聴く', '保存できなくても、開いているあいだは集められる');
+  const told = await page.waitForFunction(() => document.getElementById('toast').textContent.includes('保存できない'), null, { timeout: 30_000 }).then(() => true, () => false);
+  check(told, '5つ目の保存に失敗したことも知らせる');
   check(errors.length === 0, `ページのエラーが無い${errors.length ? ': ' + errors.join(' / ') : ''}`);
   await browser.close();
   return fails.length ? 1 : 0;
