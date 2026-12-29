@@ -44,9 +44,23 @@ async function run() {
     });
   }
   const check = (ok, msg) => { if (!ok) fails.push(msg); console.log(`${ok ? '✓' : '✘'} ${msg}`); };
+  // 起動を待つ。ページのエラーか、画面の「表示できません」の知らせが出たら、待ち切らずに理由を出して終える
+  const ready = async () => {
+    const end = Date.now() + 120_000;
+    while (Date.now() < end) {
+      const s = await page.evaluate(() => { const f = document.getElementById('fail'); return { ok: !!window.__dev && document.body.classList.contains('ready'), fail: f && !f.hidden ? f.textContent : '' }; });
+      const why = [...errors, s.fail].filter(Boolean).join(' / ');
+      if (why) { check(false, `起動できませんでした: ${why}`); return false; }
+      if (s.ok) return true;
+      await page.waitForTimeout(250);
+    }
+    const at = await page.evaluate(() => document.getElementById('bt-s')?.textContent);
+    check(false, `120秒待っても起動が終わりませんでした（起動画面の表示: ${at}）`);
+    return false;
+  };
   for (const P of PLACES) {
     await page.goto(`http://127.0.0.1:${PORT}/?dev&places=${Date.now()}#${P.hash}`, { waitUntil: 'load', timeout: 60_000 });
-    await page.waitForFunction(() => window.__dev && document.body.classList.contains('ready'), null, { timeout: 120_000 });
+    if (!await ready()) { await browser.close(); return 1; }
     const r = await page.evaluate((at) => {
       const I = window.__dev.info(), off = (x, z) => { const c = I.clamp(x, z); return Math.hypot(c[0] - x, c[1] - z); };
       const trace = (from, to) => {
@@ -66,7 +80,7 @@ async function run() {
   }
   // 見回したあとに行き先を選んでも、景色が一回りせず、近いほうの向きへ回って歩き出す
   await page.goto(`http://127.0.0.1:${PORT}/?dev&turn=${Date.now()}#harbor-1`, { waitUntil: 'load', timeout: 60_000 });
-  await page.waitForFunction(() => window.__dev && document.body.classList.contains('ready'), null, { timeout: 120_000 });
+  if (!await ready()) { await browser.close(); return 1; }
   const { turned, moved } = await page.evaluate(() => new Promise((done) => {
     const D = window.__dev, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
     D.turn(5.5);

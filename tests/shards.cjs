@@ -85,6 +85,12 @@ async function run() {
   check(await label() === '曲を聴く', '保存できなくても、開いているあいだは集められる');
   const told = await page.waitForFunction(() => document.getElementById('toast').textContent.includes('保存できない'), null, { timeout: 30_000 }).then(() => true, () => false);
   check(told, '5つ目の保存に失敗したことも知らせる');
+  await page.evaluate(() => { window.__dev.invite(true); document.getElementById('inv-x').click(); });
+  const ticket = await page.waitForFunction(() => { const t = document.getElementById('toast').textContent; return t.includes('切符は') && t; }, null, { timeout: 30_000 }).then((h) => h.jsonValue(), () => '');
+  check(ticket.includes('保存できない') && !ticket.includes('いつでも'), `保存できない端末では、切符が残らないことを知らせる（${ticket}）`);
+  // リンクのコピー: 点検の印（?dev）を、受け取る人に渡さない
+  const link = await page.evaluate(async () => { document.getElementById('b-link').click(); return document.getElementById('share-link').textContent; });
+  check(!/[?&]dev/.test(link) && link.includes('#snow-'), `リンクに点検の印が入らない（${link}）`);
   // 音: 「音」がオンのとき、拾うと音が作られる。オフなら鳴らさない
   await page.addInitScript(() => {
     window.__osc = 0;
@@ -109,6 +115,8 @@ async function run() {
   const full = Object.fromEntries(Object.keys(WORLDS).map((k) => [k, [0, 1, 2, 3, 4]]));
   let nm = await plain({ ...full, green: [0, 1, 2, 3] });
   check(!nm.includes('まぼろし駅'), `39個では、URLを知っていても裏の世界は開かない（${nm.trim()}）`);
+  nm = await plain({ ...full, green: [0, 1, 2, 3, 0.5] });
+  check(!nm.includes('まぼろし駅'), `正しくない番号が混ざった記録では、裏の世界は開かない（${nm.trim()}）`);
   nm = await plain(full);
   check(nm.includes('まぼろし駅'), `40個そろうと、裏の世界が開く（${nm.trim()}）`);
   check(errors.length === 0, `ページのエラーが無い${errors.length ? ': ' + errors.join(' / ') : ''}`);
