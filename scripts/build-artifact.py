@@ -64,7 +64,7 @@ def main():
     page = must_replace(page, "new m.GLTFLoader().load('models/'+name+'.glb',gl=>{",
                         "(L=>({load:(u,a,b,c)=>fetch('models/'+name+'.json').then(r=>r.json()).then(j=>{const t=atob(j.glb),u8=new Uint8Array(t.length);"
                         "for(let i=0;i<t.length;i++)u8[i]=t.charCodeAt(i);L.parse(u8.buffer,'',a,c);}).catch(c)}))(new m.GLTFLoader()).load('models/'+name+'.glb',gl=>{")
-    page = must_replace(page, "const url=location.href.split('#')[0]+'#'+curKey();", f"const url='{ARTIFACT_URL}#'+curKey();")
+    page = must_replace(page, "const u=new URL(location.href);u.searchParams.delete('dev');/* 点検の印は渡さない（受け取った人が裏の世界に入れてしまうため） */u.hash=curKey();const url=u.href;", f"const url='{ARTIFACT_URL}#'+curKey();")
     page = must_replace(page, "if(window.claude&&claude.use){const db=await claude.use('db'),user=await claude.use('user');",
                         "if(false){const db=null,user=null;")
 
