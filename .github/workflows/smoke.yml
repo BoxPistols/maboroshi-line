@@ -1,12 +1,12 @@
 name: smoke
-# 8つのワールドをURLで直接開き、ページのエラーが出ないことを確かめる。
+# 8つのワールドと裏の世界をURLで直接開き、ページのエラーが出ないことを確かめる。
 # 公開はVercelが行う（mainへのpushで自動デプロイ）。ここでは開いて止まらないことだけを見る
 on:
   pull_request:
-    paths: ["index.html", "models/**", "tests/**", ".github/workflows/smoke.yml"]
+    paths: ["index.html", "models/**", "tests/**", "scripts/**", ".github/workflows/smoke.yml"]
   push:
     branches: [main]
-    paths: ["index.html", "models/**", "tests/**", ".github/workflows/smoke.yml"]
+    paths: ["index.html", "models/**", "tests/**", "scripts/**", ".github/workflows/smoke.yml"]
 concurrency:
   group: smoke-${{ github.ref }}
   cancel-in-progress: true
@@ -15,21 +15,23 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: アーティファクト版を組み立てられる（index.html の置き換え先が見つかる）
+        run: python3 scripts/build-artifact.py /tmp/dist-artifact --full
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-save --prefix /tmp/pw playwright@1.65.2
       - run: npx --prefix /tmp/pw playwright install --with-deps chromium
-      - name: 8つのワールドを直接開く
-        run: NODE_PATH=/tmp/pw/node_modules node tests/smoke.cjs . "" "#snow-1" "#green-1" "#desert-1" "#reef-1" "#sky-1" "#forest-1" "#mirror-1"
+      - name: 8つのワールドと裏の世界を直接開く
+        run: NODE_PATH=/tmp/pw/node_modules node tests/smoke.cjs . "" "#snow-1" "#green-1" "#desert-1" "#reef-1" "#sky-1" "#forest-1" "#mirror-1" "?dev#echo-40"
       - name: 言葉の切り替え（既定は英語、日本語へ切り替えて保持）
         run: NODE_PATH=/tmp/pw/node_modules node tests/i18n.cjs .
       - name: 汽車の乗り方（早めるとすぐ乗れる、途中で降りられる）
         run: NODE_PATH=/tmp/pw/node_modules node tests/ride.cjs .
-      - name: 音のかけら（8つの世界に5つずつ、拾った記録が残る）
+      - name: 音のかけら（8つの世界に5つずつ、拾うと鳴る、記録が残る、40個で裏の世界が開く）
         run: NODE_PATH=/tmp/pw/node_modules node tests/shards.cjs .
       - name: 歩いて行ける場所（沖の東屋、大きな木の島、海底の見晴らし台）
         run: NODE_PATH=/tmp/pw/node_modules node tests/places.cjs .

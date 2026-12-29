@@ -33,7 +33,7 @@ window.THEME={get pref(){return pref;},set:function(v){if(v!=='light'&&v!=='dark
    文言は日本語のまま書き、画面に出る直前に英語へ置き換える（DOMの変化を見て訳す）。
    点検画面（?dev）は開発者向けなので訳さない */
 (function(){
-var D={"この端末には曲の記録を保存できないため、閉じると消えます": "This device can't save your tunes, so they will be gone when you close the page", "音のかけらを拾いました。この端末には保存できないため、閉じると消えます": "You picked up a sound fragment. This device can't save it, so it will be gone when you close the page", "音のかけらを聞き分ける": "Listen for sound fragments", "この世界の曲を聴く": "Play this world's tune", "曲を聴く": "Play tune", "聴く": "Play", "曲の手帖": "Tune book", "音のかけら": "Sound fragments", "どの世界にも、音のかけらが5つ落ちています。近づくか触れると拾えます。5つそろうとその世界の曲が戻り、駅のまわりに灯りがともります。左下の五線を押すと、いちばん近いかけらのほうを向きます。八つの世界の曲がそろうと、汽車に灯りの飾りが付きます。": "Five sound fragments lie in every world. Walk up to one or touch it to pick it up. With all five, the world's tune returns and lights gather around the station. Press the staff at the lower left to turn toward the nearest fragment. When the tunes of all eight worlds are back, the train is decorated with lights.", "八つの世界の曲がそろいました。次の汽車から、灯りの飾りが付きます": "The tunes of all eight worlds are back. The next train will wear a string of lights", "光る雫は「音のかけら」です。近づくか触れると拾えます。5つそろうと、この世界の曲が戻ります。左下の五線を押すと、いちばん近いかけらのほうを向きます。": "The glowing drop is a sound fragment. Walk up to it or touch it to pick it up. With five, this world's tune returns. Press the staff at the lower left to turn toward the nearest one.", "どの世界にも、光る雫のような「音のかけら」が5つ落ちています。左下の五線を押すと、いちばん近いかけらのほうを向きます。": "Five glowing drops, sound fragments, lie in every world. Press the staff at the lower left to turn toward the nearest one.", "北の雲海": "North Clouds", "西の雪野": "West Snow", "東の森": "East Woods", "南の海": "South Sea", "潜る": "Dive", "雲": "Cloud", "光": "Light", "降りる": "Descend", "小道": "Path", "門": "Gate", "滝": "Falls", "環": "Ring", "浮かぶ": "Rise","まぼろし線": "Maboroshi Line", "まぼろし線の景色": "The view of Maboroshi Line", "港町": "Harbor Town", "宇宙の砂漠": "Cosmic Desert", "海底都市": "Undersea City", "雪原の駅": "Snowfield Station", "雲海の浮島": "Floating Isles", "光る森": "Glowing Forest", "鏡の塩原": "Mirror Salt Flat", "硝子の温室": "Glasshouse", "メミリ港": "Memiri Harbor", "リノジカオアシス": "Rinojika Oasis", "アイウアの泡都": "Aiua, City of Bubbles", "イカイエ駅": "Ikaie Station", "ポポナアの天空図書館": "Popona Sky Library", "ラノの杜": "Rano Grove", "リシャザセの白原": "Rishazase White Plain", "フィポティレの硝子園": "Fipotire Glass Garden", "架空の街": "Imaginary Town", "夜空を見る": "Night sky", "港に戻る": "Back to the harbor", "空を見る": "Sky", "地上に戻る": "Back to the ground", "見上げる": "Look up", "街に戻る": "Back to the city", "駅に戻る": "Back to the station", "空を見上げる": "Look up", "島に戻る": "Back to the isle", "梢の空を見る": "Treetops", "森に戻る": "Back to the forest", "地平に戻る": "Back to the horizon", "水面を見る": "Surface", "灯台守": "Lighthouse Keeper", "眠る鯨": "Sleeping Whale", "三本角の鹿": "Three-Horned Deer", "錆びた汽笛": "Rusty Whistle", "逆さの舟": "Upturned Boat", "硝子の鳥": "Glass Bird", "月を運ぶ猫": "Cat Carrying the Moon", "二つ首の白鳥": "Two-Necked Swan", "煉瓦職人": "Bricklayer", "砂時計": "Hourglass", "糸巻き": "Spool", "片方の靴": "Lost Shoe", "砂の舟": "Sand Boat", "眠る隊商": "Sleeping Caravan", "鍵穴": "Keyhole", "二つの泉": "Twin Springs", "欠けた皿": "Chipped Plate", "長い角の獣": "Long-Horned Beast", "風見鶏": "Weathercock", "迷子の星": "Lost Star", "泡の竪琴": "Bubble Harp", "眠る鮫": "Sleeping Shark", "沈んだ鐘": "Sunken Bell", "七つの貝": "Seven Shells", "光る錨": "Shining Anchor", "長い髭の魚": "Long-Whiskered Fish", "水の冠": "Water Crown", "渦の子": "Child of the Whirlpool", "雪うさぎ": "Snow Hare", "凍った時計": "Frozen Clock", "終着駅": "Terminal Station", "白い狼": "White Wolf", "長い襟巻": "Long Scarf", "鈴の橇": "Sleigh with Bells", "氷の鍵": "Ice Key", "遠い汽笛": "Distant Whistle", "眠る梟": "Sleeping Owl", "風の舵": "Wind Rudder", "翼のある鍵": "Winged Key", "空の鯨": "Sky Whale", "灯籠持ち": "Lantern Bearer", "落ちる滝": "Falling Cascade", "雲の羊": "Cloud Sheep", "本を読む人": "The Reader", "螺旋の塔": "Spiral Tower", "眠る栗鼠": "Sleeping Squirrel", "苔の冠": "Moss Crown", "梟の目": "Owl's Eye", "根の舟": "Root Boat", "小さな灯籠": "Little Lantern", "鈴蘭": "Lily of the Valley", "迷子の小径": "Lost Path", "銀の茸": "Silver Mushroom", "塩の舟": "Salt Boat", "白い鷺": "White Heron", "二つの月": "Two Moons", "逆さの塔": "Upside-Down Tower", "水を運ぶ人": "Water Bearer", "硝子の傘": "Glass Umbrella", "眠る列車": "Sleeping Train", "映る星": "Reflected Star", "雨の蛾": "Rain Moth", "硝子の鉢": "Glass Bowl", "眠る庭師": "Sleeping Gardener", "水差し": "Water Jug", "蔓の梯子": "Vine Ladder", "月の種": "Moon Seed", "汽車に乗る": "Board the train", "舟で沖へ出て潜る": "Row out and dive", "汽車で温室へ": "Train to the Glasshouse", "汽車で港へ": "Train to the harbor", "汽車で森へ": "Train to the forest", "汽車で雪原へ": "Train to the snowfield", "汽車で港へ下る": "Train down to the harbor", "雪雲に乗る": "Ride a snow cloud", "氷の木の光をくぐる": "Pass through the light of the ice tree", "空鯨の背に乗る": "Ride the sky whale's back", "花の舟で島を降りる": "Descend on a flower boat", "花の舟で滝の下へ": "Flower boat down the falls", "灯籠の小道を抜ける": "Walk the lantern path", "雲に乗って巨木をこえる": "Ride a cloud over the great tree", "水上の電車に乗る": "Take the tram over the water", "鯨と空へのぼる": "Rise into the sky with the whale", "舟で水鏡の下へ潜る": "Dive below the water mirror by boat", "隊商についていく": "Follow the caravan", "星の環をくぐる": "Pass through the ring of stars", "遺跡の門をくぐる": "Pass through the ruin gate", "舟に引かれて水面へ": "Pulled up to the surface by a boat", "鯨と浮かび上がる": "Rise with the whale", "汽車": "Train", "海": "Sea", "空": "Sky", "氷の木": "Ice tree", "空を泳ぐ鯨": "Whale swimming in the sky", "島の地面や遺跡": "Isle ground or ruins", "滝や雲海": "Falls or sea of clouds", "灯籠": "Lanterns", "巨木": "Great tree", "電車": "Tram", "鯨": "Whale", "水鏡": "Water mirror", "隊商": "Caravan", "光の環": "Ring of light", "遺跡": "Ruins", "上の水面": "Water surface above", "汽車が来ました": "The train has arrived", "小舟が来ました": "A small boat has come", "上から小舟の影が下りてきました": "A boat’s shadow comes down from above", "雲が降りてきました": "A cloud has come down", "花の舟が降りてきました": "A flower boat has come down", "空鯨が寄ってきました": "The sky whale comes close", "小道に灯りがともりました": "Lights came on along the path", "光の環が下りてきました": "A ring of light has come down", "汽車に乗って": "by train", "潜って": "diving", "浮かび上がって": "rising up", "雲に乗って": "on a cloud", "花の舟で降りて": "on a flower boat", "鯨の背に乗って": "on a whale’s back", "歩いて": "on foot", "光をくぐって": "through the light", "汽車で": "by train", "乗ります": "Boarding", "車窓": "From the window", "汽車が来ます": "The train is coming", "汽車を見送ります": "Watching the train leave", "汽車が出発しました": "The train has left", "汽車はいま走っています。戻ってくるまで待ちます": "The train is out on the line. Waiting for it to come back", "早めています": "Hurrying it along", "汽車を早める": "Hurry the train", "汽車を降りる": "Get off the train", "ホームに戻ります": "Back to the platform", "先へ進む": "Skip ahead", "見送る": "Let it go", "行ってみる": "Go there", "ホームを離れる": "Leave the platform", "発 車": "DEPARTURES", "発車標": "Departure board", "次の汽車": "Next train", "次の汽車まで": "Until the next train", "切符": "Tickets", "旅の行き先": "Destination", "通過する汽車": "Passing train", "遠くで汽笛": "A whistle far away", "ここから先へは行けません": "You can’t go further from here", "この世界へ": "To this world", "いまここ": "You are here", "（いまここ）": "(you are here)", "まだ行っていません": "Not visited yet", "前に見た街へ": "To a town you saw before", "別の街へ": "To another town", "行き先を選ぶと駅まで歩き、ホームで次の汽車を待ちます。離れた世界へは途中の駅で乗り継ぎます。": "Pick a destination and you walk to the station and wait for the next train on the platform. For far worlds you change trains on the way.", "八つの世界の海図": "Chart of the eight worlds", "この世界の別の街へ": "Another town in this world", "同じ世界のまま、地形や配置・色・名前が変わります": "Same world, with new terrain, layout, colors and names", "通り雨が来ました": "A passing shower", "流星群が来ました": "A meteor shower", "丘の鐘が鳴りました": "The bell on the hill rang", "星が降ってきました": "Stars are falling", "雨が強くなりました": "The rain is getting heavier", "星が海に落ちました": "A star fell into the sea", "結晶が歌い始めました": "The crystals began to sing", "吹雪がやってきました": "A snowstorm is coming", "遠くで雷が光りました": "Lightning flashed far away", "蓮が開いて光りました": "The lotus opened and glowed", "遠くで鈴が鳴りました": "Bells rang far away", "氷の木が鳴っています": "The ice tree is ringing", "鐘楼の鐘が鳴りました": "The bell tower rang", "森に霧が満ちてきました": "Mist is filling the forest", "観測所の鐘が鳴りました": "The observatory bell rang", "草花が一斉に光りました": "All the flowers glowed at once", "隊商が通りかかりました": "A caravan passed by", "宙のくらげが光りました": "The floating jellyfish glowed", "星読みの鏡が光りました": "The star-reading mirror glowed", "空の鯨が近くを通ります": "The sky whale passes nearby", "丸屋根の鐘が鳴りました": "The dome bell rang", "茸が順に光っていきます": "The mushrooms light up one by one", "図書館の鐘が鳴りました": "The library bell rang", "遠くで汽笛が鳴りました": "A train whistle sounded far away", "温室の屋根が見渡せます": "You can see across the glasshouse roofs", "どこかで鐘が鳴りました": "A bell rang somewhere", "毛の長い獣が鳴きました": "The long-haired beast called out", "砂嵐が通り過ぎていきます": "A sandstorm is passing", "蛾がランプに集まりました": "Moths gathered at the lamp", "空に光の帯がかかりました": "A band of light spread across the sky", "大角の獣が声を上げました": "The great-horned beast called out", "海から霧が上がってきました": "Mist is rising from the sea", "大きな蝸牛がこちらへ来ます": "A big snail is coming this way", "海面に大きな影が現れました": "A huge shadow appeared on the sea", "沈んだ船の宝箱が光りました": "The sunken ship’s chest glowed", "魚の群れが渦を巻いています": "A school of fish is swirling", "海底から泡の柱が立ちました": "A column of bubbles rose from the seabed", "風が止み、水鏡が澄みました": "The wind stopped and the water mirror cleared", "大きな梟がこちらを見ました": "A big owl looked this way", "蛍が群れになって舞っています": "Fireflies are dancing in a swarm", "ウツボカズラが雫に揺れました": "The pitcher plant swayed with a drop", "光る生き物が一斉に光りました": "The glowing creatures lit up together", "水鏡に空がふたつ映っています": "Two skies are reflected in the water mirror", "灯籠が一斉に上がっていきます": "The lanterns are rising together", "雲の切れ間から光が差しました": "Light broke through the clouds", "路面電車が地平を渡っていきます": "A tram crosses the horizon", "頭上を大きな影が通っていきます": "A great shadow passes overhead", "蝶が屋根の光へ舞い上がりました": "Butterflies flew up toward the roof light", "ラフレシアがゆっくり開きました": "The rafflesia slowly opened", "音": "Sound", "音量": "Volume", "散歩": "Stroll", "お気に入り": "Favorite", "全画面": "Fullscreen", "記録": "Journal", "待機": "Standby", "置いたままにするなら、下の「待機」で時計つきの額縁になります。": "Leaving it open? Standby, below, turns it into a picture frame with a clock.", "設定": "Settings", "使い方": "Help", "閉じる": "Close", "次へ": "Next", "開く": "Open", "わかった": "Got it", "ヒント": "Hint", "時計（押すと日付と時刻）": "Clock (tap for date and time)", "いまの時刻と次の汽車": "Current time and next train", "目線を地面に戻す": "Look back down", "いまの時刻": "Current time", "指で動かした時刻": "Time set by hand", "夜明け": "Dawn", "昼": "Noon", "夕暮れ": "Dusk", "夜": "Night", "実時刻": "Real time", "表示": "Display", "時刻": "Time", "出来事の知らせ": "Event notices", "表示する": "Show", "表示しない": "Hide", "散歩の範囲": "Stroll range", "この世界だけ": "This world only", "世界をめぐる": "Travel the worlds", "音（下の「音」をオンにすると聞きながら調整できます）": "Sound (turn on \"Sound\" below to listen while adjusting)", "速さ": "Tempo", "ゆっくり": "Slow", "ふつう": "Normal", "はやめ": "Fast", "不思議な音": "Strange sounds", "なし": "None", "たまに": "Sometimes", "多め": "Often", "音色": "Timbre", "景色に合わせる": "Match the scene", "やわらかい": "Soft", "鈴のよう": "Bell-like", "竪琴のよう": "Harp-like", "指で弾くよう": "Plucked", "硝子のよう": "Glassy", "木管のよう": "Woodwind-like", "和音の敷き": "Chord pad", "うすく": "Light", "しっかり": "Full", "右上の表示": "Top-right display", "時計": "Clock", "時刻と次の汽車": "Time and next train", "質感（紙のような粒）": "Texture (paper grain)", "質感": "Texture", "かける": "On", "かけない": "Off", "描画": "Graphics", "豊か": "Rich", "軽い": "Light", "待機と省電力": "Standby and power", "画面を閉じても音を": "Sound with screen off", "鳴らし続ける": "Keep playing", "止める": "Stop", "待機中の画面": "Screen in standby", "つけたまま": "Keep on", "消してよい": "May turn off", "ちらっと見るときの明るさ": "Brightness in glance mode", "「鳴らす」にすると、曲を約2分の繰り返し音源にしてから再生します（切り替えに数秒かかります）。出来事の効果音は画面を見ているときだけ鳴ります。iPhoneではこのとき音量は本体のボタンで調整します。": "When set to keep playing, the music is turned into a 2-minute loop first (switching takes a few seconds). Event sounds play only while you are looking at the screen. On iPhone, use the hardware buttons for volume in this mode.", "待機のしかた": "Standby mode", "額縁": "Picture frame", "ちらっと見る": "Glance", "音だけ": "Sound only", "操作の表示を消して、景色をなめらかに映し続けます。画面は消えません": "Hides the controls and keeps showing the scene smoothly. The screen stays on", "コマ数と解像度を落とし、少し暗くして電力を抑えます。音を聞きながら時々眺める作業向け": "Lowers frame rate, resolution and brightness to save power. For listening while you glance now and then", "景色の描画を止めます。画面を消しても、ほかのアプリに切り替えても音が続きます": "Stops drawing the scene. Sound continues with the screen off or in other apps", "待機中の過ごし方": "While in standby", "この世界にとどまる": "Stay in this world", "汽車で世界をめぐる": "Travel the worlds by train", "「汽車で世界をめぐる」は、数分ごとに次の汽車に乗って、となりの世界へ移ります。待機中は画面のどこかに触れると、終了ボタンが数秒だけ出ます。": "\"Travel the worlds by train\" boards the next train every few minutes and moves to the neighboring world. In standby, touch anywhere to show the exit button for a few seconds.", "待機を終える": "End standby", "音だけ再生しています": "Playing sound only", "景色に戻る": "Back to the scene", "画面を消しても、ほかのアプリに切り替えても音は続きます（設定の「画面を閉じても音を」が「鳴らす」のとき）。iPhoneでは、ロック画面の再生操作からも止められます。": "Sound continues with the screen off or in other apps (when \"Sound with screen off\" is set to keep playing). On iPhone you can also stop it from the lock screen.", "待機中": "Standby", "待機と電池": "Standby and battery", "画面を閉じても音を鳴らし続けます": "Sound keeps playing with the screen off", "画面を閉じたら音を止めます": "Sound stops when the screen is off", "記録をファイルに書き出す": "Export journal to a file", "ファイルから読み込む": "Import from a file", "八つの世界": "The eight worlds", "同じ世界でも行くたびに街の名前や配置は少し変わりますが、記録は世界ごとにまとめています。": "Town names and layouts change a little on every visit, but the journal is kept per world.", "いまの景色を人に見せる": "Share this view", "番号付きリンクを開くと、相手にもこれと同じ景色ができます。": "Anyone who opens the numbered link gets this same view.", "番号付きリンクをコピー": "Copy numbered link", "画像として保存": "Save as image", "番号で開く": "Open by number", "例 96843": "e.g. 96843", "もらった番号を入れて「開く」を押します（Enterでは開きません）。世界の種類はいま見ている世界になります": "Enter the number you received and press \"Open\" (Enter does not open it). It opens in the world you are viewing now", "保存先：このページの保存領域": "Saved in: this page’s storage", "保存先：この端末のこのブラウザだけ": "Saved in: this browser on this device only", "このページを開く端末のあいだで記録が共有されます。念のためファイルにも書き出せます。": "The journal is shared between devices that open this page. You can also export it to a file.", "別の端末・別のブラウザでは見られません（ホーム画面に追加したアプリとブラウザも別々です）。パソコンとスマホの両方で使うときは、片方で「ファイルに書き出す」、もう片方で「ファイルから読み込む」でそろえられます。": "Not visible on other devices or browsers (a home-screen app and the browser are separate too). To use both a computer and a phone, export on one and import on the other.", "読み込みました。記録を合わせました。": "Imported. The journal has been merged.", "読み込めませんでした。このアプリで書き出したファイルを選んでください。": "Could not import. Choose a file exported from this app.", "お気に入り：上に固定中": "Favorite: pinned to top", "お気に入りにする": "Add to favorites", "保存しました": "Saved", "できました": "Done", "作成中…": "Creating…", "準備中…": "Preparing…", "中止しました": "Cancelled", "見つかりませんでした": "Not found", "画像を保存できませんでした。": "Could not save the image.", "この表示では画像を保存できません。画面のスクリーンショットをお使いください。": "Images cannot be saved in this view. Please take a screenshot instead.", "全画面にできませんでした。": "Could not go fullscreen.", "全画面にできませんでした。ブラウザの設定で許可されていない可能性があります。": "Could not go fullscreen. Your browser settings may not allow it.", "この端末のブラウザでは全画面にできません。iPhoneでは、Safariの共有ボタンから「ホーム画面に追加」して開くと全画面で表示されます。": "This browser can’t go fullscreen. On iPhone, use Safari’s Share button, \"Add to Home Screen\", and open it from there.", "この端末では音を出せません": "This device can’t play sound", "このワールドにはありません": "Not in this world", "景色を眺めながら、触れたり歩いたり、ほかの世界へ旅をしたりできます。": "Watch the scene, touch things, walk around, and travel to other worlds.", "ガイドを最初から見る": "Show the guide from the start", "ヒントの表示": "Hints", "推奨環境": "Recommended setup", "見る・触れる": "Look and touch", "ドラッグ": "Drag", "まわりを見回す": "Look around", "触れる": "Touch", "灯り・建物・生き物・水や地面が、音と光で応える": "Lights, buildings, creatures, water and ground answer with sound and light", "長押し": "Long press", "光の粒が集まり、離すと光の輪が残る": "Specks of light gather; let go and a ring of light remains", "歩く": "Walk", "右下の円を押したまま、進みたい向きへずらす（スマホもパソコンも同じ）。パソコンはマウスのホイールで前後、矢印キーかWASDでも歩ける（Shiftで速く）。範囲の端では止まる": "Hold the circle at the bottom right and slide toward where you want to go (same on phone and computer). On a computer, the mouse wheel moves forward and back, and arrow keys or WASD also work (Shift to go faster). You stop at the edge of the area", "ダブルタップ": "Double-tap", "見えている場所まで歩く（範囲の外なら、その方向で行ける一番遠い所まで）。地平線の空なら、その方向へ遠くまで": "Walk to the spot you see (if it is out of range, as far as you can go that way). On the sky at the horizon, walk far in that direction", "空を上下に": "Swipe the sky up or down", "時刻が動く（宇宙の砂漠では星空が回る）": "Time moves (in the Cosmic Desert, the starry sky turns)", "星座に触れる": "Touch a constellation", "星座の名前が浮かぶ（「見上げる」をオンにすると見やすい）": "Its name appears (easier to see with \"Look up\" on)", "下の操作": "Bottom controls", "つまみが右にあって色がついていればオン、左で灰色ならオフです。押すと切り替わります。": "A switch is on when the knob is right and colored, off when left and gray. Press to toggle.", "音楽と効果音のオン／オフ": "Music and sound effects on/off", "音の大きさ（iPhoneで「画面を閉じても音を鳴らし続ける」のときは本体の音量ボタン）": "Loudness (on iPhone with \"keep playing with screen off\", use the hardware buttons)", "空を見上げる（海底都市では水面を見る）": "Look up at the sky (in the Undersea City, at the water surface)", "道をゆっくり歩き、見どころで立ち止まる": "Walk slowly along paths and stop at sights", "画面いっぱいに表示する": "Fill the screen", "八つの世界の海図と、次の汽車の行き先": "Chart of the eight worlds and the next train’s destinations", "額縁／ちらっと見る／音だけ": "Picture frame / Glance / Sound only", "時刻・音・散歩の範囲・省電力": "Time, sound, stroll range, power saving", "しばらく操作しないと、下の操作は自動で隠れます。画面に触れると戻ります。": "The bottom controls hide when idle. Touch the screen to bring them back.", "旅（一本の線路）": "The journey (one railway)", "8つの世界は一本の線路でつながっています。駅・線路・汽車に触れるとホームへ歩き、発車標の前で切符を一枚選びます。鋏が入ると汽車を待ち（最長70秒）、汽車が来たら客車に乗ります。窓の外を世界と世界のあいだの景色が流れ、次の世界の駅に着きます。待ち時間や車窓は「汽車を早める」「先へ進む」で先へ進められます。設定の「散歩の範囲」を「世界をめぐる」にすると、散歩しながら自動で旅を続けます。": "Eight worlds are joined by one railway. Touch a station, track or train to walk to the platform, then pick a ticket at the departure board. Once it is punched you wait for the train (up to 70 seconds) and board the coach. The scenery between worlds flows past the window until you reach the next station. \"Hurry the train\" and \"Skip ahead\" shorten the wait and the ride. Set \"Stroll range\" to \"Travel the worlds\" to keep traveling while you stroll.", "景色に残すもの": "Things you leave behind", "光の輪": "Ring of light", "長押しを離した場所に、押した長さのぶん大きな光の輪が残る。輪に触れると汽車の行き先を選べる。同じ世界に来るたびに、前の輪がまだそこにある（最大16個）": "Where you release a long press, a ring of light remains, bigger the longer you pressed. Touch a ring to choose a train destination. Rings stay there whenever you come back (up to 16)", "育つ木": "Growing tree", "世界ごとに歩いた距離のぶん、駅のそばの木が育ち、やがて灯りのような実がつく": "The tree by the station grows with the distance you walk in each world, and in time bears fruit like lamps", "「額縁」は景色を映し続けます。「ちらっと見る」はコマ数と明るさを落として電力を抑えます。「音だけ」は描画を止めて音を流します。画面を消しても音を続けたいときは、設定の「画面を閉じても音を」を「鳴らし続ける」にします。": "\"Picture frame\" keeps showing the scene. \"Glance\" lowers frame rate and brightness to save power. \"Sound only\" stops drawing and plays sound. To keep sound with the screen off, set \"Sound with screen off\" to \"Keep playing\" in Settings.", "この端末では3D表示（WebGL）が使えないため、景色を表示できません。": "This device does not support 3D (WebGL), so the scene can’t be shown.", "景色の部品を読み込めませんでした。通信の状態を確かめて、読み込み直してください。": "Could not load parts of the scene. Check your connection and reload.", "描画が止まりました。読み込み直します…": "Rendering stopped. Reloading…", "画面をドラッグすると、まわりを見回せます。": "Drag the screen to look around.", "右下の円で歩けます。端まで来ると先へは進めません": "Walk with the circle at the bottom right. You stop at the edge", "ホイール・矢印キー・右下の円で歩けます。端まで来ると先へは進めません": "Walk with the wheel, arrow keys or the circle at the bottom right. You stop at the edge", "歩く: 円の中を押したまま、進みたい向きへずらす": "Walk: hold inside the circle and slide the way you want to go", "空を上下になでると、時刻が動いて昼や夜になります。": "Stroke the sky up or down to move time between day and night.", "下の「音」をオンにすると、この世界の音楽が流れます。": "Turn on \"Sound\" below to hear this world’s music.", "ガイドを閉じました。「使い方」から最初から見られます。": "Guide closed. You can replay it from \"Help\".", "ゆっくり歩き始めます。見どころでは立ち止まって眺めます。": "Starting a slow stroll. It stops to look at the sights.", "豊かな描画にしました。木や草の量は次のワールドから増えます": "Rich graphics on. More trees and grass from the next world", "Chrome 157 以降では、駅の発車標もじかに押せます": "In Chrome 157 or later you can press the departure board directly", "灯り・建物・生き物などに触れてみてください。音と光で応えます。": "Try touching lights, buildings and creatures. They answer with sound and light.", "ガイドはここまでです。右下の「使い方」からいつでも見直せます。": "That’s the end of the guide. Replay it any time from \"Help\" at the bottom right.", "散歩をオンにすると、ひと回り歩くたびに、となりの世界へ旅をします。": "With Stroll on, you travel to the next world after each loop.", "この端末に合わせて描画を「ふつう」にしました。設定の「描画」で戻せます": "Graphics set to \"Normal\" for this device. Change it in Settings, \"Graphics\"", "この端末に合わせて描画を軽くしました（影なし）。設定の「描画」で戻せます": "Graphics lightened for this device (no shadows). Change it in Settings, \"Graphics\"", "長押しの長さのぶん、大きく咲きます。ゆっくり息をするように押してみてください。": "The longer you press, the bigger it blooms. Try pressing slowly, like a breath.", "長押しすると光の粒が集まり、離すとそこに光の輪が残ります。輪に触れても汽車の行き先を選べます。": "Long-press to gather specks of light; let go and a ring of light remains. Touching a ring also lets you choose a train destination.", "行きたい場所をダブルタップ（ダブルクリック）すると、そこまで歩きます。空をダブルタップすると最初の場所に戻ります。": "Double-tap (double-click) a place to walk there. Double-tap the sky to return to the start.", "右上の「次の汽車」か、下の「汽車」を押すと行き先を選べます。駅まで歩いて汽車を待ち、乗ると、となりの世界の駅に着きます。": "Press \"Next train\" at the top right or \"Train\" below to choose a destination. Walk to the station, wait for the train, and ride to the next world.", "長押しの長さのぶん大きな光の輪が、そこに残ります。輪に触れると、ほかの世界へ行けます。この世界に来るたびに、輪はそこにあります。": "A ring of light remains there, as big as your long press. Touch it to go to other worlds. It will be there every time you come back.", "Chrome 157 以降（パソコン）で開くと、駅の発車標をじかに押して行き先を選ぶこともできます。この環境では、手元の切符で選びます。": "In Chrome 157 or later (desktop) you can press the departure board directly. Here, choose with the tickets in hand.", "この環境は Chrome 157 以降の新しい描画（HTML-in-Canvas）に対応しています。駅の発車標をじかに押して行き先を選ぶこともできます。": "This browser supports the new HTML-in-Canvas rendering (Chrome 157+). You can also press the departure board directly.", "星空を回しています": "Turning the starry sky", "木の育ち": "Tree growth", "訪れた回数": "Visits", "残した光の輪": "Rings left", "温室": "Glasshouse", "北": "N", "いま: 音はオフです": "Now: sound is off", "いま: 画面を見ているあいだだけ鳴っています": "Now: playing only while the screen is open", "いま: 画面を閉じても鳴るように準備しています（数秒）": "Now: getting ready to keep playing with the screen off (a few seconds)", "いま: 画面を閉じても鳴り続けます": "Now: keeps playing with the screen off", "いま: まだ画面を閉じると止まります。画面をタップすると切り替わります": "Now: it still stops with the screen off. Tap the screen to switch", "画面を閉じても鳴り続けます": "Keeps playing with the screen off", "この端末に合わせて描画の細かさを下げました。設定の「描画」で戻せます": "Graphics resolution lowered for this device. Change it in Settings, \"Graphics\"", "画面の色": "Screen colors", "暗い": "Dark", "明るい": "Light", "端末に合わせる": "Match device"},SUF={"港": " Harbor", "湾": " Bay", "の町": " Town", "の砂原": " Sands", "砂丘": " Dunes", "オアシス": " Oasis", "の遺跡": " Ruins", "海底都市": " Undersea City", "の深み": " Deep", "の礁": " Reef", "の泡都": ", City of Bubbles", "駅": " Station", "の終着駅": " Terminal", "雪原": " Snowfield", "の停車場": " Halt", "浮島": " Isle", "の空庭": " Sky Garden", "雲海": " Cloud Sea", "の天空図書館": " Sky Library", "の森": " Forest", "樹海": " Woods", "の灯籠道": " Lantern Road", "の杜": " Grove", "塩原": " Salt Flat", "の水鏡": " Water Mirror", "の鏡湖": " Mirror Lake", "の白原": " White Plain", "の硝子園": " Glass Garden"};
+var D={"まぼろし駅 ゆき": "To Maboroshi Station", "汽車で帰る": "Go home by train", "線路をつないでいます": "Joining the rails", "景色を組み立てています": "Putting the scenery together", "駅を建てています": "Building the station", "灯りをともしています": "Lighting the lamps", "空と海を塗っています": "Painting the sky and sea", "もうすぐ着きます": "Almost there", "景色を用意しています": "Getting the scenery ready", "どちらでも、あとから下の「音」で切り替えられます": "You can change this later with “Sound” below", "音ありで始める": "Start with sound", "音なしで始める": "Start without sound", "景色の部品を読み込めませんでした。通信の状態を確かめて、読み込み直してください。": "Could not load parts of the scene. Check your connection and reload.", "手帖": "Notebook", "かけらの手帖": "Fragment notebook", "かけらの手帖をひらく": "Open the fragment notebook", "八つの世界で集めた音のかけらを見る": "See the sound fragments you have gathered in the eight worlds", "集めたかけらは、ほかの世界へ移っても、閉じても残ります。汽車の屋根の灯りにもなります。": "The fragments you gather stay with you when you travel to other worlds or close the page. They also become lights on the roof of the train.", "探す": "Find", "行く": "Go", "いちばん近い音のかけらを探す": "Find the nearest sound fragment", "地図にない駅": "A station not on the map", "八つの曲がそろうと、切符が届きます": "A ticket arrives when all eight tunes are back", "切符が一枚、届きました": "A ticket has arrived", "八つの曲がそろいました": "All eight tunes are back", "地図にない駅への切符が一枚、届きました": "A ticket has arrived, to a station not on the map", "あとで": "Later", "切符は「手帖」に入れておきました。この端末には保存できないため、閉じると消えます": "The ticket is in your notebook. This device can't save it, so it will be gone when you close the page", "切符は「手帖」に入れておきました。いつでも乗れます": "The ticket is in your notebook. You can take the train any time", "まぼろし駅": "Maboroshi Station", "音の生まれる湖": "The Lake Where Sound Is Born", "まぼろし駅ゆき": "to Maboroshi Station", "八つの曲が、ひとつになりました": "The eight tunes have become one", "ここまで集めてくれて、ありがとうございます。この湖には、いつでも戻って来られます": "Thank you for gathering them all. You can come back to this lake any time", "重ねて聴く": "Play together", "八つの曲を重ねて聴く": "Play the eight tunes together", "まだ鳴っていない雫のほうを向く": "Turn toward a drop that has not sounded yet", "下の「音」をオンにすると、旋律が聞こえます": "Turn on “Sound” below to hear the tune", "音叉": "Tuning Fork", "小さな鐘": "Little Bell", "まわるオルゴール": "Turning Music Box", "五線": "Staff", "帰る汽車": "Homebound Train", "硝子の雫": "Glass Drop", "子守歌": "Lullaby", "はじめの一音": "First Note", "どの世界にも、音のかけらが5つ落ちています。近づくか触れると拾えます。5つそろうとその世界の曲が戻り、駅のまわりに灯りがともります。左下の五線を押すと、いちばん近いかけらのほうを向きます。集めたかけらは「メニュー」の「手帖」で見られ、汽車の屋根の灯りになって一緒に旅をします。八つの世界の曲がそろうと、地図にない駅への切符が届きます。": "Five sound fragments lie in each world. Walk up to one or touch it to pick it up. With all five, that world's tune comes back and lights gather around the station. Press the staff at the lower left to turn toward the nearest fragment. See what you have gathered in \"Notebook\" in the menu; the fragments travel with you as lights on the roof of the train. When the tunes of all eight worlds are back, a ticket arrives for a station not on the map.", "この端末には曲の記録を保存できないため、閉じると消えます": "This device can't save your tunes, so they will be gone when you close the page", "音のかけらを拾いました。この端末には保存できないため、閉じると消えます": "You picked up a sound fragment. This device can't save it, so it will be gone when you close the page", "音のかけらを聞き分ける": "Listen for sound fragments", "この世界の曲を聴く": "Play this world's tune", "曲を聴く": "Play tune", "聴く": "Play", "音のかけら": "Sound fragments", "光る雫は「音のかけら」です。近づくか触れると拾えます。5つそろうと、この世界の曲が戻ります。左下の五線を押すと、いちばん近いかけらのほうを向きます。": "The glowing drop is a sound fragment. Walk up to it or touch it to pick it up. With five, this world's tune returns. Press the staff at the lower left to turn toward the nearest one.", "どの世界にも、光る雫のような「音のかけら」が5つ落ちています。左下の五線を押すと、いちばん近いかけらのほうを向きます。": "Five glowing drops, sound fragments, lie in every world. Press the staff at the lower left to turn toward the nearest one.", "北の雲海": "North Clouds", "西の雪野": "West Snow", "東の森": "East Woods", "南の海": "South Sea", "潜る": "Dive", "雲": "Cloud", "光": "Light", "降りる": "Descend", "小道": "Path", "門": "Gate", "滝": "Falls", "環": "Ring", "浮かぶ": "Rise", "まぼろし線": "Maboroshi Line", "まぼろし線の景色": "The view of Maboroshi Line", "港町": "Harbor Town", "宇宙の砂漠": "Cosmic Desert", "海底都市": "Undersea City", "雪原の駅": "Snowfield Station", "雲海の浮島": "Floating Isles", "光る森": "Glowing Forest", "鏡の塩原": "Mirror Salt Flat", "硝子の温室": "Glasshouse", "メミリ港": "Memiri Harbor", "リノジカオアシス": "Rinojika Oasis", "アイウアの泡都": "Aiua, City of Bubbles", "イカイエ駅": "Ikaie Station", "ポポナアの天空図書館": "Popona Sky Library", "ラノの杜": "Rano Grove", "リシャザセの白原": "Rishazase White Plain", "フィポティレの硝子園": "Fipotire Glass Garden", "架空の街": "Imaginary Town", "夜空を見る": "Night sky", "港に戻る": "Back to the harbor", "空を見る": "Sky", "地上に戻る": "Back to the ground", "見上げる": "Look up", "街に戻る": "Back to the city", "駅に戻る": "Back to the station", "空を見上げる": "Look up", "島に戻る": "Back to the isle", "梢の空を見る": "Treetops", "森に戻る": "Back to the forest", "地平に戻る": "Back to the horizon", "水面を見る": "Surface", "灯台守": "Lighthouse Keeper", "眠る鯨": "Sleeping Whale", "三本角の鹿": "Three-Horned Deer", "錆びた汽笛": "Rusty Whistle", "逆さの舟": "Upturned Boat", "硝子の鳥": "Glass Bird", "月を運ぶ猫": "Cat Carrying the Moon", "二つ首の白鳥": "Two-Necked Swan", "煉瓦職人": "Bricklayer", "砂時計": "Hourglass", "糸巻き": "Spool", "片方の靴": "Lost Shoe", "砂の舟": "Sand Boat", "眠る隊商": "Sleeping Caravan", "鍵穴": "Keyhole", "二つの泉": "Twin Springs", "欠けた皿": "Chipped Plate", "長い角の獣": "Long-Horned Beast", "風見鶏": "Weathercock", "迷子の星": "Lost Star", "泡の竪琴": "Bubble Harp", "眠る鮫": "Sleeping Shark", "沈んだ鐘": "Sunken Bell", "七つの貝": "Seven Shells", "光る錨": "Shining Anchor", "長い髭の魚": "Long-Whiskered Fish", "水の冠": "Water Crown", "渦の子": "Child of the Whirlpool", "雪うさぎ": "Snow Hare", "凍った時計": "Frozen Clock", "終着駅": "Terminal Station", "白い狼": "White Wolf", "長い襟巻": "Long Scarf", "鈴の橇": "Sleigh with Bells", "氷の鍵": "Ice Key", "遠い汽笛": "Distant Whistle", "眠る梟": "Sleeping Owl", "風の舵": "Wind Rudder", "翼のある鍵": "Winged Key", "空の鯨": "Sky Whale", "灯籠持ち": "Lantern Bearer", "落ちる滝": "Falling Cascade", "雲の羊": "Cloud Sheep", "本を読む人": "The Reader", "螺旋の塔": "Spiral Tower", "眠る栗鼠": "Sleeping Squirrel", "苔の冠": "Moss Crown", "梟の目": "Owl's Eye", "根の舟": "Root Boat", "小さな灯籠": "Little Lantern", "鈴蘭": "Lily of the Valley", "迷子の小径": "Lost Path", "銀の茸": "Silver Mushroom", "塩の舟": "Salt Boat", "白い鷺": "White Heron", "二つの月": "Two Moons", "逆さの塔": "Upside-Down Tower", "水を運ぶ人": "Water Bearer", "硝子の傘": "Glass Umbrella", "眠る列車": "Sleeping Train", "映る星": "Reflected Star", "雨の蛾": "Rain Moth", "硝子の鉢": "Glass Bowl", "眠る庭師": "Sleeping Gardener", "水差し": "Water Jug", "蔓の梯子": "Vine Ladder", "月の種": "Moon Seed", "汽車に乗る": "Board the train", "舟で沖へ出て潜る": "Row out and dive", "汽車で温室へ": "Train to the Glasshouse", "汽車で港へ": "Train to the harbor", "汽車で森へ": "Train to the forest", "汽車で雪原へ": "Train to the snowfield", "汽車で港へ下る": "Train down to the harbor", "雪雲に乗る": "Ride a snow cloud", "氷の木の光をくぐる": "Pass through the light of the ice tree", "空鯨の背に乗る": "Ride the sky whale's back", "花の舟で島を降りる": "Descend on a flower boat", "花の舟で滝の下へ": "Flower boat down the falls", "灯籠の小道を抜ける": "Walk the lantern path", "雲に乗って巨木をこえる": "Ride a cloud over the great tree", "水上の電車に乗る": "Take the tram over the water", "鯨と空へのぼる": "Rise into the sky with the whale", "舟で水鏡の下へ潜る": "Dive below the water mirror by boat", "隊商についていく": "Follow the caravan", "星の環をくぐる": "Pass through the ring of stars", "遺跡の門をくぐる": "Pass through the ruin gate", "舟に引かれて水面へ": "Pulled up to the surface by a boat", "鯨と浮かび上がる": "Rise with the whale", "汽車": "Train", "海": "Sea", "空": "Sky", "氷の木": "Ice tree", "空を泳ぐ鯨": "Whale swimming in the sky", "島の地面や遺跡": "Isle ground or ruins", "滝や雲海": "Falls or sea of clouds", "灯籠": "Lanterns", "巨木": "Great tree", "電車": "Tram", "鯨": "Whale", "水鏡": "Water mirror", "隊商": "Caravan", "光の環": "Ring of light", "遺跡": "Ruins", "上の水面": "Water surface above", "汽車が来ました": "The train has arrived", "小舟が来ました": "A small boat has come", "上から小舟の影が下りてきました": "A boat’s shadow comes down from above", "雲が降りてきました": "A cloud has come down", "花の舟が降りてきました": "A flower boat has come down", "空鯨が寄ってきました": "The sky whale comes close", "小道に灯りがともりました": "Lights came on along the path", "光の環が下りてきました": "A ring of light has come down", "汽車に乗って": "by train", "潜って": "diving", "浮かび上がって": "rising up", "雲に乗って": "on a cloud", "花の舟で降りて": "on a flower boat", "鯨の背に乗って": "on a whale’s back", "歩いて": "on foot", "光をくぐって": "through the light", "汽車で": "by train", "乗ります": "Boarding", "車窓": "From the window", "汽車が来ます": "The train is coming", "汽車を見送ります": "Watching the train leave", "汽車が出発しました": "The train has left", "汽車はいま走っています。戻ってくるまで待ちます": "The train is out on the line. Waiting for it to come back", "早めています": "Hurrying it along", "汽車を早める": "Hurry the train", "汽車を降りる": "Get off the train", "ホームに戻ります": "Back to the platform", "先へ進む": "Skip ahead", "見送る": "Let it go", "行ってみる": "Go there", "ホームを離れる": "Leave the platform", "発 車": "DEPARTURES", "発車標": "Departure board", "次の汽車": "Next train", "次の汽車まで": "Until the next train", "切符": "Tickets", "旅の行き先": "Destination", "通過する汽車": "Passing train", "遠くで汽笛": "A whistle far away", "ここから先へは行けません": "You can’t go further from here", "この世界へ": "To this world", "いまここ": "You are here", "（いまここ）": "(you are here)", "まだ行っていません": "Not visited yet", "前に見た街へ": "To a town you saw before", "別の街へ": "To another town", "行き先を選ぶと駅まで歩き、ホームで次の汽車を待ちます。離れた世界へは途中の駅で乗り継ぎます。": "Pick a destination and you walk to the station and wait for the next train on the platform. For far worlds you change trains on the way.", "八つの世界の海図": "Chart of the eight worlds", "この世界の別の街へ": "Another town in this world", "同じ世界のまま、地形や配置・色・名前が変わります": "Same world, with new terrain, layout, colors and names", "通り雨が来ました": "A passing shower", "流星群が来ました": "A meteor shower", "丘の鐘が鳴りました": "The bell on the hill rang", "星が降ってきました": "Stars are falling", "雨が強くなりました": "The rain is getting heavier", "星が海に落ちました": "A star fell into the sea", "結晶が歌い始めました": "The crystals began to sing", "吹雪がやってきました": "A snowstorm is coming", "遠くで雷が光りました": "Lightning flashed far away", "蓮が開いて光りました": "The lotus opened and glowed", "遠くで鈴が鳴りました": "Bells rang far away", "氷の木が鳴っています": "The ice tree is ringing", "鐘楼の鐘が鳴りました": "The bell tower rang", "森に霧が満ちてきました": "Mist is filling the forest", "観測所の鐘が鳴りました": "The observatory bell rang", "草花が一斉に光りました": "All the flowers glowed at once", "隊商が通りかかりました": "A caravan passed by", "宙のくらげが光りました": "The floating jellyfish glowed", "星読みの鏡が光りました": "The star-reading mirror glowed", "空の鯨が近くを通ります": "The sky whale passes nearby", "丸屋根の鐘が鳴りました": "The dome bell rang", "茸が順に光っていきます": "The mushrooms light up one by one", "図書館の鐘が鳴りました": "The library bell rang", "遠くで汽笛が鳴りました": "A train whistle sounded far away", "温室の屋根が見渡せます": "You can see across the glasshouse roofs", "どこかで鐘が鳴りました": "A bell rang somewhere", "毛の長い獣が鳴きました": "The long-haired beast called out", "砂嵐が通り過ぎていきます": "A sandstorm is passing", "蛾がランプに集まりました": "Moths gathered at the lamp", "空に光の帯がかかりました": "A band of light spread across the sky", "大角の獣が声を上げました": "The great-horned beast called out", "海から霧が上がってきました": "Mist is rising from the sea", "大きな蝸牛がこちらへ来ます": "A big snail is coming this way", "海面に大きな影が現れました": "A huge shadow appeared on the sea", "沈んだ船の宝箱が光りました": "The sunken ship’s chest glowed", "魚の群れが渦を巻いています": "A school of fish is swirling", "海底から泡の柱が立ちました": "A column of bubbles rose from the seabed", "風が止み、水鏡が澄みました": "The wind stopped and the water mirror cleared", "大きな梟がこちらを見ました": "A big owl looked this way", "蛍が群れになって舞っています": "Fireflies are dancing in a swarm", "ウツボカズラが雫に揺れました": "The pitcher plant swayed with a drop", "光る生き物が一斉に光りました": "The glowing creatures lit up together", "水鏡に空がふたつ映っています": "Two skies are reflected in the water mirror", "灯籠が一斉に上がっていきます": "The lanterns are rising together", "雲の切れ間から光が差しました": "Light broke through the clouds", "路面電車が地平を渡っていきます": "A tram crosses the horizon", "頭上を大きな影が通っていきます": "A great shadow passes overhead", "蝶が屋根の光へ舞い上がりました": "Butterflies flew up toward the roof light", "ラフレシアがゆっくり開きました": "The rafflesia slowly opened", "音": "Sound", "音量": "Volume", "散歩": "Stroll", "お気に入り": "Favorite", "全画面": "Fullscreen", "記録": "Journal", "待機": "Standby", "設定": "Settings", "使い方": "Help", "閉じる": "Close", "次へ": "Next", "開く": "Open", "わかった": "Got it", "ヒント": "Hint", "時計（押すと日付と時刻）": "Clock (tap for date and time)", "いまの時刻と次の汽車": "Current time and next train", "目線を地面に戻す": "Look back down", "いまの時刻": "Current time", "指で動かした時刻": "Time set by hand", "夜明け": "Dawn", "昼": "Noon", "夕暮れ": "Dusk", "夜": "Night", "実時刻": "Real time", "表示": "Display", "時刻": "Time", "出来事の知らせ": "Event notices", "表示する": "Show", "表示しない": "Hide", "散歩の範囲": "Stroll range", "この世界だけ": "This world only", "世界をめぐる": "Travel the worlds", "音（下の「音」をオンにすると聞きながら調整できます）": "Sound (turn on \"Sound\" below to listen while adjusting)", "速さ": "Tempo", "ゆっくり": "Slow", "ふつう": "Normal", "はやめ": "Fast", "不思議な音": "Strange sounds", "なし": "None", "たまに": "Sometimes", "多め": "Often", "音色": "Timbre", "景色に合わせる": "Match the scene", "やわらかい": "Soft", "鈴のよう": "Bell-like", "竪琴のよう": "Harp-like", "指で弾くよう": "Plucked", "硝子のよう": "Glassy", "木管のよう": "Woodwind-like", "和音の敷き": "Chord pad", "うすく": "Light", "しっかり": "Full", "右上の表示": "Top-right display", "時計": "Clock", "時刻と次の汽車": "Time and next train", "質感（紙のような粒）": "Texture (paper grain)", "質感": "Texture", "かける": "On", "かけない": "Off", "描画": "Graphics", "豊か": "Rich", "軽い": "Light", "待機と省電力": "Standby and power", "画面を閉じても音を": "Sound with screen off", "鳴らし続ける": "Keep playing", "止める": "Stop", "待機中の画面": "Screen in standby", "つけたまま": "Keep on", "消してよい": "May turn off", "ちらっと見るときの明るさ": "Brightness in glance mode", "「鳴らす」にすると、曲を約2分の繰り返し音源にしてから再生します（切り替えに数秒かかります）。出来事の効果音は画面を見ているときだけ鳴ります。iPhoneではこのとき音量は本体のボタンで調整します。": "When set to keep playing, the music is turned into a 2-minute loop first (switching takes a few seconds). Event sounds play only while you are looking at the screen. On iPhone, use the hardware buttons for volume in this mode.", "待機のしかた": "Standby mode", "額縁": "Picture frame", "ちらっと見る": "Glance", "音だけ": "Sound only", "操作の表示を消して、景色をなめらかに映し続けます。画面は消えません": "Hides the controls and keeps showing the scene smoothly. The screen stays on", "コマ数と解像度を落とし、少し暗くして電力を抑えます。音を聞きながら時々眺める作業向け": "Lowers frame rate, resolution and brightness to save power. For listening while you glance now and then", "景色の描画を止めます。画面を消しても、ほかのアプリに切り替えても音が続きます": "Stops drawing the scene. Sound continues with the screen off or in other apps", "待機中の過ごし方": "While in standby", "この世界にとどまる": "Stay in this world", "汽車で世界をめぐる": "Travel the worlds by train", "「汽車で世界をめぐる」は、数分ごとに次の汽車に乗って、となりの世界へ移ります。待機中は画面のどこかに触れると、終了ボタンが数秒だけ出ます。": "\"Travel the worlds by train\" boards the next train every few minutes and moves to the neighboring world. In standby, touch anywhere to show the exit button for a few seconds.", "待機を終える": "End standby", "音だけ再生しています": "Playing sound only", "景色に戻る": "Back to the scene", "画面を消しても、ほかのアプリに切り替えても音は続きます（設定の「画面を閉じても音を」が「鳴らす」のとき）。iPhoneでは、ロック画面の再生操作からも止められます。": "Sound continues with the screen off or in other apps (when \"Sound with screen off\" is set to keep playing). On iPhone you can also stop it from the lock screen.", "待機中": "Standby", "待機と電池": "Standby and battery", "画面を閉じても音を鳴らし続けます": "Sound keeps playing with the screen off", "画面を閉じたら音を止めます": "Sound stops when the screen is off", "記録をファイルに書き出す": "Export journal to a file", "ファイルから読み込む": "Import from a file", "八つの世界": "The eight worlds", "同じ世界でも行くたびに街の名前や配置は少し変わりますが、記録は世界ごとにまとめています。": "Town names and layouts change a little on every visit, but the journal is kept per world.", "いまの景色を人に見せる": "Share this view", "番号付きリンクを開くと、相手にもこれと同じ景色ができます。": "Anyone who opens the numbered link gets this same view.", "番号付きリンクをコピー": "Copy numbered link", "画像として保存": "Save as image", "番号で開く": "Open by number", "例 96843": "e.g. 96843", "もらった番号を入れて「開く」を押します（Enterでは開きません）。世界の種類はいま見ている世界になります": "Enter the number you received and press \"Open\" (Enter does not open it). It opens in the world you are viewing now", "保存先：このページの保存領域": "Saved in: this page’s storage", "保存先：この端末のこのブラウザだけ": "Saved in: this browser on this device only", "このページを開く端末のあいだで記録が共有されます。念のためファイルにも書き出せます。": "The journal is shared between devices that open this page. You can also export it to a file.", "別の端末・別のブラウザでは見られません（ホーム画面に追加したアプリとブラウザも別々です）。パソコンとスマホの両方で使うときは、片方で「ファイルに書き出す」、もう片方で「ファイルから読み込む」でそろえられます。": "Not visible on other devices or browsers (a home-screen app and the browser are separate too). To use both a computer and a phone, export on one and import on the other.", "読み込みました。記録を合わせました。": "Imported. The journal has been merged.", "読み込めませんでした。このアプリで書き出したファイルを選んでください。": "Could not import. Choose a file exported from this app.", "お気に入り：上に固定中": "Favorite: pinned to top", "お気に入りにする": "Add to favorites", "保存しました": "Saved", "できました": "Done", "作成中…": "Creating…", "準備中…": "Preparing…", "中止しました": "Cancelled", "見つかりませんでした": "Not found", "画像を保存できませんでした。": "Could not save the image.", "この表示では画像を保存できません。画面のスクリーンショットをお使いください。": "Images cannot be saved in this view. Please take a screenshot instead.", "全画面にできませんでした。": "Could not go fullscreen.", "全画面にできませんでした。ブラウザの設定で許可されていない可能性があります。": "Could not go fullscreen. Your browser settings may not allow it.", "この端末のブラウザでは全画面にできません。iPhoneでは、Safariの共有ボタンから「ホーム画面に追加」して開くと全画面で表示されます。": "This browser can’t go fullscreen. On iPhone, use Safari’s Share button, \"Add to Home Screen\", and open it from there.", "この端末では音を出せません": "This device can’t play sound", "このワールドにはありません": "Not in this world", "景色を眺めながら、触れたり歩いたり、ほかの世界へ旅をしたりできます。": "Watch the scene, touch things, walk around, and travel to other worlds.", "ガイドを最初から見る": "Show the guide from the start", "ヒントの表示": "Hints", "推奨環境": "Recommended setup", "見る・触れる": "Look and touch", "ドラッグ": "Drag", "まわりを見回す": "Look around", "触れる": "Touch", "灯り・建物・生き物・水や地面が、音と光で応える": "Lights, buildings, creatures, water and ground answer with sound and light", "長押し": "Long press", "光の粒が集まり、離すと光の輪が残る": "Specks of light gather; let go and a ring of light remains", "歩く": "Walk", "右下の円を押したまま、進みたい向きへずらす（スマホもパソコンも同じ）。パソコンはマウスのホイールで前後、矢印キーかWASDでも歩ける（Shiftで速く）。範囲の端では止まる": "Hold the circle at the bottom right and slide toward where you want to go (same on phone and computer). On a computer, the mouse wheel moves forward and back, and arrow keys or WASD also work (Shift to go faster). You stop at the edge of the area", "ダブルタップ": "Double-tap", "見えている場所まで歩く（範囲の外なら、その方向で行ける一番遠い所まで）。地平線の空なら、その方向へ遠くまで": "Walk to the spot you see (if it is out of range, as far as you can go that way). On the sky at the horizon, walk far in that direction", "空を上下に": "Swipe the sky up or down", "時刻が動く（宇宙の砂漠では星空が回る）": "Time moves (in the Cosmic Desert, the starry sky turns)", "星座に触れる": "Touch a constellation", "星座の名前が浮かぶ（「見上げる」をオンにすると見やすい）": "Its name appears (easier to see with \"Look up\" on)", "下の操作": "Bottom controls", "つまみが右にあって色がついていればオン、左で灰色ならオフです。押すと切り替わります。": "A switch is on when the knob is right and colored, off when left and gray. Press to toggle.", "音楽と効果音のオン／オフ": "Music and sound effects on/off", "音の大きさ（iPhoneで「画面を閉じても音を鳴らし続ける」のときは本体の音量ボタン）": "Loudness (on iPhone with \"keep playing with screen off\", use the hardware buttons)", "空を見上げる（海底都市では水面を見る）": "Look up at the sky (in the Undersea City, at the water surface)", "道をゆっくり歩き、見どころで立ち止まる": "Walk slowly along paths and stop at sights", "画面いっぱいに表示する": "Fill the screen", "八つの世界の海図と、次の汽車の行き先": "Chart of the eight worlds and the next train’s destinations", "額縁／ちらっと見る／音だけ": "Picture frame / Glance / Sound only", "時刻・音・散歩の範囲・省電力": "Time, sound, stroll range, power saving", "しばらく操作しないと、下の操作は自動で隠れます。画面に触れると戻ります。": "The bottom controls hide when idle. Touch the screen to bring them back.", "旅（一本の線路）": "The journey (one railway)", "8つの世界は一本の線路でつながっています。駅・線路・汽車に触れるとホームへ歩き、発車標の前で切符を一枚選びます。鋏が入ると汽車を待ち（最長70秒）、汽車が来たら客車に乗ります。窓の外を世界と世界のあいだの景色が流れ、次の世界の駅に着きます。待ち時間や車窓は「汽車を早める」「先へ進む」で先へ進められます。設定の「散歩の範囲」を「世界をめぐる」にすると、散歩しながら自動で旅を続けます。": "Eight worlds are joined by one railway. Touch a station, track or train to walk to the platform, then pick a ticket at the departure board. Once it is punched you wait for the train (up to 70 seconds) and board the coach. The scenery between worlds flows past the window until you reach the next station. \"Hurry the train\" and \"Skip ahead\" shorten the wait and the ride. Set \"Stroll range\" to \"Travel the worlds\" to keep traveling while you stroll.", "景色に残すもの": "Things you leave behind", "光の輪": "Ring of light", "長押しを離した場所に、押した長さのぶん大きな光の輪が残る。輪に触れると汽車の行き先を選べる。同じ世界に来るたびに、前の輪がまだそこにある（最大16個）": "Where you release a long press, a ring of light remains, bigger the longer you pressed. Touch a ring to choose a train destination. Rings stay there whenever you come back (up to 16)", "育つ木": "Growing tree", "世界ごとに歩いた距離のぶん、駅のそばの木が育ち、やがて灯りのような実がつく": "The tree by the station grows with the distance you walk in each world, and in time bears fruit like lamps", "「額縁」は景色を映し続けます。「ちらっと見る」はコマ数と明るさを落として電力を抑えます。「音だけ」は描画を止めて音を流します。画面を消しても音を続けたいときは、設定の「画面を閉じても音を」を「鳴らし続ける」にします。": "\"Picture frame\" keeps showing the scene. \"Glance\" lowers frame rate and brightness to save power. \"Sound only\" stops drawing and plays sound. To keep sound with the screen off, set \"Sound with screen off\" to \"Keep playing\" in Settings.", "この端末では3D表示（WebGL）が使えないため、景色を表示できません。": "This device does not support 3D (WebGL), so the scene can’t be shown.", "描画が止まりました。読み込み直します…": "Rendering stopped. Reloading…", "画面をドラッグすると、まわりを見回せます。": "Drag the screen to look around.", "右下の円で歩けます。端まで来ると先へは進めません": "Walk with the circle at the bottom right. You stop at the edge", "ホイール・矢印キー・右下の円で歩けます。端まで来ると先へは進めません": "Walk with the wheel, arrow keys or the circle at the bottom right. You stop at the edge", "歩く: 円の中を押したまま、進みたい向きへずらす": "Walk: hold inside the circle and slide the way you want to go", "空を上下になでると、時刻が動いて昼や夜になります。": "Stroke the sky up or down to move time between day and night.", "下の「音」をオンにすると、この世界の音楽が流れます。": "Turn on \"Sound\" below to hear this world’s music.", "ゆっくり歩き始めます。見どころでは立ち止まって眺めます。": "Starting a slow stroll. It stops to look at the sights.", "豊かな描画にしました。木や草の量は次のワールドから増えます": "Rich graphics on. More trees and grass from the next world", "Chrome 157 以降では、駅の発車標もじかに押せます": "In Chrome 157 or later you can press the departure board directly", "灯り・建物・生き物などに触れてみてください。音と光で応えます。": "Try touching lights, buildings and creatures. They answer with sound and light.", "散歩をオンにすると、ひと回り歩くたびに、となりの世界へ旅をします。": "With Stroll on, you travel to the next world after each loop.", "この端末に合わせて描画を「ふつう」にしました。設定の「描画」で戻せます": "Graphics set to \"Normal\" for this device. Change it in Settings, \"Graphics\"", "この端末に合わせて描画を軽くしました（影なし）。設定の「描画」で戻せます": "Graphics lightened for this device (no shadows). Change it in Settings, \"Graphics\"", "長押しの長さのぶん、大きく咲きます。ゆっくり息をするように押してみてください。": "The longer you press, the bigger it blooms. Try pressing slowly, like a breath.", "長押しすると光の粒が集まり、離すとそこに光の輪が残ります。輪に触れても汽車の行き先を選べます。": "Long-press to gather specks of light; let go and a ring of light remains. Touching a ring also lets you choose a train destination.", "行きたい場所をダブルタップ（ダブルクリック）すると、そこまで歩きます。空をダブルタップすると最初の場所に戻ります。": "Double-tap (double-click) a place to walk there. Double-tap the sky to return to the start.", "長押しの長さのぶん大きな光の輪が、そこに残ります。輪に触れると、ほかの世界へ行けます。この世界に来るたびに、輪はそこにあります。": "A ring of light remains there, as big as your long press. Touch it to go to other worlds. It will be there every time you come back.", "Chrome 157 以降（パソコン）で開くと、駅の発車標をじかに押して行き先を選ぶこともできます。この環境では、手元の切符で選びます。": "In Chrome 157 or later (desktop) you can press the departure board directly. Here, choose with the tickets in hand.", "この環境は Chrome 157 以降の新しい描画（HTML-in-Canvas）に対応しています。駅の発車標をじかに押して行き先を選ぶこともできます。": "This browser supports the new HTML-in-Canvas rendering (Chrome 157+). You can also press the departure board directly.", "星空を回しています": "Turning the starry sky", "木の育ち": "Tree growth", "訪れた回数": "Visits", "残した光の輪": "Rings left", "温室": "Glasshouse", "北": "N", "いま: 音はオフです": "Now: sound is off", "いま: 画面を見ているあいだだけ鳴っています": "Now: playing only while the screen is open", "いま: 画面を閉じても鳴るように準備しています（数秒）": "Now: getting ready to keep playing with the screen off (a few seconds)", "いま: 画面を閉じても鳴り続けます": "Now: keeps playing with the screen off", "いま: まだ画面を閉じると止まります。画面をタップすると切り替わります": "Now: it still stops with the screen off. Tap the screen to switch", "画面を閉じても鳴り続けます": "Keeps playing with the screen off", "この端末に合わせて描画の細かさを下げました。設定の「描画」で戻せます": "Graphics resolution lowered for this device. Change it in Settings, \"Graphics\"", "画面の色": "Screen colors", "暗い": "Dark", "明るい": "Light", "端末に合わせる": "Match device", "右下の「メニュー」の「汽車」を押すと行き先を選べます。駅まで歩いて汽車を待ち、乗ると、となりの世界の駅に着きます。": "Press \"Train\" in \"Menu\" at the bottom right to choose a destination. Walk to the station, wait for the train, and ride to the next world.", "ガイドはここまでです。「メニュー」の「使い方」からいつでも見直せます。": "That’s the end of the guide. Replay it any time from \"Help\" in \"Menu\".", "ガイドは「使い方」から見直せます": "Replay the guide any time from \"Help\"", "置いたままにするなら、「メニュー」の「待機」で時計つきの額縁になります。": "Leaving it open? \"Standby\" in \"Menu\" turns it into a picture frame with a clock.", "メニュー": "Menu", "操作": "Controls"},SUF={"港": " Harbor", "湾": " Bay", "の町": " Town", "の砂原": " Sands", "砂丘": " Dunes", "オアシス": " Oasis", "の遺跡": " Ruins", "海底都市": " Undersea City", "の深み": " Deep", "の礁": " Reef", "の泡都": ", City of Bubbles", "駅": " Station", "の終着駅": " Terminal", "雪原": " Snowfield", "の停車場": " Halt", "浮島": " Isle", "の空庭": " Sky Garden", "雲海": " Cloud Sea", "の天空図書館": " Sky Library", "の森": " Forest", "樹海": " Woods", "の灯籠道": " Lantern Road", "の杜": " Grove", "塩原": " Salt Flat", "の水鏡": " Water Mirror", "の鏡湖": " Mirror Lake", "の白原": " White Plain", "の硝子園": " Glass Garden"};
 var LANG='en';try{var sv=localStorage.getItem('town.lang');if(sv==='ja'||sv==='en')LANG=sv;else if(/^ja\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')||/^Asia\/Tokyo$/.test((Intl.DateTimeFormat().resolvedOptions()||{}).timeZone||''))LANG='ja';/* 選んでいなければ、端末の言語が日本語か、端末の時刻が日本のときに日本語にする */}catch(e){}
 var JP=/[\u3040-\u30ff\u3400-\u9fff]/;
 var KANA={'ア':'a','イ':'i','ウ':'u','エ':'e','オ':'o','カ':'ka','キ':'ki','ク':'ku','ケ':'ke','コ':'ko','サ':'sa','シ':'shi','ス':'su','セ':'se','ソ':'so','タ':'ta','チ':'chi','ツ':'tsu','テ':'te','ト':'to','ナ':'na','ニ':'ni','ヌ':'nu','ネ':'ne','ノ':'no','ハ':'ha','ヒ':'hi','フ':'fu','ヘ':'he','ホ':'ho','マ':'ma','ミ':'mi','ム':'mu','メ':'me','モ':'mo','ヤ':'ya','ユ':'yu','ヨ':'yo','ラ':'ra','リ':'ri','ル':'ru','レ':'re','ロ':'ro','ワ':'wa','ヲ':'o','ン':'n','ガ':'ga','ギ':'gi','グ':'gu','ゲ':'ge','ゴ':'go','ザ':'za','ジ':'ji','ズ':'zu','ゼ':'ze','ゾ':'zo','ダ':'da','ヂ':'ji','ヅ':'zu','デ':'de','ド':'do','バ':'ba','ビ':'bi','ブ':'bu','ベ':'be','ボ':'bo','パ':'pa','ピ':'pi','プ':'pu','ペ':'pe','ポ':'po','ヴ':'vu'};
@@ -56,6 +56,13 @@ var RULES=[
  [/^(.+?)の最後の眺め$/,function(m){return 'Last view of '+tr(m[1]);}],
  [/^いまここ（(.+)）$/,function(m){return 'You are here ('+tr(m[1])+')';}],
  [/^最後に見た街：(.+?)　(.+)$/,function(m){return 'Last town seen: '+tr(m[1])+'  '+m[2];}],
+ [/^(.+)。初めて開くときは30秒ほどかかることがあります$/,function(m){return tr(m[1])+'. The first visit can take about 30 seconds';}],
+ [/^まだ鳴っていない雫まで 約(\d+)m$/,function(m){return 'Nearest silent drop: about '+m[1]+' m';}],
+ [/^鳴った雫 (\d+)／(\d+)$/,function(m){return 'Drops sounded '+m[1]+'/'+m[2];}],
+ [/^八つの世界の音のかけら (\d+)／(\d+)$/,function(m){return 'Fragments of the eight worlds '+m[1]+'/'+m[2];}],
+ [/^(.+)へ汽車で行く$/,function(m){return 'Take the train to '+tr(m[1]);}],
+ [/^(.+)の曲が戻りました$/,function(m){return 'The tune of '+tr(m[1])+' is back';}],
+ [/^(.+)の曲$/,function(m){return 'The tune of '+tr(m[1]);}],
  [/^音のかけら (\d+)／(\d+)$/,function(m){return 'Fragments '+m[1]+'/'+m[2];}],
  [/^見つけた音のかけら (\d+)／(\d+)$/,function(m){return 'Sound fragments found: '+m[1]+'/'+m[2];}],
  [/^音のかけらを拾いました (\d+)／(\d+)$/,function(m){return 'You picked up a sound fragment '+m[1]+'/'+m[2];}],
@@ -140,6 +147,19 @@ var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/scr
 </script>
 </head>
 <body>
+<div id="boot" role="status" aria-live="polite">
+  <p class="bt-t">まぼろし線</p>
+  <div class="bt-rail" aria-hidden="true"><div class="bt-fill"></div><div class="bt-go"><i></i><i></i><i></i></div></div>
+  <p class="bt-s" id="bt-s">線路をつないでいます</p>
+  <div class="bt-b" id="bt-b" hidden><button type="button" class="pri" id="bt-on">音ありで始める</button><button type="button" id="bt-off">音なしで始める</button></div>
+</div>
+<div id="hold" aria-live="polite"></div>
+<script>
+/* 読み込みの幕の表示。three が届く前から動くように、部品を使わずに書く */
+window.__boot=(function(){var b=document.getElementById('boot'),s=document.getElementById('bt-s'),f=b.querySelector('.bt-fill'),p=.04,t0=Date.now(),slow=setTimeout(function(){note();},7000),said=false,txt='';
+function note(){said=true;if(txt)s.textContent=txt+'。初めて開くときは30秒ほどかかることがあります';}
+return {el:b,step:function(k,t){if(k>p){p=k;f.style.transform='scaleX('+k+')';}if(t&&t!==txt){txt=t;if(said)note();else s.textContent=t;}},stop:function(){clearTimeout(slow);said=false;txt='';},off:function(){clearTimeout(slow);b.classList.add('off');setTimeout(function(){b.hidden=true;b.style.display='none';},1500);}};})();
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <style>
 /* 配置: 全画面の景色が主役。文字と操作は下端の一段にまとめ、景色を隠さない */
@@ -179,7 +199,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 #id{min-width:0;flex:1 1 200px}
 #kind{font-size:12px;letter-spacing:.14em;color:var(--ink-dim);margin:0;display:flex;align-items:center;gap:6px}
 #kind .emb{width:16px;height:16px;flex:none;fill:none;stroke:var(--lamp);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
-body[data-w=desert]{--lamp:#e8a872}body[data-w=reef]{--lamp:#86d8c9}body[data-w=snow]{--lamp:#a9c8ec}body[data-w=sky]{--lamp:#e6cf8e}body[data-w=forest]{--lamp:#b9a0ec}body[data-w=mirror]{--lamp:#cdbbe9}body[data-w=green]{--lamp:#a6d28e}
+body[data-w=desert]{--lamp:#e8a872}body[data-w=reef]{--lamp:#86d8c9}body[data-w=snow]{--lamp:#a9c8ec}body[data-w=sky]{--lamp:#e6cf8e}body[data-w=forest]{--lamp:#b9a0ec}body[data-w=mirror]{--lamp:#cdbbe9}body[data-w=green]{--lamp:#a6d28e}body[data-w=echo]{--lamp:#e9cfa0}
 #name.arrive{animation:arrive 2.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes arrive{from{opacity:0;letter-spacing:.3em;filter:blur(4px)}to{opacity:1;letter-spacing:.08em;filter:none}}
 @media (prefers-reduced-motion:reduce){#name.arrive{animation:none}}
@@ -212,7 +232,7 @@ body.calm #bar{opacity:0;pointer-events:none}
 body.calm #bar *{pointer-events:none}
 #bar{transition:opacity 1.2s ease}
 #event{position:fixed;left:20px;top:calc(16px + env(safe-area-inset-top,0px));margin:0;font-family:var(--font-display);font-size:15px;letter-spacing:.14em;color:var(--ink);text-shadow:0 0 10px #000;opacity:0;transition:opacity 1.6s;pointer-events:none;z-index:5}
-#tune[hidden],#shelf[hidden],#worlds[hidden],#standbyp[hidden],#sbwake[hidden],#audioonly[hidden]{display:none}
+#tune[hidden],#shelf[hidden],#worlds[hidden],#bag[hidden],#standbyp[hidden],#sbwake[hidden],#audioonly[hidden]{display:none}
 #standbyp{z-index:30;position:fixed;right:16px;bottom:var(--bar-h,84px);display:grid;gap:10px;padding:14px 16px;background:rgb(var(--pbg) / .92);border:1px solid var(--line);border-radius:3px;backdrop-filter:blur(6px);width:min(360px,calc(100vw - 32px));max-height:calc(100% - var(--bar-h,84px) - 16px);overflow-y:auto;box-sizing:border-box}
 @media (min-width:641px) and (max-width:1100px){#ctl button{padding:8px 9px;font-size:13px}#ctl{gap:6px}.swb{gap:6px}}
 .dboard{position:absolute;left:0;top:0;transform-origin:0 0;width:640px;height:420px;overflow:hidden;box-sizing:border-box;padding:26px 30px 22px;background:var(--bd,#1d2723);color:var(--bi,#e8dec4);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;border:2px solid rgba(232,222,196,.55);outline:2px solid rgba(232,222,196,.35);outline-offset:-10px;pointer-events:none;user-select:none}
@@ -237,6 +257,12 @@ body.calm #bar *{pointer-events:none}
 .dboard.db-hit *{color:transparent!important;background:transparent!important;border-color:transparent!important}
 .dboard .db-row.hov{background:rgba(232,222,196,.1)}
 #ctl>[hidden],.wopt[hidden]{display:none!important}
+/* ふだんは「音」と「メニュー」だけ。ほかの操作はメニューを開いたときに出す */
+body:not(.menu) #ctl>:not(#b-sound):not(#b-menu){display:none}
+#b-sound,#b-menu{min-height:44px}
+#b-menu{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#b-menu svg{width:16px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+body.menu .mvpad{display:none!important}
 #meta:empty{display:none}
 /* 音のかけら: 五線の上に、見つけた音だけが灯る */
 #b-shard{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:4px 12px 4px 8px;font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums;grid-column:1/-1;justify-self:start}
@@ -250,9 +276,44 @@ body.calm #bar *{pointer-events:none}
 @keyframes shardGot{30%{border-color:var(--lamp);box-shadow:0 0 18px color-mix(in srgb,var(--lamp) 55%,transparent)}}
 @media (prefers-reduced-motion:reduce){#b-shard.got{animation:none}}
 #tunes{display:grid;gap:2px}
-.tn-row{display:grid;grid-template-columns:minmax(0,1fr) 96px 64px;gap:10px;align-items:center;min-height:40px;border-top:1px solid var(--line);font-size:14px}
-.tn-row button{padding:5px 8px;font-size:13px}
-.tn-row .tn-c{font-size:13px;color:var(--ink-dim);text-align:center;font-variant-numeric:tabular-nums}
+.tn-row{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:12px;align-items:center;min-height:44px;border-top:1px solid var(--line);font-size:14px}
+.tn-row button{min-height:34px;padding:5px 8px;font-size:13px}
+.tn-d{display:inline-flex;gap:5px}
+.dr{width:14px;height:20px;fill:none;stroke:var(--ink-dim);stroke-width:1.1;opacity:.6}
+.dr.on{fill:var(--sc);stroke:var(--sc);opacity:1;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--sc) 70%,transparent))}
+.tn-row.last{grid-template-columns:auto minmax(0,1fr) auto}
+.tn-m{font-size:13px;color:var(--ink-dim);text-align:right}
+#sh-row{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+#b-shard{min-height:44px;box-sizing:border-box}
+#b-bag{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-variant-numeric:tabular-nums}
+#b-bag svg{width:11px;height:16px;fill:var(--lamp)}
+#songcard{position:fixed;left:50%;top:calc(4vh + env(safe-area-inset-top,0px));z-index:44;transform:translate(-50%,-8px);display:grid;justify-items:center;gap:8px;padding:14px 24px;width:min(340px,calc(100vw - 40px));box-sizing:border-box;text-align:center;color:#f1ebdd;background:rgba(12,20,34,.62);border-radius:8px;opacity:0;pointer-events:none;transition:opacity .8s ease,transform .8s ease}
+#songcard[hidden],#invite[hidden]{display:none}
+#songcard.on{opacity:1;transform:translate(-50%,0)}
+#songcard p{margin:0}
+#songcard .sc-t{font-size:15px;letter-spacing:.06em}
+#songcard .sc-s{font-size:13px;color:#cfcabd}
+#songcard .sc-s:empty{display:none}
+#songcard svg{width:200px;height:62px;overflow:visible}
+#songcard.big{width:max-content;max-width:calc(100vw - 32px);min-width:min(300px,calc(100vw - 40px))}
+#songcard.big .sc-t{text-wrap:balance;font-family:var(--font-display);font-size:21px;letter-spacing:.12em}
+#songcard.big svg{width:260px;height:82px}
+#songcard .st{stroke:rgba(241,235,221,.4)}
+#songcard .nt{stroke:rgba(241,235,221,.6)}
+#songcard .nt.hit{animation:ntHit 1.1s ease}
+@keyframes ntHit{12%{fill:#fff;stroke:#fff;stroke-width:3.4;filter:drop-shadow(0 0 5px var(--lamp))}}
+body.traveling #songcard{opacity:0}
+body.coaching #songcard{top:calc(132px + env(safe-area-inset-top,0px))}
+#invite{position:fixed;inset:0;z-index:57;display:grid;place-content:center;padding:20px;background:rgba(9,16,29,.45);opacity:0;transition:opacity .7s ease}
+#invite.on{opacity:1}
+#invite .iv-c{display:grid;gap:14px;justify-items:center;width:min(420px,calc(100vw - 40px));box-sizing:border-box;padding:28px 24px;text-align:center;color:#3a2c1c;background:#eee3c8;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+#invite p{margin:0}
+#invite .iv-h{font-size:14px;letter-spacing:.08em}
+#invite .iv-t{font-family:var(--font-display);font-size:30px;letter-spacing:.14em}
+#invite .iv-s{font-size:14px;line-height:1.7}
+#invite .bt-b{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:4px}
+#invite button{font:inherit;font-size:15px;min-height:46px;padding:10px 20px;border-radius:4px;border:1px solid #6a5238;background:transparent;color:#3a2c1c;cursor:pointer}
+#invite button.pri{background:#3a2c1c;color:#f6ecd4}
 #tickets{position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:0 16px;z-index:14;pointer-events:none;opacity:0;transform:translateY(28px);transition:opacity .5s ease,transform .5s ease}
 #tickets.on{opacity:1;transform:none}
 #tickets[hidden]{display:none}
@@ -329,7 +390,7 @@ body.nocursor,body.nocursor *{cursor:none}
 #audioonly{position:fixed;inset:0;z-index:40;background:#03060d;display:grid;place-items:center;padding:24px 16px}
 .ao-in{display:grid;gap:12px;max-width:420px;text-align:center;justify-items:center}
 .ao-name{font-family:var(--font-display);font-size:30px;margin:0;letter-spacing:.08em}
-#worlds{z-index:30;position:fixed;right:16px;bottom:var(--bar-h,84px);max-height:calc(100% - var(--bar-h,84px) - 24px);overflow-y:auto;display:grid;gap:8px;padding:14px 16px;background:rgb(var(--pbg) / .92);border:1px solid var(--line);border-radius:3px;backdrop-filter:blur(6px);width:min(340px,calc(100vw - 32px))}
+#worlds,#bag{z-index:30;position:fixed;right:16px;bottom:var(--bar-h,84px);max-height:calc(100% - var(--bar-h,84px) - 24px);overflow-y:auto;display:grid;gap:8px;padding:14px 16px;background:rgb(var(--pbg) / .92);border:1px solid var(--line);border-radius:3px;backdrop-filter:blur(6px);width:min(340px,calc(100vw - 32px))}
 .wopt{display:grid;gap:2px;text-align:left;padding:10px 12px}
 .wopt .wname{font-family:var(--font-display);font-size:17px}
 .wopt .wdesc{font-size:12px;color:var(--ink-dim)}
@@ -381,11 +442,19 @@ body.nocursor,body.nocursor *{cursor:none}
 .tune-title{margin:0 0 2px;font-size:12px;letter-spacing:.14em;color:var(--ink-dim)}
 @media (max-width:640px){
   #bar{padding:18px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:8px}
-  #id{flex:1 1 100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:baseline}
+  #id{flex:1 1 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:baseline}
+  body.menu #id{display:none}
+  .sh-l{display:none}
+  #b-shard{border-color:transparent;padding-left:6px}
+  #b-shard svg{width:80px;height:25px}
   #kind{grid-row:1}
   #name{font-size:20px;grid-column:1/-1}
   #meta{grid-column:1/-1;font-size:12px}
-  #ctl{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:6px}
+  body:not(.menu) #ctl{flex-wrap:nowrap;gap:6px}
+  body.menu #ctl{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:6px}
+  body.menu #b-sound,body.menu #b-menu{grid-column:span 2}
+  body:not(.menu) #ctl button{min-width:56px}
+  #b-menu{flex-direction:column;gap:5px}
   #ctl button{padding:6px 2px;font-size:12px;min-height:44px;line-height:1.2}
   #b-vol{display:none}
   .swb{flex-direction:column;gap:3px;justify-content:center}
@@ -398,7 +467,7 @@ body.nocursor,body.nocursor *{cursor:none}
   #coach .co-btns{justify-self:end}
   #toast{max-width:calc(100vw - 16px);font-size:13px;padding:8px 12px}
   #standbyp{right:0;left:0;width:auto;bottom:0;border-radius:8px 8px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-  #worlds{right:0;left:0;width:auto;bottom:0;border-radius:8px 8px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  #worlds,#bag{right:0;left:0;width:auto;bottom:0;border-radius:8px 8px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   #tune{right:0;left:0;width:auto;bottom:0;max-height:70%;border-radius:8px 8px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   #shelf{width:100%;left:0;border-left:0}
   .card,.wcard{grid-template-columns:96px minmax(0,1fr)}
@@ -406,6 +475,28 @@ body.nocursor,body.nocursor *{cursor:none}
   .card img{width:96px}
 }
 
+/* 読み込みの幕: 景色の準備（とくに初回のシェーダー）が終わるまで出す。動きは transform と opacity だけにして、準備で手がふさがっても止まらないようにする */
+#boot{position:fixed;inset:0;z-index:80;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center;color:#ece6d8;background:linear-gradient(#0b1424,#16243a 62%,#2a3040);transition:opacity 1.4s ease,background-color 1.4s ease}
+#boot.ready{background:rgba(9,16,29,.56)}
+#boot.off{opacity:0;pointer-events:none}
+#boot .bt-t{margin:0;font-family:var(--font-display);font-size:clamp(26px,6vw,40px);letter-spacing:.22em;text-indent:.22em}
+#boot .bt-s{margin:0;font-size:14px;line-height:1.8;color:#c9c6bd;max-width:32em}
+#boot .bt-rail{position:relative;width:min(320px,72vw);height:26px;overflow:hidden}
+#boot .bt-rail::before{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:1px;background:rgba(236,230,216,.22)}
+#boot .bt-fill{position:absolute;left:0;bottom:6px;width:100%;height:2px;border-radius:1px;background:#f2c888;transform-origin:0 50%;transform:scaleX(.04);transition:transform .5s ease}
+#boot .bt-go{position:absolute;left:0;top:0;width:100%;height:100%;animation:btGo 5.2s linear infinite}
+#boot .bt-go i{position:absolute;bottom:8px;width:13px;height:8px;border-radius:2px 2px 0 0;background:#f7d9a4;opacity:.92}
+#boot .bt-go i:nth-child(1){left:0}#boot .bt-go i:nth-child(2){left:15px;opacity:.72}#boot .bt-go i:nth-child(3){left:30px;opacity:.52}
+@keyframes btGo{from{transform:translateX(-14%)}to{transform:translateX(102%)}}
+#boot .bt-b{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#boot .bt-b[hidden]{display:none}
+#boot button{font:inherit;font-size:15px;min-height:46px;padding:10px 22px;border-radius:4px;border:1px solid rgba(236,230,216,.5);background:rgba(12,20,34,.6);color:#ece6d8;cursor:pointer}
+#boot button.pri{background:#f2c888;border-color:#f2c888;color:#1a1206}
+#boot button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#boot.ready .bt-rail{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#boot .bt-go{animation-duration:14s}}
+#hold{position:fixed;left:50%;bottom:calc(32px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:62;padding:10px 16px;font-size:14px;color:#ece6d8;background:rgba(12,20,34,.78);border-radius:4px;opacity:0;pointer-events:none;transition:opacity .5s ease}
+#hold.on{opacity:1}
 #veil{position:fixed;inset:0;z-index:58;pointer-events:none;opacity:0;transition:background-color 1.6s linear}
 #grain{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:soft-light;opacity:.55}
 #vig{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 55%,rgba(10,8,14,.28) 100%)}
@@ -492,6 +583,7 @@ body.standby.traveling #board{opacity:0!important}
 #coach.ok .co-tx{color:var(--lamp)}
 #coach .co-btns{display:flex;gap:6px;align-self:end}
 #coach .co-btns button{padding:6px 12px;font-size:13px}
+body:not(.entered) #bar,body:not(.entered) #board{visibility:hidden}
 body.coaching #toast{top:calc(118px + env(safe-area-inset-top,0px))}
 body.standby #coach,body.standby #tripchip{display:none}
 #help{z-index:30;position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);box-sizing:border-box;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;background:rgb(var(--pbg) / .94);border-left:1px solid var(--line);display:grid;gap:12px;align-content:start}
@@ -525,11 +617,11 @@ body.standby #coach,body.standby #tripchip{display:none}
 .mnode:hover .mbg,.mnode:focus-visible .mbg{stroke:var(--ink)}
 .mnode.here:hover .mbg{stroke:var(--lamp)}
 #map-go{display:grid;gap:8px}
-@media (min-width:641px){#worlds{width:min(380px,calc(100vw - 32px));box-sizing:border-box}}
+@media (min-width:641px){#worlds,#bag{width:min(380px,calc(100vw - 32px));box-sizing:border-box}}
 body.helpopen #coach{display:none}
 @media (max-width:640px){#tripchip{left:16px;right:16px;transform:translateY(8px)}#tripchip.on{transform:none}}
 #fail:not([hidden]){position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
-.mvpad{position:fixed;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));width:104px;height:104px;border-radius:50%;z-index:6;display:none;touch-action:none;user-select:none;-webkit-user-select:none;
+.mvpad{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));width:104px;height:104px;border-radius:50%;z-index:6;display:none;touch-action:none;user-select:none;-webkit-user-select:none;
   background:radial-gradient(circle at 50% 50%,rgba(20,24,30,.18) 0 34%,rgba(20,24,30,.30) 35% 100%);box-shadow:inset 0 0 0 1px rgba(236,226,200,.28);opacity:.55;transition:opacity .3s}
 .mvpad:active{opacity:.85}
 .mvpad svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -584,11 +676,17 @@ body.traveling .mvpad,body.calm .mvpad,body.standby .mvpad,body.choosing .mvpad{
   <div id="map-go"></div>
   <p class="tune-title">八つの世界の海図</p>
   <div class="map"><svg id="map-svg" viewBox="0 0 320 340" role="group" aria-label="八つの世界の海図"></svg></div>
-  <p class="tune-title">曲の手帖</p>
-  <p id="tune-sum" class="help"></p>
-  <div id="tunes"></div>
+  <button id="b-bag2" class="wopt" type="button"><span class="wname">かけらの手帖</span><span class="wdesc">八つの世界で集めた音のかけらを見る</span></button>
   <button id="b-same" hidden class="wopt" type="button"><span class="wname">この世界の別の街へ</span><span class="wdesc">同じ世界のまま、地形や配置・色・名前が変わります</span></button>
 </div>
+<div id="bag" hidden role="dialog" aria-label="かけらの手帖">
+  <div class="shelf-head"><p class="tune-title">かけらの手帖</p><button id="bag-close" type="button">閉じる</button></div>
+  <p id="tune-sum" class="help"></p>
+  <div id="tunes"></div>
+  <p class="help">集めたかけらは、ほかの世界へ移っても、閉じても残ります。汽車の屋根の灯りにもなります。</p>
+</div>
+<div id="songcard" hidden aria-live="polite"><p class="sc-t"></p><svg class="score" viewBox="0 0 96 30" aria-hidden="true"></svg><p class="sc-s"></p></div>
+<div id="invite" hidden role="dialog" aria-label="切符が一枚、届きました"><div class="iv-c"><p class="iv-h">八つの曲がそろいました</p><p class="iv-t">まぼろし駅 ゆき</p><p class="iv-s">地図にない駅への切符が一枚、届きました</p><div class="bt-b"><button type="button" class="pri" id="inv-go">汽車に乗る</button><button type="button" id="inv-x">あとで</button></div></div></div>
 <div id="standbyp" hidden role="dialog" aria-label="待機">
   <div class="shelf-head"><p class="tune-title">待機のしかた</p><button id="standbyp-close" type="button">閉じる</button></div>
   <button class="wopt" type="button" data-mode="frame"><span class="wname">額縁</span><span class="wdesc">操作の表示を消して、景色をなめらかに映し続けます。画面は消えません</span></button>
@@ -638,21 +736,23 @@ body.traveling .mvpad,body.calm .mvpad,body.standby .mvpad,body.choosing .mvpad{
     <p id="kind">まぼろし線</p>
     <h1 id="name"></h1>
     <p id="meta"></p>
-    <button id="b-shard" type="button" aria-label="音のかけらを聞き分ける"><svg viewBox="0 0 96 30" aria-hidden="true"></svg><span class="sh-n"></span></button>
+    <div id="sh-row"><button id="b-shard" type="button" aria-label="音のかけらを聞き分ける"><svg viewBox="0 0 96 30" aria-hidden="true"></svg><span class="sh-n"></span></button></div>
   </div>
-  <div id="ctl">
-    <button id="b-sound" class="swb" type="button" role="switch" aria-checked="false"><span class="sw" aria-hidden="true"></span><span class="lb">音</span></button>
+  <div id="ctl" role="group" aria-label="操作">
+    <button id="b-new" class="dis" type="button" aria-pressed="false" aria-controls="worlds">汽車</button>
+    <button id="b-bag" class="dis" type="button" aria-pressed="false" aria-controls="bag" aria-label="かけらの手帖をひらく"><svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1.5 C9 6 12.4 8.6 12.4 12.6 A5.4 5.4 0 0 1 1.6 12.6 C1.6 8.6 5 6 7 1.5z"/></svg><span>手帖</span> <span class="bg-n"></span></button>
     <button id="b-vol" class="dis" type="button" aria-pressed="false" aria-controls="volpop">音量</button>
     <button id="b-sky" class="swb" type="button" role="switch" aria-checked="false"><span class="sw" aria-hidden="true"></span><span class="lb">見上げる</span></button>
     <button id="b-walk" class="swb" type="button" role="switch" aria-checked="false"><span class="sw" aria-hidden="true"></span><span class="lb">散歩</span></button>
     <button id="b-save" hidden class="swb" type="button" role="switch" aria-checked="false"><span class="sw" aria-hidden="true"></span><span class="lb">お気に入り</span></button>
     <button id="b-full" class="swb" type="button" role="switch" aria-checked="false"><span class="sw" aria-hidden="true"></span><span class="lb">全画面</span></button>
-    <button id="b-new" class="dis" type="button" aria-pressed="false" aria-controls="worlds">汽車</button>
     <button id="b-shelf" hidden class="dis" type="button" aria-pressed="false" aria-controls="shelf">記録</button>
     <button id="b-standby" class="dis" type="button" aria-pressed="false" aria-controls="standbyp">待機</button>
     <button id="b-tune" class="dis" type="button" aria-pressed="false" aria-controls="tune">設定</button>
     <button id="b-help" class="dis" type="button" aria-pressed="false" aria-controls="help">使い方</button>
     <button id="b-lang" class="dis" type="button" lang="ja">日本語</button>
+    <button id="b-sound" class="swb" type="button" role="switch" aria-checked="false"><span class="sw" aria-hidden="true"></span><span class="lb">音</span></button>
+    <button id="b-menu" type="button" aria-expanded="false" aria-controls="ctl"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1.5h14M1 6h14M1 10.5h14"/></svg><span class="lb">メニュー</span></button>
   </div>
 </div>
 <div id="volpop" hidden role="dialog" aria-label="音量"><label for="vol2">音量 <span id="vol2-v">70</span></label><input id="vol2" type="range" min="0" max="100" value="70"></div>
@@ -693,7 +793,7 @@ body.traveling .mvpad,body.calm .mvpad,body.standby .mvpad,body.choosing .mvpad{
   <p>8つの世界は一本の線路でつながっています。駅・線路・汽車に触れるとホームへ歩き、発車標の前で切符を一枚選びます。鋏が入ると汽車を待ち（最長70秒）、汽車が来たら客車に乗ります。窓の外を世界と世界のあいだの景色が流れ、次の世界の駅に着きます。待ち時間や車窓は「汽車を早める」「先へ進む」で先へ進められます。設定の「散歩の範囲」を「世界をめぐる」にすると、散歩しながら自動で旅を続けます。</p>
   <ul id="help-trip"></ul>
   <h2>音のかけら</h2>
-  <p>どの世界にも、音のかけらが5つ落ちています。近づくか触れると拾えます。5つそろうとその世界の曲が戻り、駅のまわりに灯りがともります。左下の五線を押すと、いちばん近いかけらのほうを向きます。八つの世界の曲がそろうと、汽車に灯りの飾りが付きます。</p>
+  <p>どの世界にも、音のかけらが5つ落ちています。近づくか触れると拾えます。5つそろうとその世界の曲が戻り、駅のまわりに灯りがともります。左下の五線を押すと、いちばん近いかけらのほうを向きます。集めたかけらは「メニュー」の「手帖」で見られ、汽車の屋根の灯りになって一緒に旅をします。八つの世界の曲がそろうと、地図にない駅への切符が届きます。</p>
   <h2>景色に残すもの</h2>
   <dl>
     <dt>光の輪</dt><dd>長押しを離した場所に、押した長さのぶん大きな光の輪が残る。輪に触れると汽車の行き先を選べる。同じ世界に来るたびに、前の輪がまだそこにある（最大16個）</dd>
@@ -711,6 +811,8 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 window.__mlOK=true;
+/* 幕を一度描いてから、重い組み立てに入る */
+__boot.step(.12,'景色を組み立てています');await new Promise(r=>{requestAnimationFrame(()=>setTimeout(r,0));setTimeout(r,300);});
 /* 言葉を切り替えたら、駅名標（絵に描いた文字）も描き直す */
 I18N.onChange(()=>{if(window.__signRelang)window.__signRelang();});
 /* 移行の土台: これまでの明るさ・色の計算（旧来の光の扱い）を保つ。新しい版の材質と映り込みはそのまま使う */
@@ -733,7 +835,7 @@ const T=THREE, PI=Math.PI;
 function rngOf(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const canvas=document.getElementById('view');
 let renderer;
-try{renderer=new T.WebGLRenderer({canvas,antialias:true});}catch(e){document.getElementById('fail').hidden=false;document.getElementById('fade').style.opacity=0;return;}
+try{renderer=new T.WebGLRenderer({canvas,antialias:true});}catch(e){document.getElementById('fail').hidden=false;document.getElementById('fade').style.opacity=0;__boot.off();return;}
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();const f=document.getElementById('fail');f.textContent='描画が止まりました。読み込み直します…';f.hidden=false;setTimeout(()=>location.reload(),1800);});
 T.ShaderLib.points.vertexShader=T.ShaderLib.points.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\n\tgl_PointSize=min(gl_PointSize,40.0);');
 /* 明るい所を白く飛ばさず、なだらかに丸める（フィルムの肩）。暗い所と中間の色はこれまでのまま */
@@ -1001,7 +1103,10 @@ function polypTex(){return qcache('polyp',()=>{const S=256,c=cv(S,S),x=c.getCont
 function fanAlpha(){return qcache('fanA2',()=>{const S=256,c=cv(S,S),x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,S,S);x.fillStyle='#e8e8e8';x.beginPath();x.moveTo(128,250);for(let i=0;i<=40;i++){const a=PI*.12+i/40*PI*.76,r=232+Math.sin(i*.9)*8;x.lineTo(128+Math.cos(a)*r*.62,250-Math.sin(a)*r);}x.closePath();x.fill();
     x.strokeStyle='#b8b8b8';x.lineWidth=2;for(let i=0;i<13;i++){const a=PI*.14+i/12*PI*.72;x.beginPath();x.moveTo(128,248);x.quadraticCurveTo(128+Math.cos(a)*60,248-Math.sin(a)*110,128+Math.cos(a)*138,248-Math.sin(a)*222);x.stroke();}const t=tex(c);return t;});}
 /* 街の名前は世界ごとに決め打ち（乱数の順序が変わっても変わらない） */
-const TOWN_NAME={harbor:'メミリ港',desert:'リノジカオアシス',reef:'アイウアの泡都',snow:'イカイエ駅',sky:'ポポナアの天空図書館',forest:'ラノの杜',mirror:'リシャザセの白原',green:'フィポティレの硝子園'};
+const SHARD_COL={harbor:0xffc98a,desert:0x9fe8ff,reef:0x9ff7e8,snow:0xcfe6ff,sky:0xffe2a8,forest:0xd2ff9a,mirror:0xd8ccff,green:0xc8ffb4};/* 音のかけらの色 */
+/* 裏の世界で、曲を鳴らした雫（この訪問のあいだ） */
+const echoLit=new Set();
+const TOWN_NAME={harbor:'メミリ港',desert:'リノジカオアシス',reef:'アイウアの泡都',snow:'イカイエ駅',sky:'ポポナアの天空図書館',forest:'ラノの杜',mirror:'リシャザセの白原',green:'フィポティレの硝子園',echo:'まぼろし駅'};
 function U(x,z){return .62*x-.78*z-38;}
 function landH(x,z){const u=U(x,z);if(u<0)return -4;if(u<6)return 1.6;
   return 1.6+36*(1-Math.exp(-(u-6)/50))+1.5*Math.sin(x*.06)*Math.cos(z*.07)*Math.min(1,(u-6)/20);}
@@ -2405,6 +2510,82 @@ function buildMirror(seed){
     soundPos:{whistle:()=>[tram.position.x,2,-110]},act:{whale:()=>{jGlow=1;},train:()=>{tramOn=true;}},onSky:d=>touchConstellation(d)};
 }
 
+/* ================= 裏の世界: 音の生まれる湖 =================
+   40個のかけらを集めた人だけが来られる。浅い湖の上に、八つの世界が硝子の雫に入った小さな箱庭として浮かぶ。
+   近づくか触れるとその世界の曲が鳴り、水面に色の波紋が広がる。八つとも鳴らすと、曲が重なって湖じゅうに灯りがともる */
+function smoothProf(p,n){return new T.CatmullRomCurve3(p.map(([x,y])=>new T.Vector3(x,y,0)),false,'centripetal').getPoints(n).map(v=>[Math.max(0,v.x),v.y]);}
+function miniWorld(k){const g=new T.Group(),parts=[],lit=[],q=rngOf(k.length*97+5),m=new T.Matrix4(),e=new T.Euler(),C=new T.Color();
+  const P=(geo,col,p,sc,r,on)=>{let a=geo.index?geo.toNonIndexed():geo.clone();Object.keys(a.attributes).forEach(n=>{if(n!=='position'&&n!=='normal')a.deleteAttribute(n);});const v=Array.isArray(sc)?new T.Vector3(...sc):new T.Vector3().setScalar(sc==null?1:sc);
+      a.applyMatrix4(m.compose(new T.Vector3(...p),new T.Quaternion().setFromEuler(e.set(...(r||[0,0,0]))),v));C.setHex(col);const n=a.attributes.position.count,c=new Float32Array(n*3);for(let i=0;i<n;i++){c[i*3]=C.r;c[i*3+1]=C.g;c[i*3+2]=C.b;}a.setAttribute('color',new T.BufferAttribute(c,3));(on?lit:parts).push(a);},
+    box=(w,h,d)=>rbox(w,h,d,.05),cyl=(a,b,h,n)=>new T.CylinderGeometry(a,b,h,n||20),ball=(r,h)=>new T.SphereGeometry(r,24,16,0,PI*2,0,h||PI),cone=(r,h,n)=>new T.ConeGeometry(r,h,n||20),land=(col,h)=>P(latheY(smoothProf([[0,-1.8],[1.2,-1.65],[2.6,-1.2],[3.35,-.6],[3.1,-.25],[2.2,-.04],[0,0]],26),40),col,[0,h||0,0]),
+    house=(x,z,w,h,wall,roof,ry)=>{P(box(w,h,w*.8),wall,[x,h/2,z],1,[0,ry||0,0]);P(cone(w*.78,h*.6,4),roof,[x,h*1.28,z],1,[0,(ry||0)+PI/4,0]);[-.22,.22].forEach(o=>P(box(w*.17,h*.24,.05),0xffd08a,[x+Math.cos(ry||0)*w*o+Math.sin(ry||0)*w*.41,h*.52,z-Math.sin(ry||0)*w*o+Math.cos(ry||0)*w*.41],1,[0,ry||0,0],1));},
+    tree=(x,z,h,col)=>{P(cyl(.05,.08,h*.5,8),0x5a4636,[x,h*.25,z]);[[0,.62,.3],[.14,.8,.22],[-.13,.76,.2]].forEach(([o,y,r])=>P(ball(h*r),col,[x+o*h,h*y,z+o*h*.6]));};
+  if(k==='harbor'){land(0x3e5f70);P(cyl(2.9,2.9,.1,40),0x4f8296,[0,.02,0]);P(box(3.6,.5,1.6),0x8a7a68,[-.2,.2,-1.3]);P(cyl(.22,.34,2.2),0xe8dcc6,[1.55,1.4,-1.3]);P(cone(.34,.4),0x9a4a38,[1.55,2.95,-1.3]);P(cyl(.2,.2,.3),0xffe2a0,[1.55,2.62,-1.3],1,null,1);house(-1.45,-1.3,.9,1.1,0xb06a50,0x6a4438);house(-.45,-1.45,.8,1.4,0xd0a878,0x5a4a48);house(.5,-1.3,.75,1,0xa8584a,0x584440);P(ball(.5,PI/2),0x7a5238,[.2,.36,1],[1.5,.6,.65],[PI,0,0]);P(cyl(.03,.03,1.4,8),0x6a5240,[.2,.9,1]);P(cone(.5,1.1,3),0xf0e4cc,[.42,1.05,1],[.7,1,.1]);}
+  else if(k==='desert'){land(0xc08a58);[[-1.2,-.6,1.5,.6],[1.1,.5,1.3,.45],[.1,1.6,1.2,.35]].forEach(([x,z,r,h])=>P(ball(r,PI/2),0xd6a068,[x,-.05,z],[1,h,.8]));P(new T.TorusGeometry(1.25,.13,14,48),0xf0dcae,[.3,1.35,-1.1]);P(new T.TorusGeometry(1.05,.03,8,48),0x9fe8ff,[.3,1.35,-1.1],1,null,1);P(ball(.5),0xe8b890,[-1.5,2.5,-.9]);P(new T.TorusGeometry(.8,.05,8,40),0xf4dcb8,[-1.5,2.5,-.9],1,[1.25,.3,0]);tree(-.9,1.1,.9,0x6a8a5a);}
+  else if(k==='reef'){land(0x4a7a80);P(ball(1.25,PI/2),0x9fd6d2,[0,.05,-.8],[1,.95,1]);[0,1,2,3].forEach(i=>P(new T.TorusGeometry(1.27,.035,8,32,PI),0xc8a868,[0,.05,-.8],1,[0,i*PI/4,0]));P(cyl(.18,.24,.9),0xf0e0b8,[0,.5,-.8],1,null,1);[[-1.8,.7,0xe08a80],[1.7,.9,0xe8b070],[1.1,1.7,0xc87a9a],[-.9,1.6,0xe0a0a8]].forEach(([x,z,c])=>[[0,.8,0],[.22,.6,.5],[-.22,.55,-.5]].forEach(([o,h,r])=>P(new T.CapsuleGeometry(.09,h,6,12),c,[x+o,h/2,z],1,[0,0,-r])));[[-.8,2.3,.4],[1.2,2.7,-.4],[.2,3,.6]].forEach(p=>P(ball(.13),0xd8fcff,p,1,null,1));}
+  else if(k==='snow'){land(0xe4ebf2);house(-1.2,-.9,1.1,.9,0x6a4a38,0xf0f4f8,.3);[[1.6,-1.3,1.7],[.7,-1.8,1.3],[-2.2,.5,1.2]].forEach(([x,z,h])=>[0,1,2].forEach(i=>P(cone(h*(.32-i*.07),h*.42),i?0xdfe9ee:0x4a6a5a,[x,h*(.35+i*.24),z])));P(cyl(2.35,2.35,.03,48),0xc4ccd4,[0,.02,.2]);[0,1,2].forEach(i=>{const a=.95+i*.36,x=Math.cos(a)*1.9,z=.2+Math.sin(a)*1.9;P(box(.62,.42,.36),i?0x35584a:0x28363e,[x,.34,z],1,[0,-a+PI/2,0]);P(box(.4,.14,.38),0xffd08a,[x,.4,z],1,[0,-a+PI/2,0],1);});P(cyl(.06,.05,.26,10),0x28363e,[Math.cos(.86)*1.9,.64,.2+Math.sin(.86)*1.9]);}
+  else if(k==='sky'){P(ball(1.6,PI/2),0x8fb070,[0,.55,0],[1,.22,1]);P(cone(1.6,1.9,28),0xa89a88,[0,-.4,0],1,[PI,0,0]);P(ball(.7,PI/2),0x9aba78,[2,1.5,-.9],[1,.25,1]);P(cone(.7,.9,24),0xb0a290,[2,1.06,-.9],1,[PI,0,0]);[0,1,2,3,4,5].forEach(i=>P(cyl(.06,.07,.9,10),0xf2ead8,[Math.cos(i*PI/3)*.62,1.3,Math.sin(i*PI/3)*.62-.2]));P(ball(.8,PI/2),0x7f9ac0,[0,1.72,-.2],[1,.7,1]);tree(-.95,.7,.9,0x86a868);[[-1.9,-.6,.6],[1.6,-.9,1],[.1,-1.2,1.9],[-1.2,-1,-1.6],[2.2,-.3,.2]].forEach(([x,y,z])=>[[0,0,.55],[.5,-.05,.4],[-.5,-.05,.38]].forEach(([o,p,r])=>P(ball(r),0xf4f0ec,[x+o,y+p,z],[1,.6,1])));}
+  else if(k==='forest'){land(0x3a5a40);P(cyl(.3,.55,2,16),0x5a4836,[-.5,1,-.9]);[[-.5,2.3,-.9,1],[.3,2,-.7,.7],[-1.3,1.95,-.6,.72]].forEach(([x,y,z,r])=>P(ball(r),0x4a7a52,[x,y,z],[1,.8,1]));[[1.3,.5,.75],[.4,1.5,.5],[-1.5,1.2,.6],[2,-.5,.55]].forEach(([x,z,h])=>{P(cyl(.08*h*1.5,.1*h*1.5,h,12),0xe6dcc8,[x,h/2,z]);P(ball(h*.52,PI/2),0xd2ff9a,[x,h*.92,z],[1,.7,1],null,1);});[[-.2,1.1,1],[.9,1.5,-.2],[-1.8,.9,0]].forEach(p=>P(ball(.07),0xf0ffb0,p,1,null,1));}
+  else if(k==='mirror'){P(cyl(3,3,.06,48),0xdcdce8,[0,.3,0]);P(latheY([[0,-1.3],[1.4,-1],[2.7,-.3],[3,.27]],40),0xb8b8cc,[0,0,0]);[[-1,1.7],[.4,1.2],[1.4,.85]].forEach(([z,s],i)=>{const x=-.5+i*.5,zz=-z;[-.55,.55].forEach(o=>P(cyl(.07*s,.08*s,1.3*s,12),0xf0e8dc,[x+o*s,.3+.65*s,zz]));P(box(1.6*s,.14*s,.16*s),0xf0e8dc,[x,.3+1.32*s,zz]);P(box(1.3*s,.09*s,.12*s),0xf0e8dc,[x,.3+1.05*s,zz]);});P(ball(.42),0xffeed0,[-1.4,2.8,-1.2],1,null,1);P(ball(.2),0xffc8b0,[-.5,3.1,-1.3],1,null,1);}
+  else{land(0x6a8a58);const W2=0xe8efe4;[-1.5,-.75,0,.75,1.5].forEach(z=>{P(new T.TorusGeometry(1.25,.045,8,28,PI),W2,[0,.95,z-.2]);[-1.25,1.25].forEach(x=>P(cyl(.045,.045,.95,8),W2,[x,.48,z-.2]));});[[0,2.2],[-1.08,1.58],[1.08,1.58],[-1.25,.95],[1.25,.95]].forEach(([x,y])=>P(box(.07,.07,3.05),W2,[x,y,-.2]));tree(-.55,-.7,1.5,0x6a9a58);tree(.5,.2,1.2,0x8ab068);[[-.6,.7,0xf0b8c0],[.5,1,0xf4dc98],[0,-1.2,0xd8c0f0],[1.9,.8,0xf0b8c0],[-2,.2,0xf4dc98]].forEach(([x,z,c])=>{P(cyl(.02,.02,.4,6),0x6a8a50,[x,.2,z]);P(ball(.14),c,[x,.45,z],[1,.7,1]);});P(ball(.16),0xffe2a8,[0,1.75,-.2],1,null,1);}
+  const add=(L,mat)=>{if(!L.length)return null;const o=new T.Mesh(mergeGeometries(L),mat);g.add(o);L.forEach(a=>a.dispose());return o;};
+  const base=add(parts,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,side:T.DoubleSide}));/* 雫の中の明かり: 夜でも箱庭の色が読めるように、同じ形を薄く重ねて明るくする */const up=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.3,blending:T.AdditiveBlending,depthWrite:false});g.add(new T.Mesh(base.geometry,up));g.userData.up=up;const lm=new T.MeshBasicMaterial({vertexColors:true,color:0xffffff,side:T.DoubleSide});add(lit,lm);g.userData.lit=lm;return g;}
+function buildEcho(seed){
+  const R=rngOf(seed*8191+71),rr=(a,b)=>a+(b-a)*R(),W=new T.Group(),ups=[],KS=['harbor','desert','reef','snow','sky','forest','mirror','green'],CZ=-46,RR=30;
+  scene.fog.density=.0017;const SK=todSky(W,{mirror:true,tintH:[1.06,.94,1.1],tintZ:[.9,.88,1.16],cloud:.5,cloudAt:[37,18,.8]});
+  const S=nightSky(W,R,rr,2600,['音叉','小さな鐘','まわるオルゴール','五線','帰る汽車','硝子の雫','子守歌','はじめの一音'],{mirror:true}),shots=shootingStars(W,4),LT=todLights(W,{target:[0,0,CZ],moonDir:[-.3,.3,-.9],sunK:.75,hemiK:.95});
+  const above=new T.Group();W.add(above);simpleMoon(above,new T.Vector3(330,420,-900),80,'#f2e4cc',new T.Vector3(.3,.2,1).normalize());
+  farRange(W,SK.mat.uniforms,{into:above,seed:58,layers:[[1300,190,-4,.6],[960,110,-4,.4]],col:[.3,.28,.4],top:[.82,.78,.9],line:.7});
+  /* 水面: 曲を鳴らした雫から、その世界の色の波紋が広がる */
+  const cp=KS.map((k,i)=>{const a=(i+.5)/8*PI*2;return new T.Vector2(Math.sin(a)*RR,CZ+Math.cos(a)*RR);}),lk=KS.map(()=>0),lt=KS.map(()=>0),cc=KS.map(k=>new T.Color(SHARD_COL[k]));let all=0,allT=0,allA=0;const allOn=()=>soundOn&&fxAc&&allA?fxAc.currentTime<allA:performance.now()<allT;/* 重ねた曲が鳴っているあいだ */
+  const waM=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},tint:{value:new T.Color(1,1,1)},all:{value:0},nk:{value:0},P:{value:cp},K:{value:lk},C:{value:cc}},vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader:NOISE_GLSL+'\nvarying vec3 vW;uniform float t,all,nk;uniform vec3 tint;uniform vec2 P[8];uniform float K[8];uniform vec3 C[8];void main(){float n=n3(vec3(vW.xz*.13,t*.18)),m=n3(vec3(vW.xz*.7,t*.35)),ds=length(vW.xz-cameraPosition.xz);vec3 g=vec3(0.);for(int i=0;i<8;i++){float d=length(vW.xz-P[i]);float w=pow(.5+.5*sin(d*.95-t*1.5),10.);g+=C[i]*K[i]*(exp(-d*.075)*w*.62+exp(-d*.2)*.34);}float dc=length(vW.xz-vec2(0.,'+CZ.toFixed(1)+'));g+=vec3(1.,.86,.62)*all*(pow(.5+.5*sin(dc*.42-t*1.1),14.)*exp(-dc*.018)*.42+exp(-dc*.05)*.16);float base=.1+n*.08+smoothstep(.62,.9,m)*.07*(1.-smoothstep(20.,140.,ds));g*=.55+.45*nk;gl_FragColor=vec4(tint*(.92+n*.16)*base+g,clamp(base+max(g.r,max(g.g,g.b))*.55,0.,1.));}'});
+  waM.blending=T.CustomBlending;waM.blendSrc=T.OneFactor;waM.blendDst=T.OneMinusSrcAlphaFactor;
+  const wa=new T.Mesh(new T.PlaneGeometry(4000,4000),waM);wa.rotation.x=-PI/2;wa.userData.pick='water';W.add(wa);
+  /* 硝子の雫と、中の箱庭 */
+  const dropG=latheY(smoothProf([[0,-4.3],[1.4,-4.12],[2.7,-3.5],[3.7,-2.45],[4.25,-1.1],[4.3,.2],[3.9,1.6],[3.1,3],[2.1,4.4],[1.15,5.7],[.45,6.9],[0,7.7]],48),56);
+  const glass=(col,k)=>new T.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:{c:{value:new T.Color(col)},k:{value:k||0},d:{value:0}},vertexShader:'varying vec3 vN,vV;varying float vY;void main(){vY=position.y;vec4 w=modelMatrix*vec4(position,1.);vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader:'varying vec3 vN,vV;varying float vY;uniform vec3 c;uniform float k,d;void main(){vec3 n=normalize(vN),v=normalize(vV),r=reflect(-v,n);float f=1.-abs(dot(n,v)),e=pow(f,2.6);float sp=pow(max(dot(r,normalize(vec3(-.35,.75,.5))),0.),60.)+.5*pow(max(dot(r,normalize(vec3(.6,.45,.3))),0.),120.),win=smoothstep(.5,.8,r.y)*smoothstep(1.,.86,r.y)*.12;vec3 o=mix(vec3(.86,.93,1.),c,.35+.45*k)*(e*(.62+.5*k)+win)+vec3(1.)*sp*.9+c*k*.07;gl_FragColor=linearToOutputTexel(vec4(o,clamp(e*.62+win+sp+.03+k*.05,0.,1.)));}'});
+  const drops=KS.map((k,i)=>{const g=new T.Group(),x=cp[i].x,z=cp[i].y,col=SHARD_COL[k];g.position.set(x,5.6,z);g.rotation.y=Math.atan2(-x,CZ-z)+PI;const mini=miniWorld(k);mini.position.y=-1.5;mini.scale.setScalar(1.06);g.add(mini);
+    const gm=glass(col),sh=new T.Mesh(dropG,gm);sh.renderOrder=6;sh.userData.pick='echo';sh.userData.echo=i;g.add(sh);
+    const gl=glow(col,17,0);gl.position.y=.3;gl.renderOrder=5;g.add(gl);
+    /* その世界で拾った5つのかけらが、雫のまわりを巡る */
+    const orbs=[0,1,2,3,4].map(j=>{const o=glow(col,1.15,.8);g.add(o);return o;});above.add(g);return {k,i,g,mini,gm,gl,orbs,x,z,near:false};});
+  /* 真ん中: 五線の輪と、はじめの一音 */
+  const core=new T.Group();core.position.set(0,7,CZ);above.add(core);const brM=new T.MeshStandardMaterial({color:0xd8b878,emissive:0x6a4a20,emissiveIntensity:.4,roughness:.3,metalness:.75}),staff=[0,1,2,3,4].map(i=>{const r=new T.Mesh(new T.TorusGeometry(3.3+i*.62,.045,10,96),brM);r.userData.pick='echo';r.userData.echo=8;core.add(r);return r;});
+  const cM=glass(0xffe2b0),cd=new T.Mesh(dropG,cM);cd.scale.setScalar(.44);cd.renderOrder=6;cd.userData.pick='echo';cd.userData.echo=8;core.add(cd);const cg=glow(0xffe0b0,9,.35);core.add(cg);
+  const notes=KS.map((k,i)=>{const o=glow(SHARD_COL[k],1.8,0);core.add(o);return o;});
+  /* 湖に立つ小さな灯り。八つの曲が重なると、いっせいにともる */
+  const lpP=[],glb=[];for(let i=0;i<16;i++){const a=(i+.5)/16*PI*2,r=RR+11;if(Math.abs(Math.sin(a)*r+46)<8)continue;lpP.push([Math.sin(a)*r,CZ+Math.cos(a)*r]);}
+  const poleM=new T.MeshStandardMaterial({color:0x6a5c4a,roughness:.5,metalness:.5});scatterIM(above,geoC('ecPole',()=>latheY([[.3,0],[.26,.14],[.09,.3],[.06,2.5],[.13,2.62],[.16,2.7]],12)),poleM,lpP.map(([x,z])=>({x,y:0,z})));
+  lpP.forEach(([x,z])=>{const l=glow(0xffdca0,2.6,.5);l.position.set(x,3,z);above.add(l);glb.push(l);});
+  /* 立ちのぼる灯り */
+  const rise=glowPoints(W,qualLevel==='light'?70:170,0xffe2b8,1.5,()=>{const a=R()*6.283,r=Math.sqrt(R())*62;return [Math.cos(a)*r,R()*26,CZ+Math.sin(a)*r];}),rp=rise.geometry.attributes.position;rise.userData.nopick=true;
+  /* 映り込み */
+  above.traverse(o=>{if(o.material&&o.material.isMeshStandardMaterial)o.material.side=T.DoubleSide;});const below=above.clone();below.scale.y=-1;below.traverse(o=>{o.userData={};});W.add(below);const pairs=[],mapI=(a,b)=>{pairs.push([a,b]);a.children.forEach((c,i)=>mapI(c,b.children[i]));};drops.map(d=>d.g).concat(core).forEach(g=>mapI(g,below.children[above.children.indexOf(g)]));
+  const wake=(i,far)=>{const d=drops[i];if(!d||allOn())return;echoLit.add(d.k);lt[i]=1;paintShards();const Q=shardSong(d.k);songCard(d.k,KIND_NAME[d.k]+'の曲',echoLit.size>=8?'':'鳴った雫 '+echoLit.size+'／8',Q);flash(new T.Vector3(d.x,6,d.z),SHARD_COL[d.k],20);ripple(new T.Vector3(d.x,0,d.z),SHARD_COL[d.k],true);
+      if(echoLit.size>=8&&!all)setTimeout(()=>{if(world===W&&!all)finale();},(Q.len+.5)*1000);},
+    finale=force=>{all=1;const Q=shardAllSong(force);allT=performance.now()+Q.len*1000;allA=fxAc&&(soundOn||force)?fxAc.currentTime+Q.len:0;shots.rate=6;lt.fill(1);songCard(null,'八つの曲が、ひとつになりました','',Q,true);Q.ev.filter((e,j)=>j%3===0).forEach(e=>setTimeout(()=>{if(world!==W)return;pulse[e.w]=1;},e.t*1000));setTimeout(()=>{if(world===W){shots.rate=1;toast('ここまで集めてくれて、ありがとうございます。この湖には、いつでも戻って来られます');}},Q.len*1000);try{localStorage.setItem('town.echo','1');}catch(e){}},pulse=KS.map(()=>0);
+  /* 出来事 */
+  const events=[()=>{shots.rate=7;setTimeout(()=>{shots.rate=1;},14000);sayG('星が降ってきました');sfx('sparkle');},()=>{sayG('どこかで鐘が鳴りました');sfx('bell');}];DEV.events=events;let nextEv=rr(60,90);
+  document.getElementById('name').textContent=TOWN_NAME.echo;document.getElementById('meta').textContent='';echoLit.clear();scene.add(W);world=W;let kAll=0;
+  tick=(t,dt,skyK)=>{const P=palette(tod),dk=P.day,nk=1-dk,sd=sunDirAt(tod);SK.update(P,sd);LT.update(P,sd);S.mat.uniforms.t.value=t;S.mat.uniforms.k.value=Math.max(nk*.9+.1,kAll*.5);S.lineMat.opacity=(.38*skyK+consBoost*.6)*(nk*.9+.1);S.skyRot.rotation.y=t*.002;shots.up(dt);
+    waM.uniforms.t.value=t;waM.uniforms.nk.value=nk;waM.uniforms.tint.value.copy(SK.mat.uniforms.hor.value).lerp(new T.Color(1,1,1),.4+dk*.3);kAll+=((all?1:0)-kAll)*Math.min(1,dt*.35);waM.uniforms.all.value=kAll;
+    drops.forEach((d,i)=>{lk[i]+=(lt[i]-lk[i])*Math.min(1,dt*.7);pulse[i]=Math.max(0,pulse[i]-dt*1.2);const k=lk[i],p=pulse[i];d.g.position.y=5.6+Math.sin(t*.45+i*1.3)*.22;d.mini.rotation.y=Math.sin(t*.1+i)*.3+t*.02*k;d.gm.uniforms.k.value=k*.8+p*.6;d.gl.material.opacity=(.05+.2*k+p*.3)*(.5+.5*nk);d.mini.userData.up.opacity=.06+.2*nk+.2*k;d.mini.userData.lit.color.setScalar(.75+.25*nk+k*.3);
+      d.orbs.forEach((o,j)=>{const a=j/5*PI*2+t*(.16+.2*k)+i;o.position.set(Math.cos(a)*(5+Math.sin(t*.5+j)*.2),Math.sin(a*2+i)*.9-.4,Math.sin(a)*5);o.scale.setScalar(1.05+k*.5+p*.9);});
+      const D=Math.hypot(walker.car.x-d.x,walker.car.z-d.z);if(D<10.5&&!d.near){d.near=true;if(!traveling&&walker.mode!=='route'&&standby==='none'&&!echoLit.has(d.k))wake(i);}else if(D>14)d.near=false;});
+    core.position.y=7.2+Math.sin(t*.35)*.25;staff.forEach((r,i)=>{r.rotation.set(PI/2+Math.sin(t*.13+i*.22)*.42,Math.cos(t*.11+i*.2)*.3,0);});cd.rotation.y=t*.15;cM.uniforms.k.value=.2+echoLit.size/8*.4+kAll*.5;cg.material.opacity=(.14+echoLit.size*.03+kAll*.35)*(.55+.45*nk);cg.scale.setScalar(9+kAll*9+Math.sin(t*.8)*.4);
+    notes.forEach((o,i)=>{const a=i/8*PI*2-t*.12,r=3.3+(i%5)*.62;o.position.set(Math.cos(a)*r,Math.sin(a*1.0+t*.1)*.8,Math.sin(a)*r);o.material.opacity=lk[i]*.9;o.scale.setScalar(1.5+pulse[i]*1.8);});
+    glb.forEach((l,i)=>{l.material.opacity=(.25+.45*nk)*(.7+.3*kAll);l.scale.setScalar(2.4+kAll*1.6);});rise.material.uniforms.t.value=t*.5;rise.material.uniforms.k.value=(.18+echoLit.size*.05+kAll*.5)*(.35+.65*nk);for(let i=0;i<rp.count;i++){let y=rp.getY(i)+dt*(.25+kAll*.9)*(.6+(i%7)*.1);if(y>28)y=0;rp.setY(i,y);}rp.needsUpdate=true;
+    pairs.forEach(([a,b])=>{b.position.copy(a.position);b.quaternion.copy(a.quaternion);b.scale.copy(a.scale);b.visible=a.visible;});nextEv-=dt;if(nextEv<0){nextEv=rr(70,130);if(!allOn())events[R()*2|0]();}ups.forEach(f=>f(t,dt));};
+  /* 歩ける範囲: 湖の浅い所。雫と真ん中の輪には入らない */
+  const discs=drops.map(d=>[d.x,d.z,6]).concat([[0,CZ,7.6]]),clamp=(x,z)=>{const d=Math.hypot(x,z+30),m=Math.min(1,78/(d||1));x*=m;z=(z+30)*m-30;discs.forEach(([a,b,r])=>{const dx=x-a,dz=z-b,l=Math.hypot(dx,dz);if(l<r){const f=r/(l||1);x=a+(l?dx*f:r);z=b+dz*f;}});return [x,z];};
+  const ring=[];for(let i=0;i<16;i++){const a=i/16*PI*2,r=17.5;ring.push([Math.sin(a)*r,CZ+Math.cos(a)*r]);}
+  return {kind:'echo',fx:'aura',cam:[0,3.6,10],look:[0,6,CZ],lookP:[0,7,CZ],up:[0,150,-200],eye:()=>3.6,clamp,route:{pts:ring,stops:[1,3,5,7].map(i=>({i:i*2,look:[drops[(i+7)%8].x,6,drops[(i+7)%8].z]}))},soundPos:{},
+    act:{echo:(p,o)=>{const i=o.userData.echo;if(i<8)wake(i);else info.echo.listen();}},onSky:d=>touchConstellation(d),
+    echo:{listen(){if(allOn())return;if(echoLit.size>=8){finale(true);return;}let b=null,bd=1e9;drops.forEach(d=>{const D=Math.hypot(d.x-walker.car.x,d.z-walker.car.z);if(!echoLit.has(d.k)&&D<bd){bd=D;b=d;}});if(!b)return;if(walkOn)setWalk(false,true);walker.mode='idle';walker.v=0;if(skyOn)skyDown();walker.tAz=Math.atan2(b.x-walker.pos.x,b.z-walker.pos.z);walker.tEl=.12;resetLook=true;toast('まだ鳴っていない雫まで 約'+Math.max(1,Math.round(bd))+'m');},wake,finale,lit:()=>echoLit.size,all:()=>all}};
+}
+
 /* 葉: 葉脈と透け。縁は透明 */
 function leafTex(col,kind){return qcache('leaf'+col+kind,()=>{const S=256,c=cv(S,S),x=c.getContext('2d');x.clearRect(0,0,S,S);const C=new T.Color(col),L='#'+C.clone().lerp(new T.Color(0xffffff),.35).getHexString(),D='#'+C.clone().multiplyScalar(.55).getHexString();
     x.save();x.translate(128,0);x.beginPath();if(kind==='fern'){x.moveTo(0,0);for(let i=0;i<=24;i++){const t=i/24,w=Math.sin(t*PI)*62*(1-t*.3),y=t*252;x.lineTo(w,y);}for(let i=24;i>=0;i--){const t=i/24,w=Math.sin(t*PI)*62*(1-t*.3),y=t*252;x.lineTo(-w,y);}x.closePath();
@@ -2593,9 +2774,10 @@ function buildGreen(seed){
 const EMBLEM={harbor:'<path d="M12 4v15M8 8h8M5 13a7 6 0 0 0 14 0"/><circle cx="12" cy="4" r="1.6"/>',desert:'<path d="M15 4a6 6 0 1 0 5 9 5 5 0 1 1-5-9z"/><path d="M2 20c4-3 8-3 12 0s6 1 8 0"/>',
   reef:'<path d="M3 15c3-2 5-2 8 0s5 2 8 0"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="9.5" r="1.4"/><path d="M5 21c1-3 2-4 3-4M18 21c-1-3-2-4-3-4"/>',snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
   sky:'<path d="M6 17h11a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 6 17z"/><path d="M9 21h6"/>',forest:'<path d="M4 12a8 6 0 0 1 16 0z"/><path d="M10 12v8h4v-8"/>',
+  echo:'<path d="M12 3 C13.6 7 17 9.4 17 13 A5 5 0 0 1 7 13 C7 9.4 10.4 7 12 3z"/><path d="M4 20 q4 -2 8 0 t8 0"/>',
   mirror:'<circle cx="12" cy="7" r="3"/><path d="M3 12h18"/><circle cx="12" cy="17" r="3" opacity=".45"/>',green:'<path d="M4 20V11a8 7 0 0 1 16 0v9z"/><path d="M12 4v16M4 14h16"/>'};
 function build(kind,seed){{const k=document.getElementById('kind');k.innerHTML='<svg class="emb" viewBox="0 0 24 24" aria-hidden="true">'+(EMBLEM[kind]||'')+'</svg>';k.appendChild(document.createTextNode(KIND_NAME[kind]||'港町'));}document.body.dataset.w=kind;
-  const nm=document.getElementById('name');nm.classList.remove('arrive');void nm.offsetWidth;nm.classList.add('arrive');const B={desert:buildDesert,reef:buildReef,snow:buildSnow,sky:buildSky,forest:buildForest,mirror:buildMirror,green:buildGreen}[kind]||buildHarbor;const inf=B(seed);wrapWalks(inf);return inf;}
+  const nm=document.getElementById('name');nm.classList.remove('arrive');void nm.offsetWidth;nm.classList.add('arrive');const B={desert:buildDesert,reef:buildReef,snow:buildSnow,sky:buildSky,forest:buildForest,mirror:buildMirror,green:buildGreen,echo:buildEcho}[kind]||buildHarbor;const inf=B(seed);wrapWalks(inf);return inf;}
 function clearWorld(){lpCleanup.forEach(f=>f());lpCleanup.length=0;if(!world)return;scene.remove(world);world.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{['map','emissiveMap','bumpMap','alphaMap','envMap','roughnessMap'].forEach(k=>{if(x[k]&&x[k]!==glowTex&&x[k].dispose)x[k].dispose();});if(x.uniforms&&x.uniforms.map)x.uniforms.map.value.dispose();x.dispose();});});world=null;}
 
 /* ---------- 音: 五音音階を土台に、時々だけ存在しない音程（3倍音を13等分した音）が混ざる自動演奏 ---------- */
@@ -2606,6 +2788,7 @@ const SOUND={
   snow:{base:[261.63,277.18,293.66],scales:[[0,2,4,7,9,12,14,16,19,21,24],[0,2,4,7,9,12,14,16,19,21,24]],drone:[[1,.04],[2,.02],[3,.008]],chords:[[0,4,7],[5,9,12],[9,12,16],[7,11,14]],noise:{type:'highpass',f:2400,q:.5,g:.06,lfo:.07,lg:.05},delay:{t:.9,fb:.52,lp:3000},timbre:'bell',slow:1.3},
   sky:{base:[220,233.08,246.94],scales:[[0,2,4,6,7,9,11,12,14,16,18,19,21,23,24],[0,2,4,7,9,11,12,14,16,19,21,23,24]],drone:[[1,.045],[1.5,.02],[2,.015]],chords:[[0,4,11],[2,7,14],[4,9,16],[7,11,14]],noise:{type:'bandpass',f:1400,q:.4,g:.1,lfo:.04,lg:.08},delay:{t:.66,fb:.48,lp:4200},timbre:'harp',slow:1.1},
   forest:{base:[185,196,207.65],scales:[[0,3,5,7,10,12,15,17,19,22,24],[0,3,5,7,10,12,15,17,19,22,24]],drone:[[1,.05],[1.5,.016],[2,.012]],chords:[[0,3,7],[5,8,12],[3,7,10],[7,10,14]],noise:{type:'highpass',f:4200,q:2,g:.05,lfo:3.2,lg:.04},delay:{t:.55,fb:.38,lp:1800},timbre:'kalimba',slow:1.15},
+  echo:{base:[196],scales:[[0,2,4,7,9,12,14,16,19,21,24],[0,2,4,7,9,12,14,16,19,21,24]],drone:[[1,.04],[1.5,.018],[2,.015]],chords:[[0,4,7],[9,12,16],[5,9,12],[7,11,14]],noise:{type:'lowpass',f:420,q:.7,g:.08,lfo:.04,lg:.05},delay:{t:1.1,fb:.58,lp:3000},timbre:'glass',slow:1.45},
   green:{base:[174.61,185,196],scales:[[0,2,4,7,9,12,14,16,19,21,24],[0,2,3,7,9,12,14,15,19,21,24]],drone:[[1,.045],[2,.02],[2.5,.01]],chords:[[0,4,7],[7,11,14],[5,9,12],[2,7,11]],noise:{type:'highpass',f:3200,q:.6,g:.11,lfo:.25,lg:.05},delay:{t:.72,fb:.55,lp:3400},timbre:'harp',slow:1.25},
   mirror:{base:[246.94,261.63],scales:[[0,2,4,7,9,12,14,16,19,21,24],[0,2,4,6,8,10,12,14,16,18,20,22,24]],drone:[[1,.04],[2,.025],[3.01,.01]],chords:[[0,4,7],[2,6,9],[4,8,11],[0,7,14]],noise:{type:'lowpass',f:300,q:.7,g:.08,lfo:.03,lg:.06},delay:{t:1.3,fb:.6,lp:2600},timbre:'glass',slow:1.5},
   harbor:{base:[196,207.65,220,233.08,246.94],scales:[[0,2,4,7,9,12,14,16,19,21,24],[0,3,5,7,10,12,15,17,19,22,24]],drone:[[1,.05],[3,.012],[2,.02]],chords:[[0,4,7],[9,12,16],[5,9,12],[7,11,14]],
@@ -2672,9 +2855,12 @@ function sfx(kind,pos){if(!ac||!soundOn)return;const w=ac.currentTime;if(!pos&&i
 }
 
 /* ---------- 進行 ---------- */
-let seed=0,curKind='harbor';try{const m=(location.hash||'').slice(1).match(/^(?:(desert|reef|snow|sky|forest|mirror|green)-)?(\d+)$/);if(m){curKind=m[1]||'harbor';seed=parseInt(m[2],10);}}catch(e){}
-const FIXED_SEED={harbor:96843,desert:24680,reef:13579,snow:555,sky:59036,forest:17592,mirror:36397,green:70707};seed=FIXED_SEED[curKind]||96843;
+/* 裏の世界（echo）は、かけらを全部集めた人だけがURLでも開ける。点検（?dev）では誰でも開ける */
+const echoOpen=()=>{if(DEV.on)return true;try{const o=JSON.parse(localStorage.getItem('town.shards')||'{}');return ['harbor','desert','reef','snow','sky','forest','mirror','green'].every(k=>Array.isArray(o[k])&&new Set(o[k].filter(i=>Number.isInteger(i)&&i>=0&&i<5)).size>=5);}catch(e){return false;}};
+let seed=0,curKind='harbor';try{const m=(location.hash||'').slice(1).match(/^(?:(desert|reef|snow|sky|forest|mirror|green|echo)-)?(\d+)$/);if(m&&(m[1]!=='echo'||echoOpen())){curKind=m[1]||'harbor';seed=parseInt(m[2],10);}}catch(e){}
+const FIXED_SEED={harbor:96843,desert:24680,reef:13579,snow:555,sky:59036,forest:17592,mirror:36397,green:70707,echo:40};seed=FIXED_SEED[curKind]||96843;
 const KIND_NAME={harbor:'港町',desert:'宇宙の砂漠',reef:'海底都市',snow:'雪原の駅',sky:'雲海の浮島',forest:'光る森',mirror:'鏡の塩原',green:'硝子の温室'},SKY_LABEL={harbor:['夜空を見る','港に戻る'],desert:['空を見る','地上に戻る'],reef:['見上げる','街に戻る'],snow:['夜空を見る','駅に戻る'],sky:['空を見上げる','島に戻る'],forest:['梢の空を見る','森に戻る'],mirror:['空を見る','地平に戻る']};
+Object.defineProperty(KIND_NAME,'echo',{value:'音の生まれる湖'});/* 列挙に出さない: 集め終わるまで、一覧や説明に名前を出さないため */
 const keyOf=(k,s)=>k==='harbor'?String(s):k+'-'+s,recKey=x=>keyOf(x.kind||'harbor',x.seed),curKey=()=>keyOf(curKind,seed);
 /* 星座の光(consBoost)と空の回り(skySpin)は、最初の世界を作るときに硝子の温室が映り込みのために一度動かす(tick)ので、それより前に置く */
 let consBoost=0,skySpin=0;
@@ -2683,7 +2869,7 @@ let skyOn=false,skyK=0,soundOn=false,px=0,py=0,tpx=0,tpy=0;
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function resize(){const w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?76:58;camera.updateProjectionMatrix();if(post){post.c.setPixelRatio(renderer.getPixelRatio());post.c.setSize(w,h);}}
 /* 豊かな描画（パソコン向け）: 光のにじみ（ブルーム）と周辺のわずかな減光、細かい影、遠くまで鮮明な模様 */
-let post=null,postLoading=false;const BLOOM={harbor:.32,desert:.38,reef:.42,snow:.22,sky:.26,forest:.5,mirror:.3,green:.34};
+let post=null,postLoading=false;const BLOOM={harbor:.32,desert:.38,reef:.42,snow:.22,sky:.26,forest:.5,mirror:.3,green:.34,echo:.4};
 /* 接地の陰と日の筋: 奥行きの絵から、物の付け根・隙間・軒下をわずかに暗くし、太陽が画面に入ったときは光の筋を足す（半分の細かさで計算） */
 const FSQ='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const DEPTH_GLSL='uniform sampler2D tDepth;uniform vec2 nf,th;varying vec2 vUv;float vz(vec2 u){float d=texture2D(tDepth,u).x;return nf.x*nf.y/(nf.y-d*(nf.y-nf.x));}vec3 vp(vec2 u){float z=vz(u);return vec3((u*2.-1.)*th*z,-z);}';
@@ -2704,6 +2890,7 @@ function postTick(){const U=post.ao.uniforms,M=post.mx.uniforms,P=palette(tod),s
   camera.updateMatrixWorld();_sv.copy(sd).applyQuaternion(_sq.copy(camera.quaternion).invert());const ok=_sv.z<-.05&&curKind!=='reef'&&curKind!=='desert'&&curKind!=='green';if(ok)U.sunP.value.set(.5+_sv.x/-_sv.z/(th*camera.aspect)*.5,.5+_sv.y/-_sv.z/th*.5);
   const off=ok?Math.max(0,1-Math.max(0,Math.max(Math.abs(U.sunP.value.x-.5),Math.abs(U.sunP.value.y-.5))-.5)*2.2):0;U.sunK.value=M.sunK.value=off*Math.min(1,P.sunI)*(tod>5&&tod<19.4?1:0)*.42;M.sunC.value.setRGB(1,.62+P.day*.28,.34+P.day*.42);}
 const _sq=new T.Quaternion();
+let postP=null;const postReady=()=>{if(!post&&!postLoading)postP=initPost();return postP;};
 async function initPost(){if(post||postLoading)return;postLoading=true;try{const A='three/addons/postprocessing/';const [m1,m2,m3,m4,m5,m6]=await Promise.all([import(A+'EffectComposer.js'),import(A+'RenderPass.js'),import(A+'UnrealBloomPass.js'),import(A+'OutputPass.js'),import(A+'ShaderPass.js'),import(A+'Pass.js')]);
   const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4,depthTexture:new T.DepthTexture(4,4,T.UnsignedIntType)}),c=new m1.EffectComposer(renderer,rt);c.addPass(new m2.RenderPass(scene,camera));
   const nf={value:new T.Vector2(camera.near,camera.far)},th={value:new T.Vector2(1,1)},px={value:new T.Vector2()},sunK={value:0},half=new T.WebGLRenderTarget(4,4,{depthBuffer:false}),
@@ -2760,9 +2947,9 @@ function clearFx(){ripples.forEach(r=>{r.t=-1;r.m.visible=false;});flashes.forEa
 function pullPoints(a,n,dt,t,range,str){if(!attractP)return;const A=attractP;for(let i=0;i<n;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),dx=A.x-x,dy=A.y-y,dz=A.z-z,d=Math.hypot(dx,dy,dz);if(d>range)continue;
   const s=Math.min(1,dt*str*(.35+(i%9)/12)),ang=t*1.7+i*2.3,sw=Math.min(1,d/2)*1.6+.5;a.setXYZ(i,x+dx*s+Math.cos(ang)*sw*dt*2.2,y+dy*s+Math.sin(ang*1.3)*sw*dt*1.6,z+dz*s+Math.sin(ang)*sw*dt*2.2);}a.needsUpdate=true;}
 
-/* ---- 触れたときの音（音楽を止めていても鳴る。場所から聞こえる） ---- */
+/* ---- 触れたときの音（「音」がオンのときだけ鳴る。場所から聞こえる）。force は、曲を聴くボタンのように、その人が鳴らすと決めて押したとき ---- */
 let fxAc=null,fxG2=null;
-function fxOut(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!fxAc){audioSession();fxAc=new AC();const C=fxAc,g=C.createGain(),cp=C.createDynamicsCompressor(),o=outTail(C);cp.threshold.value=-14;cp.ratio.value=4;cp.connect(o);g.gain.value=Math.max(.2,vol);g.connect(cp);
+function fxOut(force){if(!soundOn&&!force)return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!fxAc){audioSession();fxAc=new AC();const C=fxAc,g=C.createGain(),cp=C.createDynamicsCompressor(),o=outTail(C);cp.threshold.value=-14;cp.ratio.value=4;cp.connect(o);g.gain.value=Math.max(.2,vol);g.connect(cp);
     const d=C.createDelay(2);d.delayTime.value=.42;const fb=C.createGain();fb.gain.value=.35;const lp=C.createBiquadFilter();lp.frequency.value=1800;g.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(o);fxG2=g;}
   fxAc.resume();fxG2.gain.value=Math.max(.2,vol);return fxG2;}
 ['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,()=>{if(!soundOn)return;if(ac&&ac.state==='suspended'&&!document.hidden)ac.resume();if(bgOn&&!document.hidden&&loopEl.paused&&loopEl.getAttribute('src'))playLoop();const o=fxOut();if(o&&!o.context._unl){o.context._unl=1;try{const b=o.context.createBuffer(1,1,o.context.sampleRate),sr=o.context.createBufferSource();sr.buffer=b;sr.connect(o.context.destination);sr.start(0);}catch(_){}}},{capture:true,passive:true}));
@@ -2870,9 +3057,9 @@ function rideAudio(dt,vel){if(!soundOn||vel<=.2){if(rideR){rideR.g.gain.setTarge
 addEventListener('pointerdown',()=>{if(soundOn)fxOut();},{capture:true,passive:true});addEventListener('keydown',()=>{if(soundOn)fxOut();},{capture:true,passive:true});
 function stepSound(){const W=walker;if(!soundOn||W.v<.2||W.dist-lastStep<1.3)return;lastStep=W.dist;const out=fxOut();if(!out)return;const C=out.context;
   if(!C._nb){const b=C.createBuffer(1,C.sampleRate*.4,C.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;C._nb=b;}
-  const P={harbor:['lowpass',700,.9,.09],desert:['bandpass',1600,.8,.1],snow:['bandpass',2600,1.4,.16],sky:['lowpass',1100,.8,.08],forest:['lowpass',520,.7,.09],mirror:['bandpass',1300,1.2,.1],green:['lowpass',900,.9,.1]}[curKind];if(!P)return;
+  const P={harbor:['lowpass',700,.9,.09],desert:['bandpass',1600,.8,.1],snow:['bandpass',2600,1.4,.16],sky:['lowpass',1100,.8,.08],forest:['lowpass',520,.7,.09],mirror:['bandpass',1300,1.2,.1],green:['lowpass',900,.9,.1],echo:['bandpass',1300,1.2,.09]}[curKind];if(!P)return;
   const s=C.createBufferSource();s.buffer=C._nb;const f=C.createBiquadFilter();f.type=P[0];f.frequency.value=P[1]*(.85+Math.random()*.3);f.Q.value=P[2];const g=C.createGain(),w=C.currentTime;g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(P[3]*(.7+Math.random()*.5),w+.02);g.gain.exponentialRampToValueAtTime(.0005,w+(curKind==='snow'?.28:.18));
-  s.connect(f);f.connect(g);g.connect(C.destination);s.start(w);s.stop(w+.32);if(curKind==='mirror')toneTo(out,900+Math.random()*300,.015,.005,.3,'sine',.02,500);}
+  s.connect(f);f.connect(g);g.connect(C.destination);s.start(w);s.stop(w+.32);if(curKind==='mirror'||curKind==='echo')toneTo(out,900+Math.random()*300,.015,.005,.3,'sine',.02,500);}
 const mv={f:0,b:0,l:0,r:0,fast:0,pad:null,wh:0};let mvHint=0,edgeT=0;
 function freeActive(){return mv.f||mv.b||mv.l||mv.r||mv.pad;}
 function freeStart(){const W=walker;if(traveling)return false;if(walkOn)setWalk(false,true);if(W.mode!=='free'){W.mode='free';W.v=0;}if(!mvHint){mvHint=1;try{if(!localStorage.getItem('mv-hint')){localStorage.setItem('mv-hint','1');toast(matchMedia('(pointer:coarse)').matches?'右下の円で歩けます。端まで来ると先へは進めません':'ホイール・矢印キー・右下の円で歩けます。端まで来ると先へは進めません');}}catch(_){}}return true;}
@@ -2898,6 +3085,8 @@ canvas.addEventListener('wheel',e=>{if(e.ctrlKey||traveling||skyOn)return;e.prev
   pd.addEventListener('pointermove',e=>{if(e.pointerId===pid)upd(e);});
   const end=e=>{if(e.pointerId!==pid)return;pid=null;mv.pad=null;kn.style.transform='';};pd.addEventListener('pointerup',end);pd.addEventListener('pointercancel',end);}
 function walkerUpdate(dt,t){const W=walker;
+  /* 見回した角度は、体の向きに移してから戻す。別々に戻すと、半周より多く見回したあとに景色が一回りしてしまう */
+  if(resetLook){if(!skyOn&&skyK<.02){W.az-=yaw;yaw=vYaw=0;}else{/* 見上げているあいだは向きの計算に空の角度が混ざるので、移さずに近いほうの回りで戻す */yaw=Math.atan2(Math.sin(yaw),Math.cos(yaw))*.92;if(Math.abs(yaw)<.002)yaw=0;}}
   if(tripT)tripMove(dt);else if(rideR)rideAudio(dt,0);
   if(W.mode==='transit'){}
   else if(W.mode==='free'){if(traveling){W.mode='idle';}else freeStep(dt);}
@@ -3059,7 +3248,7 @@ function openShelf(on){if(on)hideSb();if(on&&!tuneEl.hidden){tuneEl.hidden=true;
 bSh.addEventListener('click',()=>openShelf(shelf.hidden));document.getElementById('shelf-close').addEventListener('click',()=>openShelf(false));
 document.getElementById('goto').addEventListener('submit',e=>{e.preventDefault();const n=parseInt(document.getElementById('seed-in').value,10);if(n>0)goTown(n,curKind);});
 let fading=false;const fadeEl=document.getElementById('fade');
-function goTown(n,k){if(fading||traveling)return;calmT=0;fading=true;fadeEl.style.transition='opacity .7s ease';fadeEl.style.opacity=1;setTimeout(()=>{swapTown(n,k);setTimeout(()=>{fadeEl.style.transition='opacity 1.6s ease';fadeEl.style.opacity=0;fading=false;},120);},720);}
+function goTown(n,k){if(fading||traveling)return;calmT=0;fading=true;fadeEl.style.transition='opacity .7s ease';fadeEl.style.opacity=1;setTimeout(()=>{swapTown(n,k);const open=()=>{if(compileBusy()){setTimeout(open,60);return;}setTimeout(()=>{fadeEl.style.transition='opacity 1.6s ease';fadeEl.style.opacity=0;fading=false;},120);};open();},720);}
 /* 空の映り込み: 霧の色（地平）・天頂・地面・太陽/月の方向から小さな空を作り、材質に映す。数秒ごとに作り直す */
 const envU={zen:{value:new T.Color()},hor:{value:new T.Color()},gnd:{value:new T.Color()},sun:{value:new T.Vector3(0,1,0)},sunC:{value:new T.Color()}};
 const envS=new T.Scene();envS.add(new T.Mesh(new T.SphereGeometry(10,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:envU,
@@ -3070,11 +3259,21 @@ function envUpdate(){try{if(!pmrem)pmrem=new T.PMREMGenerator(renderer);const f=
   envU.hor.value.copy(f);envU.zen.value.copy(f).multiply(new T.Color(.62,.74,1.08)).multiplyScalar(.9);envU.gnd.value.copy(f).multiplyScalar(.32);
   envU.sun.value.copy(P.day>.15?sd:new T.Vector3(-sd.x,Math.abs(sd.y)+.3,-sd.z).normalize());envU.sunC.value.setRGB(1,.92,.8).multiplyScalar(.15+P.day*.85);
   const rt=pmrem.fromScene(envS,0,.1,100);if(envRT)envRT.dispose();envRT=rt;scene.environment=rt.texture;scene.environmentIntensity=envK;}catch(err){console.warn('env',err);}}
-let compiling=0,compileAt=0;let compileTok=0;function precompile(){if(!renderer.compile)return;const tok=++compileTok;compiling=1;compileAt=performance.now();let mats;try{mats=renderer.compile(scene,camera);}catch(err){compiling=0;return;}
-  /* three の compileAsync は、待っている間にワールドを切り替えると捨てた素材を調べて止まるので、自前で安全に待つ */
-  const props=renderer.properties,chk=()=>{if(tok!==compileTok)return;try{for(const m of mats){const pr=props.get(m),pg=pr&&pr.currentProgram;if(!pg||typeof pg.isReady!=='function'||pg.isReady())mats.delete(m);}}catch(err){mats.clear();}
-    if(!mats.size||performance.now()-compileAt>4000){compiling=0;return;}setTimeout(chk,16);};setTimeout(chk,0);}
-function swapTown(n,k){envDirty=1;yaw=pitch=vYaw=vPitch=0;curKind=k||'harbor';seed=FIXED_SEED[curKind]||n;clearWorld();clearFx();clearFx3d();consLines.length=0;info=build(curKind,seed);addGate();walkerReset();collectPickables();musicSeed=seed;skyText();try{history.replaceState(null,'','#'+curKey());}catch(e){}switchSound();mediaMeta();refreshSaveBtn();recordHistory();if(!shelf.hidden)renderCards();richShadows();precompile();}
+/* 素材のシェーダーを、描く前に裏でまとめて用意する。用意ができるまで描画を止め、進み具合を知らせる。
+   これをしないと、最初の1コマが全部のシェーダーを1つずつ待ち、画面が数十秒固まる。
+   豊かな描画は別の絵（後処理の下絵）へ描くので、その絵を選んだ状態で用意しないと、違う組み合わせを作ってしまい二度手間になる */
+let compiling=0,compileAt=0,compileCap=0,compileTok=0;const holdEl=document.getElementById('hold');
+const compileBusy=()=>compiling&&performance.now()-compileAt<compileCap;
+function precompile(cap,onP){return new Promise(done=>{if(!renderer.compile){done();return;}const tok=++compileTok;compiling=1;compileAt=performance.now();compileCap=cap||20000;
+  const end=()=>{if(tok===compileTok){compiling=0;if(!booting&&tripT&&tripT.t0)tripT.t0+=performance.now()-compileAt;holdEl.classList.remove('on');}done();};
+  const rt0=renderer.getRenderTarget();try{renderer.setRenderTarget(post&&qualLevel==='rich'&&standby==='none'?post.c.readBuffer:null);renderer.compile(scene,camera);}catch(err){console.warn('compile',err);renderer.setRenderTarget(rt0);end();return;}renderer.setRenderTarget(rt0);
+  let left=(renderer.info.programs||[]).filter(p=>!p.mlOK);const all=left.length;
+  const chk=()=>{if(tok!==compileTok){done();return;}const t0=performance.now();
+    try{left=left.filter(p=>{if(performance.now()-t0>14||!p.isReady())return true;p.getUniforms();p.getAttributes();p.mlOK=true;
+      /* three が持つ種類の素材は、次の世界でも同じ物を使うので捨てずに取っておく */if(p.type!=='ShaderMaterial'&&p.type!=='RawShaderMaterial')p.usedTimes++;return false;});}catch(err){left=[];}
+    if(onP)onP(all-left.length,all);else if(performance.now()-compileAt>500&&left.length){holdEl.textContent='景色を用意しています';holdEl.classList.add('on');}
+    if(!left.length||performance.now()-compileAt>compileCap){end();return;}setTimeout(chk,16);};setTimeout(chk,0);});}
+function swapTown(n,k){envDirty=1;yaw=pitch=vYaw=vPitch=0;curKind=k||'harbor';seed=FIXED_SEED[curKind]||n;clearWorld();clearFx();clearFx3d();consLines.length=0;info=build(curKind,seed);renderer.shadowMap.needsUpdate=true;addGate();walkerReset();collectPickables();musicSeed=seed;skyText();try{history.replaceState(null,'','#'+curKey());}catch(e){}switchSound();mediaMeta();refreshSaveBtn();recordHistory();if(!shelf.hidden)renderCards();richShadows();precompile();}
 async function recordHistory(){return;const sd=seed,kd=curKind;const same=()=>sd===seed&&kd===curKind;await new Promise(r=>setTimeout(r,2500));if(!same())return;const thumb=await snapshot();if(!same())return;
   await store.put('hist',{seed:sd,kind:kd,name:document.getElementById('name').textContent,savedAt:Date.now(),thumb});
   const h=await store.list('hist');for(const x of h.slice(40))await store.del('hist',recKey(x));if(!shelf.hidden)renderCards();}
@@ -3107,11 +3306,11 @@ document.getElementById('f-import').addEventListener('change',async e=>{const f=
     const mergeList=(k,key)=>{const cur=(()=>{try{return JSON.parse(localStorage.getItem('town.'+k)||'[]');}catch(e){return [];}})(),seen=new Set(cur.map(x=>key(x)));(o[k]||[]).forEach(x=>{if(!seen.has(key(x)))cur.push(x);});cur.sort((a,b)=>(b.savedAt||b.at||0)-(a.savedAt||a.at||0));localStorage.setItem('town.'+k,JSON.stringify(cur.slice(0,80)));};
     mergeList('hist',x=>(x.kind||'harbor')+':'+x.seed);mergeList('m.ring',x=>x.at);mergeList('m.trip',x=>x.at);
     const g=growLS(),g2=o.grow||{};Object.keys(g2).forEach(k=>{g[k]=Math.max(g[k]||0,g2[k]);});localStorage.setItem('town.grow',JSON.stringify(g));
-    shardMerge(o.shards);if(!shardSave())throw 0;shardSync();
+    const had=shardAll();shardMerge(o.shards);if(!shardSave())throw 0;shardSync();if(!had&&shardAll())setTimeout(inviteShow,1500);
     const pn=new Set(pinLS().concat(o.pin||[]));localStorage.setItem('town.pin',JSON.stringify([...pn]));
     msg.textContent='読み込みました。記録を合わせました。';await loadPins();renderCards();loadRings();if(info.sapling)info.sapling.set(growLevel());}catch(err){msg.textContent='読み込めませんでした。このアプリで書き出したファイルを選んでください。';}e.target.value='';});
 const linkEl=document.getElementById('share-link');
-document.getElementById('b-link').addEventListener('click',async()=>{const url=location.href.split('#')[0]+'#'+curKey();linkEl.textContent=url;
+document.getElementById('b-link').addEventListener('click',async()=>{const u=new URL(location.href);u.searchParams.delete('dev');/* 点検の印は渡さない（受け取った人が裏の世界に入れてしまうため） */u.hash=curKey();const url=u.href;linkEl.textContent=url;
   try{await navigator.clipboard.writeText(url);linkEl.textContent='コピーしました: '+url;}catch(e){linkEl.textContent='自動でコピーできませんでした。選択してコピーしてください: '+url;}});
 document.getElementById('b-img').addEventListener('click',async()=>{const b=document.getElementById('b-img');b.disabled=true;b.textContent='作成中…';
   try{const dl=(window.claude&&claude.use)?await claude.use('downloads'):null;const blob=await fullshot();if(!blob)throw 0;
@@ -3119,7 +3318,7 @@ document.getElementById('b-img').addEventListener('click',async()=>{const b=docu
     else{linkEl.textContent='この表示では画像を保存できません。画面のスクリーンショットをお使いください。';b.textContent='画像として保存';}}
   catch(e){b.textContent='画像として保存';if(e&&e.code!=='cancelled')linkEl.textContent='画像を保存できませんでした。';}
   finally{b.disabled=false;setTimeout(()=>{b.textContent='画像として保存';},3000);}});
-window.addEventListener('hashchange',()=>{const m=(location.hash||'').slice(1).match(/^(?:(desert|reef|snow|sky|forest|mirror|green)-)?(\d+)$/);if(m){const k=m[1]||'harbor',n=parseInt(m[2],10);if(k!==curKind)goTown(n,k);}});
+window.addEventListener('hashchange',()=>{const m=(location.hash||'').slice(1).match(/^(?:(desert|reef|snow|sky|forest|mirror|green|echo)-)?(\d+)$/);if(m&&(m[1]!=='echo'||echoOpen()||shardAll())){const k=m[1]||'harbor',n=parseInt(m[2],10);if(k!==curKind)goTown(n,k);}});
 /* ================= 画面を閉じても鳴る音（繰り返し音源） ================= */
 /* 「画面を閉じても鳴らす」（音を先に書き出して<audio>で流す）は、利用者が設定で選んだときだけ使う（初期値はオフ）。
    選んでいない人の画面が隠れたら、音を止める（電池と発熱のため。下の visibilitychange）。
@@ -3140,7 +3339,7 @@ function applyGrain(){document.body.classList.toggle('nograin',!grainOn);}applyG
 segBind('seg-grain',()=>grainOn,v=>{grainOn=v;applyGrain();saveSettings();});
 /* 描画の軽さ: 影を切り、解像度を抑える。遅い端末では自動で切り替える */
 let qualLight=qualLevel==='light',qualManual=!qualAuto,lowRes=false;/* lowRes: 軽いでも遅いときに、自動でだけ下げる解像度（設定の段には出さない） */
-function applyQuality(){qualLight=qualLevel==='light';const gk=grassK();scene.traverse(o=>{const u=o.userData;if(u.grassN){o.count=Math.min(u.grassN,Math.round(u.grassFull*gk));o.visible=o.count>0;}});renderer.shadowMap.enabled=!qualLight;if(qualLevel==='rich')initPost();richShadows();scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.needsUpdate=true;});});applyPower();}
+function applyQuality(){qualLight=qualLevel==='light';const gk=grassK();scene.traverse(o=>{const u=o.userData;if(u.grassN){o.count=Math.min(u.grassN,Math.round(u.grassFull*gk));o.visible=o.count>0;}});renderer.shadowMap.enabled=!qualLight;if(qualLevel==='rich')postReady();richShadows();scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.needsUpdate=true;});});applyPower();}
 {const g=document.getElementById('seg-qual'),paint=()=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.q===qualLevel)));g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.q!==qualLevel){qualLevel=b.dataset.q;qualManual=true;lowRes=false;applyQuality();saveSettings();if(qualLevel==='rich')toast('豊かな描画にしました。木や草の量は次のワールドから増えます');}paint();}));paint();window.__qualPaint=paint;}
 let fpsAcc=0,fpsN=0,fpsAt=0,fpsDone=qualManual;
 function qualStepDown(){let msg;
@@ -3149,7 +3348,7 @@ function qualStepDown(){let msg;
   else if(!lowRes){lowRes=true;msg='この端末に合わせて描画の細かさを下げました。設定の「描画」で戻せます';}
   else return false;
   applyQuality();window.__qualPaint&&window.__qualPaint();toast(msg);return true;}
-if(qualLevel==='rich')initPost();
+if(qualLevel==='rich')postReady();
 const volpop=document.getElementById('volpop'),bVol=document.getElementById('b-vol'),vol2=document.getElementById('vol2');function syncVol(){vol2.value=Math.round(vol*100);document.getElementById('vol2-v').textContent=Math.round(vol*100);const v=document.getElementById('vol');if(v)v.value=Math.round(vol*100);}
 function setVolPop(on){volpop.hidden=!on;bVol.setAttribute('aria-pressed',on);if(on){placeTune();syncVol();}}
 bVol.addEventListener('click',()=>setVolPop(volpop.hidden));vol2.addEventListener('input',e=>{vol=e.target.value/100;if(ac&&soundOn)master.gain.setTargetAtTime(vol*1.1,ac.currentTime,.1);loopEl.volume=Math.min(1,vol);document.getElementById('vol2-v').textContent=e.target.value;const v=document.getElementById('vol');if(v)v.value=e.target.value;saveSettings();});
@@ -3200,7 +3399,7 @@ function setSoundLabel(txt){bS.setAttribute('aria-checked',String(soundOn));bS.c
 function mediaMeta(){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:document.getElementById('name').textContent,artist:KIND_NAME[curKind],album:'まぼろし線'});
   navigator.mediaSession.setActionHandler('play',()=>{if(!soundOn)toggleSound();});navigator.mediaSession.setActionHandler('pause',()=>{if(soundOn)toggleSound();});
   navigator.mediaSession.setActionHandler('nexttrack',()=>goTown(10000+Math.floor(Math.random()*89999),curKind));}catch(e){}}
-function toggleSound(){soundOn=!soundOn;if(soundOn)coachHit('sound');
+function toggleSound(){soundOn=!soundOn;setTimeout(saveStart,0);if(soundOn)coachHit('sound');
   if(soundOn){if(!startAudio(true)&&!bgOn){soundOn=false;setSoundLabel('この端末では音を出せません');return;}
     if(bgOn){const ready=loopUrl&&loopKey===loopKeyNow();if(!ready){loopEl.src=SILENT;}else if(loopEl.src!==loopUrl)loopEl.src=loopUrl;playLoop();if(ready){stopAudio(true);setTimeout(()=>{if(soundOn&&!ac)startAudio(false);},950);}else ensureLoop();}}
   else{stopAudio(false);loopEl.pause();/* 音を消したあとは音の仕組みごと止める（消音のまま動き続けないように） */setTimeout(()=>{if(soundOn)return;try{if(ac)ac.suspend();if(fxAc)fxAc.suspend();}catch(e){}},900);}
@@ -3251,7 +3450,7 @@ const sbPanel=document.getElementById('standbyp'),bSb=document.getElementById('b
 const setSb=on=>{if(on)closePanels();sbPanel.hidden=!on;bSb.setAttribute('aria-pressed',on);if(on)placeTune();};
 bSb.addEventListener('click',()=>setSb(sbPanel.hidden));document.getElementById('standbyp-close').addEventListener('click',()=>setSb(false));
 sbPanel.querySelectorAll('.wopt').forEach(b=>b.addEventListener('click',()=>{setSb(false);enterStandby(b.dataset.mode);}));
-function closePanels(){[['tune','b-tune'],['shelf','b-shelf'],['worlds','b-new'],['standbyp','b-standby'],['help','b-help'],['volpop','b-vol']].forEach(([p,b])=>{if(p==='help')document.body.classList.remove('helpopen');const e=document.getElementById(p);if(e&&!e.hidden){e.hidden=true;document.getElementById(b).setAttribute('aria-pressed',false);}});}
+function closePanels(){[['tune','b-tune'],['shelf','b-shelf'],['worlds','b-new'],['standbyp','b-standby'],['help','b-help'],['volpop','b-vol'],['bag','b-bag']].forEach(([p,b])=>{if(p==='help')document.body.classList.remove('helpopen');const e=document.getElementById(p);if(e&&!e.hidden){e.hidden=true;document.getElementById(b).setAttribute('aria-pressed',false);}});}
 /* 設定の追加項目 */
 const gbr=document.getElementById('glance-br');
 const paintSegBg=segBind('seg-bg',()=>bgOn,v=>{bgOn=v;bgChosen=true;saveSettings();applyBg();paintBg();toast(v?'画面を閉じても音を鳴らし続けます':'画面を閉じたら音を止めます');});
@@ -3262,28 +3461,37 @@ gbr.value=Math.round(glanceBright*100);gbr.addEventListener('input',()=>{glanceB
 
 [['tempo',()=>tempoK],['strange',()=>strangeP],['timbre',()=>timbre],['pad',()=>padG]].forEach(([id,f])=>{const el=document.getElementById(id);const val=String(f());if([...el.options].some(o=>o.value===val))el.value=val;});document.getElementById('vol').value=Math.round(vol*100);
 let calmT=0;const wake=e=>{calmT=0;if(document.body.classList.contains('calm')){document.body.classList.remove('calm');if(e&&e.type==='pointerdown'&&e.pointerType!=='mouse')calmWoke=performance.now();}};['pointermove','pointerdown','keydown','wheel'].forEach(ev=>window.addEventListener(ev,wake,{passive:true,capture:true}));
-(()=>{const vp=document.getElementById('volpop'),mo=new MutationObserver(()=>{if(['tune','shelf','worlds','standbyp','help'].some(id=>!document.getElementById(id).hidden))vp.hidden=true;});['tune','shelf','worlds','standbyp','help'].forEach(id=>mo.observe(document.getElementById(id),{attributes:true,attributeFilter:['hidden']}));})();
-const anyPanel=()=>['tune','shelf','worlds','standbyp','help','volpop'].some(id=>!document.getElementById(id).hidden);
+(()=>{const vp=document.getElementById('volpop'),mo=new MutationObserver(()=>{if(['tune','shelf','worlds','standbyp','help','bag'].some(id=>!document.getElementById(id).hidden))vp.hidden=true;});['tune','shelf','worlds','standbyp','help','bag'].forEach(id=>mo.observe(document.getElementById(id),{attributes:true,attributeFilter:['hidden']}));})();
+/* メニュー: 中のボタンを押したら閉じる。画面（設定など）が開いているあいだは、同じボタンが「閉じる」になる */
+const bMenu=document.getElementById('b-menu'),ctlEl=document.getElementById('ctl');let menuOn=false,menuSay='';
+function setMenu(on){menuOn=on;document.body.classList.toggle('menu',on);bMenu.setAttribute('aria-expanded',on);menuPaint();placeTune();}
+function menuPaint(){const t=menuOn||anyPanel()?'閉じる':'メニュー';if(t===menuSay)return;menuSay=t;bMenu.querySelector('.lb').textContent=t;bMenu.querySelector('path').setAttribute('d',t==='閉じる'?'M3 1l10 10M13 1L3 11':'M1 1.5h14M1 6h14M1 10.5h14');}
+bMenu.addEventListener('click',()=>{if(menuOn)setMenu(false);else if(anyPanel())closePanels();else setMenu(true);menuPaint();});
+ctlEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!menuOn||!b||b===bMenu||b.id==='b-sound')return;setMenu(false);bMenu.focus({preventScroll:true});});
+canvas.addEventListener('pointerdown',()=>{if(menuOn)setMenu(false);});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOn)setMenu(false);});
+const anyPanel=()=>['tune','shelf','worlds','standbyp','help','volpop','bag'].some(id=>!document.getElementById(id).hidden);
 const tgt=new T.Vector3(),v=new T.Vector3(),camPos=new T.Vector3(),wp=new T.Vector3(),wd=new T.Vector3(),wq=new T.Vector3(),wl=new T.Vector3(),U3=new T.Vector3(),ld=new T.Vector3();let last=performance.now(),t=0,idleK=0,driftAz=0;
 function nextFrame(){const pw=POWER[standby];if(pw.fps<20)setTimeout(()=>requestAnimationFrame(frame),1000/pw.fps);else requestAnimationFrame(frame);}
-let frameErr=0,frameAt=performance.now(),wdAt=performance.now();setInterval(()=>{const n=performance.now();if(n-wdAt>2500)frameAt=n;wdAt=n;if(document.visibilityState==='visible'&&standby==='none'&&n-frameAt>6000){frameAt=n+60000;const f=document.getElementById('fail');f.textContent='描画が止まりました。読み込み直します…';f.hidden=false;setTimeout(()=>location.reload(),1500);}},1000);
+let booting=true;let frameErr=0,frameAt=performance.now(),wdAt=performance.now();setInterval(()=>{const n=performance.now();if(n-wdAt>2500)frameAt=n;wdAt=n;if(document.visibilityState==='visible'&&standby==='none'&&n-frameAt>6000){frameAt=n+60000;const f=document.getElementById('fail');f.textContent='描画が止まりました。読み込み直します…';f.hidden=false;setTimeout(()=>location.reload(),1500);}},1000);
 function frame(now){frameAt=performance.now();try{frameBody(now);}catch(err){if(frameErr++<5)console.error('frame',err);nextFrame();}}
 function frameBody(now){
   if(standby==='audio')return;const pw=POWER[standby];
+  if(booting||compileBusy()){last=now;nextFrame();return;}/* 用意ができるまで、時間も止めておく（旅の途中なら、続きから動き出す） */
   if(pw.fps<60&&pw.fps>=20&&now-lastDraw<1000/pw.fps-4){requestAnimationFrame(frame);return;}lastDraw=now;
   if(standby!=='none'){tpx=Math.sin(t*.013)*.12;tpy=Math.cos(t*.011)*.08;}if(++drawCount%(standby==='none'?3:20)===0)renderer.shadowMap.needsUpdate=true;
   const dt=Math.max(0,Math.min(pw.fps<20?.3:.1,(now-last)/1000));last=now;t+=dt;WIND.value=t;CSK.value=(CSHADE[curKind]||0)*palette(tod).day;const want=readTod();tod+=(want-tod)*Math.min(1,dt*.8);if(Math.abs(want-tod)>6)tod=want;
   skyK+=((skyOn?1:0)-skyK)*Math.min(1,dt*1.6);px+=(tpx-px)*dt*2;py+=(tpy-py)*dt*2;
   const k=skyK*skyK*(3-2*skyK);
-  walkerUpdate(dt,t);fxUpdate(dt);fx3dUpdate(dt,t);calmT+=dt;tripTick(dt);coachEl.classList.toggle('under',anyPanel());{const sh=((skyOn&&skyK>.6)||(!skyOn&&pitch>.6&&!resetLook))&&!anyPanel()&&!traveling&&standby==='none';if(sh===skydownEl.hidden){skydownEl.hidden=!sh;if(sh){const bb=document.getElementById('bar');skydownEl.style.bottom=((bb?bb.offsetHeight:90)+14)+'px';}}}if(calmT>=9&&standby==='none'&&!anyPanel()&&!traveling&&!document.body.classList.contains('coaching')&&document.getElementById('tripchip').hidden&&!document.body.classList.contains('calm')&&!document.querySelector('#bar :focus'))document.body.classList.add('calm');
+  walkerUpdate(dt,t);fxUpdate(dt);fx3dUpdate(dt,t);calmT+=dt;tripTick(dt);coachEl.classList.toggle('under',anyPanel());menuPaint();{const sh=((skyOn&&skyK>.6)||(!skyOn&&pitch>.6&&!resetLook))&&!anyPanel()&&!traveling&&standby==='none';if(sh===skydownEl.hidden){skydownEl.hidden=!sh;if(sh){const bb=document.getElementById('bar');skydownEl.style.bottom=((bb?bb.offsetHeight:90)+14)+'px';}}}if(calmT>=9&&standby==='none'&&!anyPanel()&&!traveling&&!document.body.classList.contains('coaching')&&document.getElementById('tripchip').hidden&&!document.body.classList.contains('calm')&&!document.querySelector('#bar :focus'))document.body.classList.add('calm');
   if(!ptr||ptr.mode!=='look'){yaw+=vYaw;pitch=Math.max(-.55,Math.min(1.1,pitch+vPitch));vYaw*=.9;vPitch*=.9;}
-  if(resetLook){yaw*=.92;pitch*=.92;if(Math.abs(yaw)<.002&&Math.abs(pitch)<.002){yaw=pitch=0;resetLook=false;}}
+  if(resetLook){pitch*=.92;if(Math.abs(pitch)<.002){pitch=0;if(!yaw)resetLook=false;}}
   const U=info.up,c0=info.cam,azU=Math.atan2(U[0]-c0[0],U[2]-c0[2]),elU=Math.atan2(U[1]-c0[1],Math.hypot(U[0]-c0[0],U[2]-c0[2]));
   idleK+=((walker.mode==='idle'&&!ptr?1:0)-idleK)*Math.min(1,dt*.35);driftAz+=((Math.sin(t*.043)*.07+Math.sin(t*.017)*.05)*idleK-driftAz)*Math.min(1,dt*1.5);const az=walker.az+angD(azU,walker.az)*k*.5-yaw-px*.35+driftAz,el=Math.max(-1.2,Math.min(1.45,walker.el+(elU-walker.el)*k+pitch-py*.2));
   camera.position.set(walker.pos.x,walker.pos.y+Math.sin(walker.dist*2.4)*.05*Math.min(1,walker.v)+Math.sin(t*.4)*.03,walker.pos.z);
   ld.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));camera.lookAt(camera.position.x+ld.x,camera.position.y+ld.y,camera.position.z+ld.z);if(DEV.cam){camera.position.copy(DEV.cam.p);camera.lookAt(DEV.cam.l);}
   setListener(ac);setListener(fxAc);
-  {const V=tripT&&tripT.v,I=V&&V.userData.interior;if(I&&V.parent){cabinLight.intensity=.7;cabinLight.position.copy(I.userData.lampAt);I.localToWorld(cabinLight.position);}else cabinLight.intensity=0;}try{tick(t,dt,skyK);}catch(err){if(frameErr++<5)console.error('tick',err);}if(envDirty||now-envAt>9000){envAt=now;envDirty=0;envUpdate();}tripFog();dbSync();if(dboard.pending)dbUpload();{const uk=Math.max(0,Math.min(1,(-camera.matrixWorld.elements[9]-.22)/.25)),nt=tod<6.5||tod>18.5;consLines.forEach(c=>{c.m.opacity=Math.max(c.m.opacity,uk*(c.always||nt?.62:.48));});}if(!(compiling&&performance.now()-compileAt<4000)){if(post&&qualLevel==='rich'&&standby==='none'){post.bl.strength=BLOOM[curKind]||.3;post.bl.threshold=.8+1.5*palette(tod).day;postTick();post.c.render();}else renderer.render(scene,camera);}tripFogEnd();if(standby==='none')grainTick(now);
+  {const V=tripT&&tripT.v,I=V&&V.userData.interior;if(I&&V.parent){cabinLight.intensity=.7;cabinLight.position.copy(I.userData.lampAt);I.localToWorld(cabinLight.position);}else cabinLight.intensity=0;}try{tick(t,dt,skyK);}catch(err){if(frameErr++<5)console.error('tick',err);}if(envDirty||now-envAt>9000){envAt=now;envDirty=0;envUpdate();}tripFog();dbSync();if(dboard.pending)dbUpload();{const uk=Math.max(0,Math.min(1,(-camera.matrixWorld.elements[9]-.22)/.25)),nt=tod<6.5||tod>18.5;consLines.forEach(c=>{c.m.opacity=Math.max(c.m.opacity,uk*(c.always||nt?.62:.48));});}{if(post&&qualLevel==='rich'&&standby==='none'){post.bl.strength=BLOOM[curKind]||.3;post.bl.threshold=.8+1.5*palette(tod).day;postTick();post.c.render();}else renderer.render(scene,camera);}tripFogEnd();if(standby==='none')grainTick(now);
   /* 遅い端末では、6秒ずつ測って、平均が毎秒30枚を下回るたびに一段ずつ軽くする（豊か→ふつう→軽い→解像度を下げる）。設定で選んだ人には触らない。上げ直しはしない（行ったり来たりしないように） */
   if(!fpsDone&&!qualManual&&standby==='none'&&!document.hidden&&t>5){/* dtは遅い端末で頭打ちになるので、実際の時間で測る。準備の一時停止は.5秒までに数える */const now=performance.now();fpsAcc+=fpsAt?Math.min(.5,(now-fpsAt)/1000):dt;fpsAt=now;fpsN++;if(fpsAcc>6){const avg=fpsN/fpsAcc;fpsAcc=0;fpsN=0;if(avg<30)fpsDone=!qualStepDown();}}
   if(fullReq){const f=fullReq;fullReq=null;try{renderer.domElement.toBlob(b=>f(b),'image/png');}catch(e){f(null);}}
@@ -3303,6 +3511,7 @@ const TRIP={
   mirror:[{on:['train'],to:'desert',st:'train',v:'水上の電車に乗る',w:'電車',hint:'電車'},{on:['whale'],to:'sky',st:'glide',v:'鯨と空へのぼる',w:'鯨',hint:'鯨'},{on:['water'],to:'reef',st:'dive',v:'舟で水鏡の下へ潜る',w:'潜る',hint:'水鏡'}],
   desert:[{on:['caravan'],to:'mirror',st:'walk',v:'隊商についていく',w:'隊商',hint:'隊商'},{on:['ring'],to:'snow',st:'warp',v:'星の環をくぐる',w:'環',hint:'光の環'},{on:['ruin'],to:'reef',st:'warp',v:'遺跡の門をくぐる',w:'門',hint:'遺跡'}],
   reef:[{on:['sky'],to:'harbor',st:'surface',v:'舟に引かれて水面へ',w:'浮かぶ',hint:'上の水面'},{on:['whale'],to:'mirror',st:'surface',v:'鯨と浮かび上がる',w:'鯨',hint:'鯨'},{on:['ruin'],to:'desert',st:'warp',v:'遺跡の門をくぐる',w:'門',hint:'遺跡'}]};
+Object.defineProperty(TRIP,'echo',{value:['harbor','snow','forest'].map(to=>({on:['train'],to,st:'train',v:'汽車で帰る',w:'汽車',hint:'汽車'}))});
 /* 乗り物ごとの動き。pick: 迎えが来る（どこから・何秒）, dep: 出発, arr: 到着, haze: 霧の色, fx: 道中に湧く粒 */
 const TSTY={
   train:{veh:'train',pick:{side:30,fw:70,up:0,dur:5.5,snd:'whistle',cap:'汽車が来ました'},ride:{fw:-3,up:-4.2},stop:{fw:9,up:-3.4},dep:{fw:95,up:0,el:-.02,dur:5.4,acc:true},arr:{fw:-70,up:0,el:0,dur:6},haze:[.55,.48,.5],mixK:.45,fx:'seeds',snd:'whistle',word:'汽車に乗って'},
@@ -3313,9 +3522,10 @@ const TSTY={
   glide:{veh:'whale',pick:{side:48,fw:60,up:12,dur:6,snd:'whale',cap:'空鯨が寄ってきました'},ride:{fw:-1,up:-4.6},stop:{fw:12,up:-2.5},dep:{fw:80,up:14,el:.12,dur:5.4,acc:true},arr:{fw:-60,up:10,el:.05,dur:6},haze:[.82,.8,.92],mixK:.55,fx:'petals',snd:'whale',word:'鯨の背に乗って'},
   walk:{veh:'lanterns',pick:{side:0,fw:0,up:0,dur:3.6,snd:'hum',cap:'小道に灯りがともりました'},ride:{fw:0,up:0},dep:{fw:34,up:0,el:-.04,dur:5.6},arr:{fw:-28,up:0,el:-.04,dur:6},haze:[.5,.45,.42],mixK:.4,fx:'fireflies',snd:'hum',word:'歩いて'},
   warp:{veh:'ring',pick:{side:0,fw:6,up:16,dur:3.8,snd:'moon',cap:'光の環が下りてきました'},ride:{fw:0,up:0},dep:{fw:26,up:3,el:.1,dur:4.6},arr:{fw:-16,up:2,el:.05,dur:5.5},haze:[.86,.8,.98],mixK:.7,fx:'aura',snd:'moon',word:'光をくぐって'}};
-const MAPPOS={sky:[160,52],snow:[58,118],forest:[262,118],harbor:[70,212],mirror:[250,212],reef:[112,286],desert:[208,286],green:[160,168]};
+const MAPPOS={sky:[160,52],snow:[58,118],forest:[262,118],harbor:[70,212],mirror:[250,212],reef:[112,286],desert:[208,286],green:[160,168]};Object.defineProperty(MAPPOS,'echo',{value:[160,232]});
 /* 海図の絵柄（線画） */
 const MAPICON={
+  echo:'<path d="M0 -13 C3 -6 8 -2 8 4 A8 8 0 0 1 -8 4 C-8 -2 -3 -6 0 -13z"/><path d="M-4 6 h8 M-4 3 h8"/><path d="M-13 13 q6 -3 13 0 t13 0"/>',
   harbor:'<path d="M-5 7 l2 -14 h6 l2 14z"/><path d="M-3 -7 h6"/><circle cx="9" cy="-9" r="3.2"/><path d="M-13 9 q3 -2 6 0 t6 0 t6 0 t6 0"/>',
   desert:'<circle cx="0" cy="-3" r="5"/><ellipse cx="0" cy="-3" rx="10" ry="2.6" transform="rotate(-18)"/><path d="M-13 9 q6 -5 12 -1 q6 4 14 -2"/>',
   reef:'<path d="M-9 4 a9 9 0 0 1 18 0"/><path d="M-11 4 h22"/><circle cx="-4" cy="-8" r="1.2"/><circle cx="2" cy="-11" r="1.6"/><circle cx="7" cy="-6" r="1"/><path d="M-12 9 q4 -2 8 0 t8 0 t8 0"/>',
@@ -3326,9 +3536,9 @@ const MAPICON={
   green:'<path d="M-11 8 v-9 a11 9 0 0 1 22 0 v9 z"/><path d="M0 8 v-18 M-11 2 h22 M-6 8 v-12 M6 8 v-12"/><path d="M-3 8 q0 -6 3 -8 q3 2 3 8" opacity=".6"/>'};
 /* ================= 鉄道: 七つの世界は一本の線路でつながっている ================= */
 /* 駅で待ち、来た汽車に乗り、車窓が移り変わり、次の駅で降りる。幕は使わない。 */
-const RAIL={period:240,minWait:14,maxWait:70,off:{harbor:0,green:18,snow:37,reef:74,sky:111,forest:148,mirror:185,desert:222}};
+const RAIL={period:240,minWait:14,maxWait:70,off:{harbor:0,green:18,snow:37,reef:74,sky:111,forest:148,mirror:185,desert:222,echo:0}};
 const RAILCAR={harbor:{body:0x2a3340,roof:0x1b2230,win:0xffc878,lamp:0xffe0a0},snow:{body:0x1f3a2e,roof:0x15241c,win:0xffc878,lamp:0xffe0a0},reef:{body:0x3b6b74,roof:0x2a4f58,win:0xbff6ff,lamp:0xcafcff,glass:true},
-  sky:{body:0xe8ecf4,roof:0xcfd6e2,win:0xfff2c8,lamp:0xffffff},forest:{body:0x3a4a2e,roof:0x26321e,win:0xd8ff9a,lamp:0xe0ff8a},mirror:{body:0xece6dc,roof:0xd8d2c8,win:0xdcd4ff,lamp:0xffffff},desert:{body:0x2b2540,roof:0x1b1830,win:0xffd8a0,lamp:0xffe6b0},green:{body:0x2e4a3a,roof:0x1e3028,win:0xffd8a8,lamp:0xffe0b0}};
+  sky:{body:0xe8ecf4,roof:0xcfd6e2,win:0xfff2c8,lamp:0xffffff},forest:{body:0x3a4a2e,roof:0x26321e,win:0xd8ff9a,lamp:0xe0ff8a},mirror:{body:0xece6dc,roof:0xd8d2c8,win:0xdcd4ff,lamp:0xffffff},desert:{body:0x2b2540,roof:0x1b1830,win:0xffd8a0,lamp:0xffe6b0},green:{body:0x2e4a3a,roof:0x1e3028,win:0xffd8a8,lamp:0xffe0b0},echo:{body:0x3a3f5c,roof:0x262a40,win:0xffe2b0,lamp:0xfff0d0}};
 const hazeEl=document.getElementById('veil'),capEl=document.getElementById('tripcap'),chipEl=document.getElementById('tripchip');
 /* 乗っている間はいつでも降りられる。出発してすぐなら乗った駅のホームへ戻り、それより後なら霧の中で次の駅へ着く */
 const offEl=document.createElement('button');offEl.type='button';offEl.id='getoff';offEl.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 8l-4 4 4 4M6 12h9"/></svg><span>汽車を降りる</span>';document.body.appendChild(offEl);offEl.addEventListener('click',()=>getOff());
@@ -3348,7 +3558,7 @@ let traveling=false,tripT=null,tripAuto=false,arrivedAt=performance.now(),chipT=
 try{tourOn=localStorage.getItem('town.tour')==='1';}catch(e){}
 const hazeCol=new T.Color(),hazeTint=new T.Color();
 try{tripAuto=localStorage.getItem('town.tripAuto')==='1';}catch(e){}
-function edgeTo(from,to){return (TRIP[from]||[]).find(x=>x.to===to)||null;}
+function edgeTo(from,to){if(to==='echo')return {on:['train'],to:'echo',st:'train',v:'まぼろし駅ゆき',w:'汽車',hint:'汽車'};return (TRIP[from]||[]).find(x=>x.to===to)||null;}
 function routeTo(from,to){const prev={[from]:null},q=[from];while(q.length){const a=q.shift();if(a===to)break;(TRIP[a]||[]).forEach(e=>{if(!(e.to in prev)){prev[e.to]=a;q.push(e.to);}});}
   if(!(to in prev))return [];const path=[];let c=to;while(prev[c]){path.unshift(edgeTo(prev[c],c));c=prev[c];}return path;}
 function setCap(a,b){capEl.innerHTML='<span class="tc-v"></span><span class="tc-to"></span>';capEl.querySelector('.tc-v').textContent=a;capEl.querySelector('.tc-to').textContent=b||'';const ph=tripT&&tripT.ph,sk=(ph==='wait'||ph==='dep'||ph==='between'||ph==='arr')&&standby==='none';if(sk){const b2=document.createElement('button');b2.type='button';b2.className='tc-skip';b2.textContent=ph==='wait'?(tripT.hurry?'早めています':'汽車を早める'):'先へ進む';if(ph==='wait'&&tripT.hurry){b2.disabled=true;b2.setAttribute('aria-disabled','true');}b2.addEventListener('click',railSkip);if(ph==='wait'&&!tripT.see){const row=document.createElement('div');row.className='tc-row';const b3=document.createElement('button');b3.type='button';b3.className='tc-skip';b3.textContent='見送る';b3.addEventListener('click',seeOff);row.append(b2,b3);capEl.appendChild(row);}else capEl.appendChild(b2);}capEl.classList.add('on');}
@@ -3399,7 +3609,7 @@ function hullGeo(){return geoC('hull',()=>{const N=16,M=10,P=[],C=[],I=[];for(le
     for(let j=0;j<=M;j++){const a=(j/M-.5)*PI,e=Math.abs(Math.sin(a)),y=kd+(top-kd)*Math.pow(e,1.7),k=y<-.12?.34:j===0||j===M?1.3:.95;P.push(x,y,Math.sign(Math.sin(a))*b*Math.pow(e,.62));C.push(k,k,k);}
     /* 内側の床 */P.push(x,.12+.4*u*u*u,-b*.86,x,.12+.4*u*u*u,b*.86);C.push(.62,.52,.42,.62,.52,.42);}
   const S=M+3;for(let i=0;i<N;i++){for(let j=0;j<M;j++){const a=i*S+j,b=a+S;I.push(a,a+1,b,b,a+1,b+1);}const d=i*S+M+1,e=d+S;I.push(d,e,d+1,d+1,e,e+1);}
-  for(let j=1;j<M-1;j++)I.push(0,j+1,j);
+  for(let j=1;j<M;j++)I.push(0,j+1,j);
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();return g;});}
 /* 上って行ける見晴らし台: 螺旋か直線の階段と、上の床。目の高さと道筋は build のあとに差し込む */
 function lookout(W,o){const g=o.gfn,[cx,cz]=o.c,gy=g(cx,cz),top=gy+o.h,R=o.r||5.5,wood=o.mat||new T.MeshStandardMaterial({color:0x8a6a4a,roughness:.9}),path=[],pl=[];
@@ -3504,7 +3714,7 @@ function placeTrain(g,s){const S=info.station,sg=g.userData.sg||1;g.position.cop
 function puff(g,strength){const S=info.station;if(!g.userData.chim)return;const wp=new T.Vector3();g.userData.chim.getWorldPosition(wp);const p=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xe6e9ef,transparent:true,opacity:.35*strength,depthWrite:false}));p.position.copy(wp);p.scale.setScalar(1.5);scene.add(p);const sg=g.userData.sg||1;g.userData.puffs.push({s:p,l:1,v:new T.Vector3(-S.dir.x*sg*strength*2,1.6,-S.dir.z*sg*strength*2)});}
 function puffsTick(g,dt){if(!g||!g.userData.puffs)return;g.userData.puffs=g.userData.puffs.filter(p=>{p.l-=dt*.25;if(p.l<=0){scene.remove(p.s);return false;}p.s.position.addScaledVector(p.v,dt);const k=1-p.l,sz=1.5+k*9;p.s.scale.set(sz,sz,1);p.s.material.opacity=Math.min(1,k*6)*p.l*.35;return true;});}
 /* ---- 駅: どの世界にも一つ。線路・ホーム・駅名票・時計・ベンチ・灯り ---- */
-const GATE_EYE={harbor:4.4,desert:6.5,reef:10,snow:4.2,sky:4.4,forest:4.2,mirror:3.6,green:4.2};
+const GATE_EYE={harbor:4.4,desert:6.5,reef:10,snow:4.2,sky:4.4,forest:4.2,mirror:3.6,green:4.2,echo:3.6};
 /* ---- 駅の材質（古びた木・錆びた鉄・琺瑯の板） ---- */
 const stRng=rngOf(4242);
 function grainTex(base,dark,planks,rep,rnd){const q=rnd||stRng;const c=cv(256,256),x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,256,256);const pw=256/planks;
@@ -3547,7 +3757,8 @@ const STN={
   sky:{plat:'marble',edge:0xd2ccbe,lamp:'brass',lc:0xfff0c8,room:'pavilion',canopy:null,sign:['#f3efe4','#253552'],board:'#22304a',frame:0xa8884a,int:['#8a6a48','#2a3a6a']},
   forest:{plat:'moss',edge:0x4a5a44,lamp:'mush',lc:0xbfffe0,room:'stump',canopy:null,sign:['#3a2816','#ead9b4'],board:'#18281a',frame:0x3a2a1a,int:['#4a3420','#3a5228']},
   mirror:{plat:'salt',edge:0xe4e4ea,lamp:'thin',lc:0xf0f4ff,room:'cube',canopy:'thin',sign:['#f5f5f7','#202228'],board:'#1e2026',frame:0xd8d8de,int:['#c8c2b8','#34343e']},
-  green:{plat:'brick',edge:0x6a5a50,lamp:'globe',lc:0xffd0a0,room:'brick',canopy:null,sign:['#223a30','#e8dcc0'],board:'#1c2e26',frame:0x2c3a34,int:['#5a4a36','#2a5a3a']}};
+  green:{plat:'brick',edge:0x6a5a50,lamp:'globe',lc:0xffd0a0,room:'brick',canopy:null,sign:['#223a30','#e8dcc0'],board:'#1c2e26',frame:0x2c3a34,int:['#5a4a36','#2a5a3a']},
+  echo:{plat:'marble',edge:0xc8c4ce,lamp:'globe',lc:0xffe2b0,room:'pavilion',canopy:null,sign:['#22284a','#f2e6c8'],board:'#1c2240',frame:0xa8884a,int:['#6a5a48','#2a3058']}};
 const stnOf=k=>STN[k]||STN.harbor;
 function stnPlatMat(st,plankM){const A=(tone,col)=>{const t=ashlarTex(tone,[2,10]);return new T.MeshStandardMaterial({map:t.map,bumpMap:t.bump,bumpScale:.04,color:col||0xffffff,roughness:.95});};
   switch(st.plat){case'brick':return A('rgb(150,96,78)',0xc8a898);case'sand':return A('rgb(196,160,118)');case'coral':return A('rgb(128,168,158)',0xd8f0ec);case'snowplank':{const m=plankM.clone();m.color.set(0xdfe6ee);return m;}
@@ -3624,6 +3835,7 @@ function addStation(){if(!world||!info.route)return;const c0=info.cam,L0=info.lo
   let dir=new T.Vector3(-f.z,0,f.x),px=c0[0]+f.x*26,pz=c0[2]+f.z*26;
   if(info.ride&&info.ride.train){const o=info.ride.train.obj;o.visible=false;px=0;pz=o.position.z;dir.set(1,0,0);}
   else if(curKind==='harbor'){px=c0[0]+26;pz=c0[2]-6;dir.set(1,0,0);}
+  else if(curKind==='echo'){px=-46;pz=2;dir.set(0,0,1);}
   const c=info.clamp(px,pz);px=c[0];pz=c[1];let gy=info.eye(px,pz)-(GATE_EYE[curKind]||4.2);
   {const top=groundTop(px,pz);if(top!=null&&top>gy&&top-gy<4)gy=top;}
   const S=new T.Group();S.position.set(px,gy,pz);S.rotation.y=Math.atan2(dir.x,dir.z);world.add(S);
@@ -3802,7 +4014,7 @@ function addInterior(g,k){if(!g||g.userData.interior)return;const z0=-6.6,I=new 
   I.traverse(o=>{o.userData.nopick=true;});g.add(I);g.userData.interior=I;}
 /* 世界と世界のあいだの車窓: 元の世界を隠し、走る汽車のまわりに景色を流す。
    電柱・木立・遠い丘は同じ速さで後ろへ流れ、遠いほどゆっくり見える。途中で 1〜2 個の出来事 */
-const JCOL={harbor:['#1d2a4a','#e8a27a','#34402e'],desert:['#2a1838','#d9845a','#5a4032'],reef:['#0a3040','#3a9aa0','#18403e'],snow:['#2a3a5a','#c8d4e8','#cfd8e4'],sky:['#4a78b8','#f0d8b8','#7a9a62'],forest:['#0e2420','#5a8a6a','#16281c'],mirror:['#6a78a8','#e8e4f0','#b8bccc'],green:['#1a2420','#5a6a60','#2a3a2c']};
+const JCOL={harbor:['#1d2a4a','#e8a27a','#34402e'],desert:['#2a1838','#d9845a','#5a4032'],reef:['#0a3040','#3a9aa0','#18403e'],snow:['#2a3a5a','#c8d4e8','#cfd8e4'],sky:['#4a78b8','#f0d8b8','#7a9a62'],forest:['#0e2420','#5a8a6a','#16281c'],mirror:['#6a78a8','#e8e4f0','#b8bccc'],green:['#1a2420','#5a6a60','#2a3a2c'],echo:['#1c2348','#c8a8c0','#3a3f60']};
 function jDay(){const t=readTod();return Math.max(.18,Math.min(1,1.25-Math.abs(t-13)/6.5));}
 function jCol(k,i){return new T.Color((JCOL[k]||JCOL.harbor)[i]).multiplyScalar(.3+.7*jDay());}
 let J=null,J0fog=null,J0tr=null;
@@ -3939,7 +4151,7 @@ function toPlatform(){if(traveling||fading||!info.station)return;traveling=true;
   if(walkOn)setWalk(false,true);W.loopD=0;const bp=info.station.board,c=info.clamp(bp.x,bp.z);let pth=[c];try{const v=(info.way&&info.way([W.car.x,W.car.z],c))||[];const q=pathCut([W.car.x,W.car.z],v.concat([c]));if(q.length&&Math.hypot(q[q.length-1][0]-c[0],q[q.length-1][1]-c[1])<.5)pth=q;}catch(_){}W.goalQ=pth.slice(1);W.goal.set(pth[0][0],0,pth[0][1]);W.mode='goto';W.hurry=3;resetLook=true;attractP=null;
   const e0=(TRIP[curKind]||[])[0],S0=(e0&&TSTY[e0.st])||TSTY.warp;hazeTint.setRGB(S0.haze[0],S0.haze[1],S0.haze[2]);tripT={ph:'walkto',t:0,t0:0,dur:40,e:null,S:S0,evDone:{}};setTimeout(()=>{if(tripT&&tripT.ph==='walkto')setCap('駅へ','');},300);}
 /* 切符: 行き先ごとの硬券。押すと鋏が入り、選んだ一枚は旅のあいだ手元に残る */
-const tkEl=document.getElementById('tickets'),TKC={harbor:'#e8dcc0',desert:'#ecd3b6',reef:'#cfe4dc',snow:'#dde4ec',sky:'#ece2c6',forest:'#d5e0c8',mirror:'#e7e2ec',green:'#dfe4d2'};
+const tkEl=document.getElementById('tickets'),TKC={harbor:'#e8dcc0',desert:'#ecd3b6',reef:'#cfe4dc',snow:'#dde4ec',sky:'#ece2c6',forest:'#d5e0c8',mirror:'#e7e2ec',green:'#dfe4d2',echo:'#eee3c8'};
 function ticketsShow(){const ex=TRIP[curKind]||[],from=document.getElementById('name').textContent,base=Math.floor(Date.now()/1000)%9000+1000;tkEl.innerHTML='';tkEl.classList.remove('done','on');
   ex.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.className='tk o-'+curKind;b.dataset.to=e.to;b.style.setProperty('--c',TKC[curKind]||'#e8dcc0');b.style.setProperty('--r',((i-(ex.length-1)/2)*2.4)+'deg');
     b.innerHTML='<span class="no"></span><span class="t1">まぼろし線</span><span class="t2"></span><span class="t3"><span class="fr"></span><span class="pl"></span></span>';
@@ -3975,7 +4187,7 @@ function tripTick(dt){offSync();const W=walker;if(standby!=='none'&&standby!=='a
 const NS='http://www.w3.org/2000/svg';
 function svgEl(n,at){const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);return e;}
 const mapR=rngOf(777);
-function renderMap(){renderTunes();const svg=document.getElementById('map-svg'),list=document.getElementById('map-go');svg.innerHTML='';list.innerHTML='';
+function renderMap(){const svg=document.getElementById('map-svg'),list=document.getElementById('map-go');svg.innerHTML='';list.innerHTML='';
   const defs=svgEl('defs',{});defs.innerHTML='<radialGradient id="mg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1a2440"/><stop offset=".6" stop-color="#0b1020"/><stop offset="1" stop-color="#05070f"/></radialGradient><radialGradient id="mn" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2b46a" stop-opacity=".35"/><stop offset="1" stop-color="#f2b46a" stop-opacity="0"/></radialGradient>';svg.appendChild(defs);
   svg.appendChild(svgEl('rect',{x:0,y:0,width:320,height:340,rx:6,fill:'url(#mg)'}));
   /* 星と経緯線 */
@@ -3995,11 +4207,11 @@ function renderMap(){renderTunes();const svg=document.getElementById('map-svg'),
     svg.appendChild(svgEl('path',{d:'M'+p[0]+' '+p[1]+' Q'+(mx+nx)+' '+(my+ny)+' '+q[0]+' '+q[1],class:'medge'+(live?' live':'')}));
     const lab=live?(a===curKind?e:edgeTo(e.to,a)||e).w:e.w,t=svgEl('text',{x:mx+nx*.6,y:my+ny*.6+3.5,class:'mlab'+(live?' live':''),'text-anchor':'middle'});t.textContent=lab;svg.appendChild(t);}));
   /* 世界 */
-  Object.keys(MAPPOS).forEach(k=>{const p=MAPPOS[k],here=k===curKind,near=!!edgeTo(curKind,k),g=svgEl('g',{class:'mnode'+(here?' here':near?' near':''),transform:'translate('+p[0]+' '+p[1]+')',role:'button',tabindex:'0','aria-label':KIND_NAME[k]+(here?'（いまここ）':near?'へ旅をする':'へ旅をする（途中の世界を経由）')});
+  Object.keys(MAPPOS).concat(shardAll()?['echo']:[]).forEach(k=>{const p=MAPPOS[k],here=k===curKind,near=!!edgeTo(curKind,k),g=svgEl('g',{class:'mnode'+(here?' here':near?' near':''),transform:'translate('+p[0]+' '+p[1]+')',role:'button',tabindex:'0','aria-label':KIND_NAME[k]+(here?'（いまここ）':near?'へ旅をする':'へ旅をする（途中の世界を経由）')});
     if(here||near)g.appendChild(svgEl('circle',{r:40,fill:'url(#mn)'}));g.appendChild(svgEl('circle',{r:24,class:'mbg'}));g.appendChild(svgEl('circle',{r:27.5,class:'mdot'}));const ic=svgEl('g',{class:'mic'});ic.innerHTML=MAPICON[k];g.appendChild(ic);
     const t=svgEl('text',{y:41,'text-anchor':'middle',class:'mname'});t.textContent=KIND_NAME[k];g.appendChild(t);
     if(here){const h=svgEl('text',{y:53,'text-anchor':'middle',class:'mhere'});h.textContent='いまここ';g.appendChild(h);}
-    const go=()=>{if(here)return;const r=routeTo(curKind,k);if(!r.length)return;setWorlds(false);if(r.length>1)toast(r.slice(0,-1).map(e=>KIND_NAME[e.to]).join('、')+'を経て'+KIND_NAME[k]+'へ向かいます');tripQueue=r.slice(1);travel(r[0]);};
+    const go=()=>{if(here)return;if(k==='echo'){setWorlds(false);goEcho();return;}const r=routeTo(curKind,k);if(!r.length)return;setWorlds(false);if(r.length>1)toast(r.slice(0,-1).map(e=>KIND_NAME[e.to]).join('、')+'を経て'+KIND_NAME[k]+'へ向かいます');tripQueue=r.slice(1);travel(r[0]);};
     g.addEventListener('click',go);g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}});svg.appendChild(g);});
   (TRIP[curKind]||[]).forEach(e=>{const b=document.createElement('button');b.type='button';b.className='wopt';b.innerHTML='<span class="wname"></span><span class="wdesc"></span>';b.querySelector('.wname').textContent=KIND_NAME[e.to];b.querySelector('.wdesc').textContent='汽車で '+TOWN_NAME[e.to]+' へ';b.addEventListener('click',()=>travel(e));list.appendChild(b);});}
 document.getElementById('b-same').addEventListener('click',()=>{setWorlds(false);goTown(10000+Math.floor(Math.random()*89999),curKind);});
@@ -4035,7 +4247,7 @@ async function bloom(p,sec){if(!info.clamp)return;const size=Math.min(3.2,1.2+se
 let growAcc=0;const growLS=()=>{try{return JSON.parse(localStorage.getItem('town.grow')||'{}');}catch(e){return {};}};
 function growLevel(){const d=growLS()[curKind]||0;return Math.min(1,d/400);}
 function growAdd(d){growAcc+=d;if(growAcc<4)return;const g=growLS();g[curKind]=(g[curKind]||0)+growAcc;growAcc=0;try{localStorage.setItem('town.grow',JSON.stringify(g));}catch(e){}if(info.sapling)info.sapling.set(growLevel());}
-const GROW_COL={harbor:[0x7a5a40,0xf6b7c9,0xffd0dc],desert:[0x8a7a9a,0x9fe8ff,0xd8f6ff],reef:[0xc77a8a,0xffb07a,0xffe0a0],snow:[0xdfe8f2,0xeaf4ff,0xffffff],sky:[0x9ab4c8,0xf4f6ff,0xffffff],forest:[0x5a4a3a,0xb0ff9a,0xe0ff8a],mirror:[0xece6dc,0xdcd4ff,0xffffff],green:[0x5a4a3a,0xd8ffb0,0xfff0c0]};
+const GROW_COL={harbor:[0x7a5a40,0xf6b7c9,0xffd0dc],desert:[0x8a7a9a,0x9fe8ff,0xd8f6ff],reef:[0xc77a8a,0xffb07a,0xffe0a0],snow:[0xdfe8f2,0xeaf4ff,0xffffff],sky:[0x9ab4c8,0xf4f6ff,0xffffff],forest:[0x5a4a3a,0xb0ff9a,0xe0ff8a],mirror:[0xece6dc,0xdcd4ff,0xffffff],green:[0x5a4a3a,0xd8ffb0,0xfff0c0],echo:[0xe8dcc8,0xffe2b0,0xffffff]};
 function addSapling(){if(!info.station||!world)return;const C=GROW_COL[curKind]||GROW_COL.harbor,g=info.station.board.clone().addScaledVector(info.station.dir,8),x=g.x,z=g.z,y=info.eye(x,z)-(GATE_EYE[curKind]||4.2),grp=new T.Group();grp.position.set(x,y,z);world.add(grp);
   const trunk=new T.Mesh(new T.CylinderGeometry(.12,.22,1,7),new T.MeshStandardMaterial({color:C[0],roughness:1}));trunk.position.y=.5;grp.add(trunk);const canM=new T.MeshStandardMaterial({color:C[1],roughness:.8,emissive:C[1],emissiveIntensity:.15});
   const cans=[];[[0,1,0,1],[.5,.8,.3,.7],[-.45,.85,-.25,.65],[.1,1.3,-.4,.6]].forEach(a=>{const c=new T.Mesh(curKind==='desert'?new T.IcosahedronGeometry(.6,0):new T.SphereGeometry(.6,10,8),canM);c.position.set(a[0],a[1],a[2]);c.userData.s=a[3];grp.add(c);cans.push(c);});
@@ -4052,21 +4264,74 @@ const shardLS=()=>{try{shardMerge(JSON.parse(localStorage.getItem('town.shards')
 const shardSave=()=>{const o=shardLS();try{localStorage.setItem('town.shards',JSON.stringify(o));return true;}catch(e){return false;}};
 const shardGot=k=>shardLS()[k]||[];
 const shardAll=()=>Object.keys(SHARD_MEL).every(k=>shardGot(k).length>=SHARD_N);
+const echoListen=()=>{if(info&&info.echo)info.echo.listen();};
 let shardG=null,shards=[],shardLamps=null,shardChime=3,shardOver=-1;
 /* 旋律の高さ: その世界の音階から取る */
 function shardF(k,i){const P=SOUND[k]||SOUND.harbor,sc=P.scales[0];return P.base[0]*2*Math.pow(2,sc[Math.min(sc.length-1,SHARD_MEL[k][i])]/12);}
-function shardNote(k,i,pos,vol,delay){const out=fxOut();if(!out)return;const d=spatial(out,pos?[pos.x,pos.y,pos.z]:null),f=shardF(k,i),v=vol==null?1:vol;[[1,.13],[2,.045],[3,.016]].forEach(([m,a])=>toneTo(d,f*m,a*v,.012,2.6/m+.6,'sine',delay||0));}
-function shardTune(k,n,full){for(let i=0;i<n;i++)shardNote(k,i,null,.9,i*.42);if(!full)return n*.42;
-  const out=fxOut();if(!out)return 0;const T0=SHARD_N*.42+.35,f=shardF(k,0)/2;[1,1.5,2].forEach((m,i)=>toneTo(out,f*m,.05,.9,6,'sine',T0-.5+i*.1));
-  [0,2,1,3,4].forEach((i,j)=>{shardNote(k,i,null,.8,T0+j*.36);shardNote(k,i,null,.25,T0+j*.36+.18);});shardNote(k,4,null,.7,T0+2.3);return T0+3;}
+/* 広い場所で鳴るような残響。音のかけらと曲だけが通る */
+function hallIn(out){const C=out.context;if(!C._hall){const n=Math.floor(C.sampleRate*3.2),b=C.createBuffer(2,n,C.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let l=0;for(let i=0;i<n;i++){const k=i/n;l+=((Math.random()*2-1)-l)*(.75-.55*k);d[i]=l*Math.pow(1-k,2.6);}}
+    const cv=C.createConvolver(),g=C.createGain();cv.buffer=b;g.gain.value=.5;cv.connect(g);g.connect(out);C._hall=cv;}return C._hall;}
+/* v は、流れている音楽から浮きすぎず、音が割れない大きさ（実際に書き出して波の高さを測って決めた）。曲は一度に1つだけ。次が始まったら、前の曲はすっと引く */
+let songBus=null,songT=0;
+function songOut(out,v){const C=out.context;if(songBus&&songBus.context===C){const o=songBus;o.gain.cancelScheduledValues(C.currentTime);o.gain.setTargetAtTime(0,C.currentTime,.12);setTimeout(()=>o.disconnect(),1200);}const g=songBus=C.createGain();g.gain.value=v;g.connect(out);g.connect(hallIn(out));return g;}
+/* 曲のあいだ、流れている音楽を小さくする */
+function duck(sec){clearTimeout(songT);const set=k=>{if(!soundOn)return;if(ac&&master)master.gain.setTargetAtTime(vol*1.1*k,ac.currentTime,.4);try{loopEl.volume=Math.min(1,vol*k);}catch(e){}};set(.22);songT=setTimeout(()=>set(1),sec*1000);}
+/* 鈴のような一音: 高い倍音を先に消し、芯の音を長く残す */
+function chime(d,f,v,delay,dur){[[1,1,1],[2,.42,.7],[3,.16,.45],[4.2,.1,.22],[6.8,.05,.1]].forEach(([m,a,l])=>{if(f*m<9000)toneTo(d,f*m,v*a,.006,dur*l,'sine',delay);});}
+/* 世界ごとの音色で弾く一音 */
+function voice(d,k,f,v,delay,len){const n=(SOUND[k]||SOUND.harbor).timbre,TB=TIMBRE[n]||TIMBRE.soft;TB[0].forEach(([m,a])=>toneTo(d,f*m,v*a,n==='glass'?.09:.012,(len||1)*TB[2],TB[1],delay));}
+function shardNote(k,i,pos,vol,delay,force){const out=fxOut(force);if(!out)return;chime(spatial(out,pos?[pos.x,pos.y,pos.z]:null),shardF(k,i),.2*(vol==null?1:vol),delay||0,3);}
+/* 拾ったとき: そのかけらの音がはっきり響き、続けて、これまでに集めた音だけで旋律をたどる（まだの音は空けておく）。集めるほど伴奏が増える */
+const PICK_AT=1.15,PICK_GAP=.5;
+function shardPick(k,i){const got=shardGot(k),n=got.length,ev=[];for(let j=0;j<SHARD_N;j++)if(got.includes(j))ev.push({t:PICK_AT+j*PICK_GAP,i:j});const len=PICK_AT+SHARD_N*PICK_GAP+2,out=fxOut();if(!out)return {ev,len};
+  duck(len);const d=songOut(out,.85),P=SOUND[k]||SOUND.harbor,f=shardF(k,i),sc=P.scales[0],b=P.base[0];
+  chime(d,f,.34,0,4.5);chime(d,f*2,.1,.07,2.5);toneTo(d,f/2,.13,.02,2.6,'sine',0);
+  for(let j=0;j<7;j++)chime(d,b*4*Math.pow(2,sc[Math.min(sc.length-1,j+1)]/12),.035,.14+j*.075,1.1);
+  ev.forEach(e=>{voice(d,k,shardF(k,e.i),.24,e.t,1);chime(d,shardF(k,e.i),.09,e.t,2.4);});
+  if(n>=2)[0,2].forEach(j=>toneTo(d,b*Math.pow(2,P.chords[j?3:0][0]/12),.13,.03,2.2,'triangle',PICK_AT+j*PICK_GAP*1.25));
+  if(n>=3)P.chords[0].forEach(c=>toneTo(d,b*Math.pow(2,c/12)*2,.03,.7,4.2,'triangle',PICK_AT));
+  return {ev,len};}
+/* 世界の曲: 4つの和音を2回めぐる。1回目は旋律と低い音、2回目は分散和音と高い重ねが加わる。ev は旋律が鳴る時刻（目に見える側と合わせる） */
+const SONG=[[0,0],[1,1.5],[2,2.5],[3,4],[4,6],[0,8],[2,9.5],[1,10.5],[3,12],[4,14]];
+function shardSong(k,force){const P=SOUND[k]||SOUND.harbor,bt=.44*Math.min(1.25,P.slow),bar=bt*4,ev=[];for(let r=0;r<2;r++)SONG.forEach(([i,t])=>ev.push({t:.25+(r*16+t)*bt,i,r}));const end=.25+32*bt,len=end+4;ev.push({t:end,i:0,r:2});
+  const out=fxOut(force);if(!out)return {ev,len,end};duck(len-1);const d=songOut(out,.58),b=P.base[0];
+  for(let m=0;m<8;m++){const c=P.chords[m%4],t=.25+m*bar,r=m>3;toneTo(d,b*Math.pow(2,(c[0]%12)/12),.15,.02,bar*1.15,'triangle',t);
+    c.forEach(x=>toneTo(d,b*2*Math.pow(2,x/12),r?.034:.024,bar*.3,bar*1.35,'triangle',t));
+    if(r)for(let j=0;j<8;j++)voice(d,k,b*2*Math.pow(2,(c[[0,1,2,1,0,2,1,2][j]]+(j>4?12:0))/12),.05,t+j*bt*.5,.6);}
+  ev.forEach(e=>{const f=shardF(k,e.i),z=e.r===2;voice(d,k,z?shardF(k,0):f,z?.24:.26,e.t,z?1.6:1.1);chime(d,z?shardF(k,0):f,.08,e.t,2.6);if(e.r===1)chime(d,f*2,.055,e.t+bt*.02,2);});
+  P.chords[0].forEach((x,j)=>chime(d,b*2*Math.pow(2,x/12),.09,end+j*.09,4.5));return {ev,len,end};}
+/* 八つの曲を1つに: 調をそろえ、世界が1つずつ加わっていく */
+function shardAllSong(force){const bt=.46,ks=Object.keys(SHARD_MEL),b=196,sc=[0,2,4,7,9,12,14,16,19,21,24],ch=SOUND.harbor.chords,ev=[],bars=20,len=bars*bt*4+6;
+  ks.forEach((k,w)=>{for(let m=w;m<bars;m+=(w%2?2:1)+(m<8?0:1))SHARD_MEL[k].forEach((n,i)=>ev.push({t:.3+(m*4+[0,1,1.5,2.5,3][i]+(w%4)*.25)*bt,k,w,i,f:b*(w%3===2?4:2)*Math.pow(2,sc[Math.min(10,n)]/12)}));});
+  const out=fxOut(force);if(!out)return {ev,len};duck(len-1);const d=songOut(out,.5);
+  for(let m=0;m<=bars;m++){const c=ch[m%4],t=.3+m*bt*4,g=Math.min(1,.45+m*.06);toneTo(d,b/2*Math.pow(2,(c[0]%12)/12),.16*g,.03,bt*4.6,'triangle',t);c.forEach(x=>toneTo(d,b*Math.pow(2,x/12),.04*g,bt,bt*5.4,'triangle',t));}
+  ev.forEach(e=>voice(d,e.k,e.f,.105,e.t,.8));[0,4,7,12,16,19,24].forEach((x,j)=>chime(d,b*Math.pow(2,x/12),.13,len-5.6+j*.13,5));return {ev,len};}
+/* 楽譜の札: 画面の上に出て、鳴っている音符が光る */
+const scEl=document.getElementById('songcard'),scT=[];
+function songCard(k,title,sub,R,big){scT.forEach(clearTimeout);scT.length=0;scEl.querySelector('.sc-t').textContent=title;scEl.querySelector('.sc-s').textContent=sub||'';const sv=scEl.querySelector('svg');sv.style.display=k?'':'none';if(k)scoreSVG(sv,k);scEl.classList.toggle('big',!!big);scEl.hidden=false;void scEl.offsetWidth;scEl.classList.add('on');
+  if(k)R.ev.forEach(e=>scT.push(setTimeout(()=>{const n=sv.querySelectorAll('.nt')[e.i];if(!n)return;n.classList.remove('hit');void n.getBoundingClientRect();n.classList.add('hit');},e.t*1000)));
+  scT.push(setTimeout(()=>{scEl.classList.remove('on');scT.push(setTimeout(()=>{scEl.hidden=true;},900));},(R.len+(big?1.5:0))*1000));}
+function playTune(k){const R=shardSong(k,true);songCard(k,KIND_NAME[k]+'の曲','',R);return R;}
 function scoreSVG(svg,k){const got=new Set(shardGot(k)),sc=(SOUND[k]||SOUND.harbor).scales[0],st=SHARD_MEL[k].map(i=>sc[Math.min(sc.length-1,i)]),lo=Math.min(...st),hi=Math.max(...st);let h='';
   for(let i=0;i<5;i++)h+='<line class="st" x1="0" x2="96" y1="'+(7+i*4.5)+'" y2="'+(7+i*4.5)+'"/>';
   st.forEach((v,i)=>{const x=12+i*18,y=23-(v-lo)/((hi-lo)||1)*13,on=got.has(i);h+=(on?'<line class="sm" x1="'+(x+3)+'" x2="'+(x+3)+'" y1="'+y+'" y2="'+(y-9)+'"/>':'')+'<ellipse class="nt'+(on?' on':'')+'" cx="'+x+'" cy="'+y+'" rx="3.4" ry="2.5" transform="rotate(-18 '+x+' '+y+')"/>';});svg.innerHTML=h;}
-const bShard=document.getElementById('b-shard');
-function paintShards(){const n=shardGot(curKind).length;scoreSVG(bShard.querySelector('svg'),curKind);bShard.querySelector('.sh-n').textContent=n>=SHARD_N?'曲を聴く':'音のかけら '+n+'／'+SHARD_N;bShard.setAttribute('aria-label',n>=SHARD_N?'この世界の曲を聴く':'音のかけらを聞き分ける');}
-function renderTunes(){const el=document.getElementById('tunes'),tot=Object.keys(SHARD_MEL).reduce((a,k)=>a+shardGot(k).length,0);el.textContent='';document.getElementById('tune-sum').textContent='見つけた音のかけら '+tot+'／'+Object.keys(SHARD_MEL).length*SHARD_N;
-  Object.keys(KIND_NAME).forEach(k=>{const n=shardGot(k).length,r=document.createElement('div');r.className='tn-row';const a=document.createElement('span');a.textContent=KIND_NAME[k];const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('viewBox','0 0 96 30');v.setAttribute('class','score');v.setAttribute('aria-hidden','true');scoreSVG(v,k);r.append(a,v);
-    if(n>=SHARD_N){const b=document.createElement('button');b.type='button';b.textContent='聴く';b.setAttribute('aria-label',KIND_NAME[k]+'の曲を聴く');b.addEventListener('click',()=>shardTune(k,SHARD_N,true));r.append(b);}else{const c=document.createElement('span');c.className='tn-c';c.textContent=n+'／'+SHARD_N;r.append(c);}el.append(r);});}
+const bShard=document.getElementById('b-shard'),bBag=document.getElementById('b-bag'),SHARD_ALL=Object.keys(SHARD_MEL).length*SHARD_N,shardTotal=()=>Object.keys(SHARD_MEL).reduce((a,k)=>a+shardGot(k).length,0);
+function shLabel(t,l){const e=bShard.querySelector('.sh-n');e.textContent='';if(l){const a=document.createElement('span');a.className='sh-l';a.textContent='音のかけら ';e.append(a);}e.append(t);}
+function paintShards(){if(curKind==='echo'){const n=echoLit.size;bShard.querySelector('svg').innerHTML=Object.keys(SHARD_MEL).map((k,i)=>'<circle cx="'+(8+i*11.4)+'" cy="15" r="3.6" style="fill:'+(echoLit.has(k)?'#'+new T.Color(SHARD_COL[k]).getHexString():'none')+';stroke:var(--ink-dim);stroke-width:.8"/>').join('');shLabel(n>=8?'重ねて聴く':'鳴った雫 '+n+'／8');bShard.setAttribute('aria-label',n>=8?'八つの曲を重ねて聴く':'まだ鳴っていない雫のほうを向く');bBag.querySelector('.bg-n').textContent=shardTotal()+'／'+SHARD_ALL;return;}const n=shardGot(curKind).length;scoreSVG(bShard.querySelector('svg'),curKind);shLabel(n>=SHARD_N?'曲を聴く':n+'／'+SHARD_N,n<SHARD_N);bBag.querySelector('.bg-n').textContent=shardTotal()+'／'+SHARD_ALL;bShard.setAttribute('aria-label',n>=SHARD_N?'この世界の曲を聴く':'音のかけらを聞き分ける');}
+/* かけらの手帖: 八つの世界で集めた物を、どの世界にいても見られる。世界を移っても、閉じても残る */
+const bagEl=document.getElementById('bag'),DROP='<svg class="dr" viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1.5 C9 6 12.4 8.6 12.4 12.6 A5.4 5.4 0 0 1 1.6 12.6 C1.6 8.6 5 6 7 1.5z"/></svg>';
+function renderBag(){const el=document.getElementById('tunes');el.textContent='';document.getElementById('tune-sum').textContent='見つけた音のかけら '+shardTotal()+'／'+SHARD_ALL;
+  Object.keys(KIND_NAME).forEach(k=>{const g=shardGot(k),n=g.length,here=k===curKind,r=document.createElement('div');r.className='tn-row'+(n>=SHARD_N?' full':'');r.style.setProperty('--sc','#'+new T.Color(SHARD_COL[k]).getHexString());
+    const a=document.createElement('span');a.className='tn-n';a.textContent=KIND_NAME[k];const d=document.createElement('span');d.className='tn-d';d.setAttribute('role','img');d.setAttribute('aria-label',n+'／'+SHARD_N);d.innerHTML=[0,1,2,3,4].map(i=>g.includes(i)?DROP.replace('"dr"','"dr on"'):DROP).join('');r.append(a,d);
+    const b=document.createElement('button');b.type='button';if(n>=SHARD_N){b.textContent='聴く';b.setAttribute('aria-label',KIND_NAME[k]+'の曲を聴く');b.addEventListener('click',()=>playTune(k));}
+    else if(here){b.textContent='探す';b.setAttribute('aria-label','いちばん近い音のかけらを探す');b.addEventListener('click',()=>{setBag(false);shardListen();});}
+    else{b.textContent='行く';b.setAttribute('aria-label',KIND_NAME[k]+'へ汽車で行く');b.addEventListener('click',()=>{const p=routeTo(curKind,k);if(!p.length)return;setBag(false);if(p.length>1)toast(p.slice(0,-1).map(e=>KIND_NAME[e.to]).join('、')+'を経て'+KIND_NAME[k]+'へ向かいます');tripQueue=p.slice(1);travel(p[0]);});}
+    r.append(b);el.append(r);});
+  const x=document.createElement('div'),open=shardAll();x.className='tn-row last'+(open?' full':'');const a=document.createElement('span');a.className='tn-n';a.textContent=open?KIND_NAME.echo:'地図にない駅';x.append(a);const m=document.createElement('span');m.className='tn-m';m.textContent=open?'':'八つの曲がそろうと、切符が届きます';x.append(m);
+  if(open){const b=document.createElement('button');b.type='button';b.textContent=curKind==='echo'?'いまここ':'行く';b.disabled=curKind==='echo';b.setAttribute('aria-label',KIND_NAME.echo+'へ汽車で行く');b.addEventListener('click',()=>{setBag(false);goEcho();});x.append(b);}el.append(x);}
+function setBag(on){if(on){closePanels();hideSb();placeTune();renderBag();}bagEl.hidden=!on;bBag.setAttribute('aria-pressed',on);}
+bBag.addEventListener('click',()=>setBag(bagEl.hidden));document.getElementById('bag-close').addEventListener('click',()=>setBag(false));document.getElementById('b-bag2').addEventListener('click',()=>setBag(true));
+function goEcho(){if((!shardAll()&&!DEV.on)||traveling||fading)return;tripQueue=[];travel(edgeTo(curKind,'echo'));}
 /* 置き場所: 散歩の道の近くで、線路とほかのかけらから離れた所。世界の種が同じなら毎回同じ */
 function shardSpots(){const q=rngOf(seed*13+401),pts=info.route.pts,c0=info.cam,out=[];let sep=26;const cand=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];cand.push(a,[(a[0]+b[0])/2,(a[1]+b[1])/2]);}
   for(let i=cand.length-1;i>0;i--){const j=q()*(i+1)|0;[cand[i],cand[j]]=[cand[j],cand[i]];}
@@ -4075,13 +4340,13 @@ function shardSpots(){const q=rngOf(seed*13+401),pts=info.route.pts,c0=info.cam,
   while(out.length<SHARD_N&&sep>2){for(const c of cand){if(out.length>=SHARD_N)break;const a=q()*6.283,p=info.clamp(c[0]+Math.cos(a)*2,c[1]+Math.sin(a)*2),x=p[0],z=p[1],d0=Math.hypot(x-c0[0],z-c0[2]);if(d0<(out.length?14:9)||d0>(out.length?130:32*26/sep))continue;const p2=info.clamp(x,z);if(Math.hypot(p2[0]-x,p2[1]-z)>.3)continue;
       const v=new T.Vector3(x,info.eye(x,z)-1.25,z);if(railAl(v,1)!=null||out.some(o=>Math.hypot(o.x-x,o.z-z)<sep))continue;out.push(v);}sep*=.7;}
   return out.sort((a,b)=>Math.hypot(a.x-c0[0],a.z-c0[2])-Math.hypot(b.x-c0[0],b.z-c0[2]));}
-const SHARD_COL={harbor:0xffc98a,desert:0x9fe8ff,reef:0x9ff7e8,snow:0xcfe6ff,sky:0xffe2a8,forest:0xd2ff9a,mirror:0xd8ccff,green:0xc8ffb4};
-function addShards(){shards=[];shardG=null;shardLamps=null;shardOver=-1;if(!world||!info.route||!info.station){paintShards();return;}
+function addShards(){shards=[];shardG=null;shardLamps=null;shardOver=-1;showEnd();if(curKind==='echo'||!world||!info.route||!info.station){paintShards();return;}
   const G=shardG=new T.Group(),col=SHARD_COL[curKind],got=new Set(shardGot(curKind));G.userData.keepRail=true;world.add(G);G.userData.beam=()=>beamM.uniforms.a;
   const orbM=new T.ShaderMaterial({transparent:true,fog:false,uniforms:{c:{value:new T.Color(col)}},vertexShader:'varying vec3 vN,vV;varying float vY;void main(){vY=position.y;vec4 w=modelMatrix*vec4(position,1.);vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}',
       /* 硝子の雫: 縁が明るく、芯に灯り、上に空の映り */
       fragmentShader:'varying vec3 vN,vV;varying float vY;uniform vec3 c;void main(){vec3 n=normalize(vN),v=normalize(vV),r=reflect(-v,n);float f=1.-max(dot(n,v),0.),core=pow(max(dot(n,v),0.),5.)*smoothstep(.34,-.1,vY);vec3 k=c*(.28+.22*smoothstep(-.3,.4,vY))+c*pow(f,2.2)*.9+mix(c,vec3(1.),.7)*core*.75+vec3(1.)*(pow(max(dot(r,normalize(vec3(.4,.8,.45))),0.),48.)*.9+smoothstep(.55,.95,r.y)*.16);gl_FragColor=linearToOutputTexel(vec4(k,.72+.28*max(f,core)));}'}),rimM=new T.MeshStandardMaterial({color:0xd8b070,emissive:0x6a4a20,emissiveIntensity:.5,roughness:.3,metalness:.8}),
     beamM=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,fog:false,blending:T.AdditiveBlending,uniforms:{c:{value:new T.Color(col)},a:{value:.3}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;vec4 o=modelMatrix*vec4(0.,position.y,0.,1.);vec3 r=normalize(vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]));o.xyz+=r*position.x;gl_Position=projectionMatrix*viewMatrix*o;}',fragmentShader:'varying vec2 vUv;uniform vec3 c;uniform float a;void main(){float x=1.-abs(vUv.x-.5)*2.,y=1.-vUv.y;gl_FragColor=vec4(c*x*x*y*y*smoothstep(0.,.06,vUv.y)*a,1.);}'});
+  G.userData.orbM=orbM;G.userData.rimM=rimM;
   shardSpots().forEach((p,i)=>{const g=new T.Group();g.position.copy(p);const live=new T.Group();g.add(live);
     const orb=new T.Mesh(geoC('shOrb',()=>{const a=latheY([[0,-.3],[.09,-.27],[.19,-.16],[.23,-.02],[.2,.12],[.11,.27],[.04,.4],[0,.46]],28);return a;}),orbM),ring=new T.Mesh(geoC('shRing',()=>new T.TorusGeometry(.4,.014,8,48)),rimM),gl=glow(col,2.4,.55),beam=new T.Mesh(geoC('shBeam',()=>{const a=new T.PlaneGeometry(.9,11);a.translate(0,5.4,0);return a;}),beamM),hit=new T.Mesh(geoC('shHit',()=>new T.SphereGeometry(1,10,8)),new T.MeshBasicMaterial({visible:false}));
     beam.frustumCulled=false;[orb,ring,beam].forEach(o=>o.userData.nopick=true);hit.userData.pick='shard';hit.userData.shard=i;live.add(orb,ring,gl,beam,hit);
@@ -4091,28 +4356,50 @@ function addShards(){shards=[];shardG=null;shardLamps=null;shardOver=-1;if(!worl
 function shardLight(fresh){if(shardLamps||!shardG||!info.station)return;const c=info.station.pos,q=rngOf(seed+77);shardLamps=glowPoints(shardG,qualLevel==='light'?26:54,SHARD_COL[curKind],1.5,()=>{const a=q()*6.283,r=5+q()*17;return [c.x+Math.cos(a)*r,c.y+3+q()*7,c.z+Math.sin(a)*r];});shardLamps.userData.k=fresh?0:1;shardLamps.userData.nopick=true;}
 /* 読み込んだ記録を、いま見えているかけらと灯りにも反映する */
 function shardSync(){const g=new Set(shardGot(curKind));shards.forEach((S,i)=>{if(S.on&&g.has(i)){S.on=false;S.k=1;S.live.visible=false;S.rest.visible=true;}});if(g.size>=SHARD_N)shardLight(false);paintShards();}
-function shardTake(i){const S=shards[i];if(!S||!S.on)return;S.on=false;S.k=.001;shardMerge({[curKind]:[i]});const saved=shardSave(),here=shards;
-  const n=shardGot(curKind).length,full=n>=SHARD_N,pos=S.g.position.clone();spawnFx(info.fx,pos);flash(pos,new T.Color(SHARD_COL[curKind]),7);S.rest.visible=true;paintShards();calmT=0;document.body.classList.remove('calm');bShard.classList.remove('got');void bShard.offsetWidth;bShard.classList.add('got');if(!document.getElementById('worlds').hidden)renderTunes();
-  if(!full){const len=shardTune(curKind,n,false);void len;toast(saved?'音のかけらを拾いました '+n+'／'+SHARD_N:'音のかけらを拾いました。この端末には保存できないため、閉じると消えます');return;}
-  const all=shardAll(),k=curKind;shardTune(k,SHARD_N,true);shardLight(true);toast(KIND_NAME[k]+'の曲が戻りました。駅のまわりに灯りがともります');
-  shards.forEach((s,j)=>setTimeout(()=>{if(curKind===k&&shards.includes(s)){const p=s.g.position.clone();p.y+=1.2;spawnFx(info.fx,p);flash(p,new T.Color(SHARD_COL[k]),10);}},900+j*420));
-  setTimeout(()=>{if(shards===here&&!traveling){const e=DEV.events;try{e&&e[0]&&e[0]();}catch(err){}}},7600);
-  if(!saved)setTimeout(()=>toast('この端末には曲の記録を保存できないため、閉じると消えます'),all?12600:6300);
-  if(all)setTimeout(()=>toast('八つの世界の曲がそろいました。次の汽車から、灯りの飾りが付きます'),6300);}
-function shardTap(i){const S=shards[i];if(!S||!S.on)return;const d=Math.hypot(S.p.x-walker.car.x,S.p.z-walker.car.z);if(d<8){shardTake(i);return;}shardNote(curKind,i,S.p,.8);goTo(S.p);}
+function shardTake(i){const S=shards[i];if(!S||!S.on)return;S.on=false;S.k=.001;shardMerge({[curKind]:[i]});const saved=shardSave(),here=shards,k=curKind;
+  const n=shardGot(k).length,full=n>=SHARD_N,pos=S.g.position.clone(),col=SHARD_COL[k];spawnFx(info.fx,pos);flash(pos,col,9);[0,350,700].forEach(d=>setTimeout(()=>{if(shards===here)ripple(new T.Vector3(pos.x,pos.y-.75,pos.z),col,true);},d));S.rest.visible=true;paintShards();calmT=0;document.body.classList.remove('calm');bShard.classList.remove('got');void bShard.offsetWidth;bShard.classList.add('got');if(!bagEl.hidden)renderBag();
+  if(!full){const R=shardPick(k,i);songCard(k,'音のかけらを拾いました '+n+'／'+SHARD_N,soundOn?'':'下の「音」をオンにすると、旋律が聞こえます',R);if(!saved)toast('音のかけらを拾いました。この端末には保存できないため、閉じると消えます');return;}
+  const all=shardAll(),R=shardSong(k);songCard(k,KIND_NAME[k]+'の曲が戻りました',all?'':'八つの世界の音のかけら '+shardTotal()+'／'+SHARD_ALL,R,true);shardShow(k,R);
+  setTimeout(()=>{if(shards!==here)return;shardLight(true);if(!traveling){const e=DEV.events;try{e&&e[0]&&e[0]();}catch(err){}}},R.end*1000+2200);
+  if(!saved)setTimeout(()=>toast('この端末には曲の記録を保存できないため、閉じると消えます'),1500);
+  if(all)setTimeout(inviteShow,(R.len+3)*1000);}
+/* 5つそろった、その場の出来事: 立っている人の目の前に5つの雫が集まって輪になり、曲に合わせて1つずつ光る。
+   足元から灯りが広がり、曲が終わると雫は1つの光になって駅へ飛び、駅のまわりの灯りになる。歩いた先で見えない所では起こさない */
+let show=null;
+function shardShow(k,R){showEnd();if(!world||!shardG)return;if(walkOn)setWalk(false,true);if(walker.mode!=='idle'){walker.mode='idle';walker.v=0;}if(skyOn)skyDown();
+  const col=SHARD_COL[k],G=new T.Group(),e=walker.pos,az=walker.az-yaw;pitch=0;walker.tEl=.12;const nar=camera.aspect<1,Dz=nar?7.6:6.4;G.position.set(e.x+Math.sin(az)*Dz,e.y+(nar?.7:.15),e.z+Math.cos(az)*Dz);if(nar)G.scale.setScalar(Math.max(.62,Math.min(1,camera.aspect*1.5)));G.rotation.y=az+PI;G.userData.keepRail=true;
+  const items=[];for(let i=0;i<SHARD_N;i++){const o=new T.Group(),orb=new T.Mesh(geoC('shOrb',()=>new T.SphereGeometry(.25,20,14)),shardG.userData.orbM),gl=glow(col,2,.6),ring=new T.Mesh(geoC('shRing',()=>new T.TorusGeometry(.4,.014,8,48)),shardG.userData.rimM),a=PI/2-(i-2)*.62,q=rngOf(i*31+7);
+    gl.material.depthTest=false;o.add(orb,gl,ring);o.scale.setScalar(1.25);G.add(o);items.push({o,gl,ring,h:0,to:new T.Vector3(-Math.cos(a)*2.5,Math.sin(a)*1.9-1.1,0),from:new T.Vector3((i-2)*4.5+(q()-.5)*2,-2.4,-5-q()*4)});}
+  const core=glow(col,.1,0);core.material.depthTest=false;G.add(core);world.add(G);
+  const lamps=glowPoints(world,qualLevel==='light'?40:90,col,1.3,()=>[0,0,0]),pa=lamps.geometry.attributes.position,L=[];for(let i=0;i<pa.count;i++)L.push({a:Math.random()*6.283,r:2+Math.sqrt(Math.random())*17,y:.2+Math.random()*4.5,d:Math.random()*.4});lamps.position.set(e.x,e.y-2,e.z);lamps.frustumCulled=false;lamps.userData.nopick=true;lamps.material.uniforms.k.value=0;
+  G.traverse(o=>{o.userData.nopick=true;});show={k,R,G,items,core,lamps,L,t:0,t0:performance.now(),n:0,st:info.station.pos.clone(),from:G.position.clone(),world};}
+function showEnd(){if(!show)return;const S=show;show=null;[S.G,S.lamps].forEach(o=>{if(o.parent)o.parent.remove(o);});S.items.forEach(x=>x.gl.material.dispose());S.core.material.dispose();S.lamps.geometry.dispose();S.lamps.material.dispose();}
+function showTick(dt){const S=show;if(!S)return;if(S.world!==world){showEnd();return;}/* 曲は実際の時刻で進むので、コマ落ちしても合うように、こちらも同じ時刻で進める */{const n=(performance.now()-S.t0)/1000;dt=n-S.t;S.t=n;}const t=S.t,R=S.R,out=Math.max(0,Math.min(1,(t-R.end-1.2)/1.4)),fly=Math.max(0,Math.min(1,(t-R.end-2.6)/2.6));
+  while(S.n<R.ev.length&&R.ev[S.n].t<=t){const e=R.ev[S.n++],x=S.items[e.i];x.h=1;const p=x.o.getWorldPosition(new T.Vector3());if(e.r!==1||S.n%2)spawnFx(info.fx,p);ripple(new T.Vector3(walker.pos.x,walker.pos.y-2,walker.pos.z),SHARD_COL[S.k],true);}
+  S.items.forEach((x,i)=>{const k=sm(Math.min(1,Math.max(0,(t-.1*i)/1.5)));x.h=Math.max(0,x.h-dt*.9);x.o.position.lerpVectors(x.from,x.to,k);x.o.position.y+=Math.sin(t*1.1+i)*.07;if(out>0)x.o.position.multiplyScalar(1-out);x.o.rotation.y=t*.8+i;x.ring.rotation.x=PI/2+Math.sin(t*.6+i)*.5;x.o.scale.setScalar(Math.max(.001,(1.25+x.h*.55)*(1-out*.8)));x.gl.scale.setScalar(1.8+x.h*3.2);x.gl.material.opacity=(.28+x.h*.45)*k*(1-out);x.o.visible=out<1;});
+  S.core.material.opacity=out*(1-Math.max(0,(fly-.8)*5));S.core.scale.setScalar(1+out*5);
+  if(fly>0){const f=sm(fly);S.G.position.lerpVectors(S.from,S.st,f);S.G.position.y+=Math.sin(f*PI)*9+f*3;}
+  const grow=sm(Math.min(1,t/7)),pa=S.lamps.geometry.attributes.position;S.L.forEach((l,i)=>{const r=l.r*grow+.6,a=l.a+t*.05,y=l.y*sm(Math.max(0,Math.min(1,t/6-l.d)))+Math.sin(t*.7+i)*.12;pa.setXYZ(i,Math.cos(a)*r,y,Math.sin(a)*r);});pa.needsUpdate=true;S.lamps.material.uniforms.t.value=t*.6;S.lamps.material.uniforms.k.value=Math.min(1,t/2)*(1-fly)*.95;
+  if(fly>=1){flash(S.st.clone().add(new T.Vector3(0,3,0)),SHARD_COL[S.k],26);showEnd();}}
+/* 八つの曲がそろったとき: 八つの曲が重なり、切符が一枚届く */
+const invEl=document.getElementById('invite');
+function inviteShow(demo){if(!demo&&(!shardAll()||curKind==='echo'))return;if(traveling){setTimeout(inviteShow,5000);return;}shardAllSong();closePanels();invEl.hidden=false;requestAnimationFrame(()=>invEl.classList.add('on'));try{localStorage.setItem('town.invited','1');}catch(e){}}
+function inviteHide(){invEl.classList.remove('on');setTimeout(()=>{invEl.hidden=true;},700);}
+document.getElementById('inv-go').addEventListener('click',()=>{inviteHide();goEcho();});document.getElementById('inv-x').addEventListener('click',()=>{inviteHide();toast(shardSave()?'切符は「手帖」に入れておきました。いつでも乗れます':'切符は「手帖」に入れておきました。この端末には保存できないため、閉じると消えます');});
+function shardTap(i){const S=shards[i];if(!S||!S.on)return;const d=Math.hypot(S.p.x-walker.car.x,S.p.z-walker.car.z);if(d<8){shardTake(i);return;}shardNote(curKind,i,S.p,.8,0);goTo(S.p);}
 /* 耳をすます: いちばん近いかけらのほうを向き、その音を鳴らす */
-function shardListen(){if(traveling)return;if(shardGot(curKind).length>=SHARD_N){shardTune(curKind,SHARD_N,true);return;}let b=null,bd=1e9;shards.forEach((s,i)=>{if(!s.on)return;const d=Math.hypot(s.p.x-walker.car.x,s.p.z-walker.car.z);if(d<bd){bd=d;b=i;}});if(b==null)return;
-  if(walkOn)setWalk(false,true);if(walker.mode!=='idle'){walker.mode='idle';walker.v=0;}if(skyOn)skyDown();const p=shards[b].p;walker.tAz=Math.atan2(p.x-walker.pos.x,p.z-walker.pos.z);walker.tEl=Math.max(-.35,Math.min(.35,Math.atan2(p.y-walker.pos.y,bd)));resetLook=true;[0,.5].forEach(d=>shardNote(curKind,b,p,1,d));shards[b].ping=1;toast('いちばん近い音のかけらまで 約'+Math.max(1,Math.round(bd))+'m');}
+function shardListen(){if(traveling)return;if(curKind==='echo'){echoListen();return;}if(shardGot(curKind).length>=SHARD_N){playTune(curKind);return;}let b=null,bd=1e9;shards.forEach((s,i)=>{if(!s.on)return;const d=Math.hypot(s.p.x-walker.car.x,s.p.z-walker.car.z);if(d<bd){bd=d;b=i;}});if(b==null)return;
+  if(walkOn)setWalk(false,true);if(walker.mode!=='idle'){walker.mode='idle';walker.v=0;}if(skyOn)skyDown();const p=shards[b].p;walker.tAz=Math.atan2(p.x-walker.pos.x,p.z-walker.pos.z);walker.tEl=Math.max(-.35,Math.min(.35,Math.atan2(p.y-walker.pos.y,bd)));resetLook=true;[0,.5].forEach(d=>shardNote(curKind,b,p,1,d,true));shards[b].ping=1;toast('いちばん近い音のかけらまで 約'+Math.max(1,Math.round(bd))+'m');}
 bShard.addEventListener('click',shardListen);
-function shardsTick(t,dt){if(!shardG)return;const c=walker.car,free=!traveling&&standby==='none'&&walker.mode!=='route';let near=null,nd=1e9;shardG.userData.beam().value=.34-.24*nk_();
+function shardsTick(t,dt){showTick(dt);if(!shardG)return;const c=walker.car,free=!traveling&&standby==='none'&&walker.mode!=='route';let near=null,nd=1e9;shardG.userData.beam().value=.34-.24*nk_();
   shards.forEach((S,i)=>{if(S.on){const d=Math.hypot(S.p.x-c.x,S.p.z-c.z);if(d<nd){nd=d;near=i;}S.orb.position.y=Math.sin(t*.9+i)*.09;S.orb.rotation.y=t*.5+i;S.ring.rotation.set(Math.sin(t*.4+i)*.5+PI/2,t*.35,0);S.ping=Math.max(0,(S.ping||0)-dt*.5);S.gl.scale.setScalar(2.2+Math.sin(t*1.4+i)*.25+S.ping*3);if(free&&d<3.2)shardTake(i);}
     else if(S.k>0&&S.k<1){S.k=Math.min(1,S.k+dt*.7);const e=1-(1-S.k)*(1-S.k);S.live.position.y=e*3.2;S.live.scale.setScalar(Math.max(.001,1-S.k));if(S.k>=1)S.live.visible=false;}});
   if(shardLamps){const u=shardLamps.material.uniforms,k=shardLamps.userData;k.k=Math.min(1,k.k+dt*.25);u.t.value=t*.6;u.k.value=k.k*(.45+.55*nk_());shardLamps.position.y=Math.sin(t*.25)*.4;}
   /* 音がオンなら、近くのかけらが時々鳴って居場所を知らせる */
   shardChime-=dt;if(shardChime<0){shardChime=6+Math.random()*4;if(soundOn&&free&&near!=null&&nd<45){shardNote(curKind,near,shards[near].p,.55);shards[near].ping=.6;}}
   if(near!=null&&nd<40&&coach.done)tipOnce('shard','光る雫は「音のかけら」です。近づくか触れると拾えます。5つそろうと、この世界の曲が戻ります。左下の五線を押すと、いちばん近いかけらのほうを向きます。',11000);}
-/* 八つの曲がそろったら、汽車の屋根に沿って灯りを飾る */
-function garland(g){if(!shardAll())return;const b=new T.Box3().setFromObject(g),n=30,cs=Object.values(SHARD_COL);for(let i=0;i<n;i++)[-1,1].forEach(s=>{const z=b.min.z+1+(b.max.z-b.min.z-2)*i/(n-1),l=glow(cs[i%cs.length],.75,.9);l.position.set(s*1.3,2.95-Math.abs(Math.sin(i*PI/3))*.16,z);l.userData.nopick=true;g.add(l);});}
+/* 集めたかけらは、汽車の屋根の灯りになって一緒に旅をする。世界ごとに5つずつ、まだの場所は暗いまま */
+function garland(g){const b=new T.Box3().setFromObject(g),n=SHARD_ALL/2,ks=Object.keys(SHARD_MEL);for(let i=0;i<SHARD_ALL;i++){const k=ks[i/SHARD_N|0];if(!shardGot(k).includes(i%SHARD_N))continue;const s=i%2?1:-1,j=i>>1,z=b.max.z-1-(b.max.z-b.min.z-2)*j/(n-1),l=glow(SHARD_COL[k],.85,.95);l.position.set(s*1.3,2.95-Math.abs(Math.sin(j*PI/3))*.16,z);l.userData.nopick=true;g.add(l);}}
 /* 息の花: 長押しの長さぶん、その場に咲く（マイクは使わない） */
 function bloom(p,sec){const n=Math.min(6,1+Math.floor(sec/1.3)),q=p.clone();for(let i=0;i<n;i++)setTimeout(()=>{const r=q.clone();r.y+=i*.9;r.x+=(Math.random()-.5)*2;r.z+=(Math.random()-.5)*2;spawnFx(info.fx,r);},i*160);
   flash(q,null,4+sec*1.5);touchSound('arp',q,.5);tipOnce('bloom','長押しの長さのぶん、大きく咲きます。ゆっくり息をするように押してみてください。',8000);}
@@ -4127,7 +4414,7 @@ const STEPS=[
   {id:'scrub',t:'空を上下になでると、時刻が動いて昼や夜になります。'},
   {id:'shard',t:'どの世界にも、光る雫のような「音のかけら」が5つ落ちています。左下の五線を押すと、いちばん近いかけらのほうを向きます。'},
   {id:'sound',t:'下の「音」をオンにすると、この世界の音楽が流れます。'},
-  {id:'trip',t:'右上の「次の汽車」か、下の「汽車」を押すと行き先を選べます。駅まで歩いて汽車を待ち、乗ると、となりの世界の駅に着きます。'}];
+  {id:'trip',t:'右下の「メニュー」の「汽車」を押すと行き先を選べます。駅まで歩いて汽車を待ち、乗ると、となりの世界の駅に着きます。'}];
 let coach={i:0,done:false,tips:true,seen:{}};
 try{const s=JSON.parse(localStorage.getItem('town.coach')||'null');if(s)coach=Object.assign(coach,s);}catch(e){}
 const saveCoach=()=>{try{localStorage.setItem('town.coach',JSON.stringify(coach));}catch(e){}};
@@ -4137,9 +4424,9 @@ function showCoach(){if(coach.done||!coach.tips){coachOn(false);coachShown=false
   coachEl.dataset.kind='step';coachStep.textContent=(coach.i+1)+' / '+STEPS.length;coachTx.textContent=s.t;coachNext.hidden=false;coachNext.textContent=coach.i===STEPS.length-1?'わかった':'次へ';coachEl.hidden=false;requestAnimationFrame(()=>coachOn(true));coachShown=true;}
 function coachHit(id){if(coach.done||!coachShown)return;const s=STEPS[coach.i];if(!s||s.id!==id)return;coachTx.textContent='できました';coachEl.classList.add('ok');coachShown=false;
   setTimeout(()=>{coachEl.classList.remove('ok');coach.i++;saveCoach();showCoach();},1300);}
-function finishCoach(say){coach.done=true;saveCoach();coachShown=false;if(say){showTip('ガイドはここまでです。右下の「使い方」からいつでも見直せます。',7000,true);}else{coachOn(false);}}
+function finishCoach(say){coach.done=true;saveCoach();coachShown=false;if(say){showTip('ガイドはここまでです。「メニュー」の「使い方」からいつでも見直せます。',7000,true);}else{coachOn(false);}}
 coachNext.addEventListener('click',()=>{if(coachEl.dataset.kind==='tip'){hideTip();return;}coach.i++;saveCoach();if(coach.i>=STEPS.length)finishCoach(true);else showCoach();});
-coachEl.querySelector('.co-x').addEventListener('click',()=>{if(coachEl.dataset.kind==='tip'){hideTip();return;}finishCoach(false);toast('ガイドを閉じました。「使い方」から最初から見られます。');});
+coachEl.querySelector('.co-x').addEventListener('click',()=>{if(coachEl.dataset.kind==='tip'){hideTip();return;}finishCoach(false);toast('ガイドは「使い方」から見直せます');});
 /* ふだんのヒント: 一度だけ・ひとつずつ・景色の邪魔をしない */
 function showTip(txt,ms,force){if(!coach.tips&&!force)return;if(coachShown||tipBusy){tipQ.push([txt,ms]);return;}tipBusy=true;coachEl.dataset.kind='tip';coachStep.textContent='ヒント';coachTx.textContent=txt;coachNext.hidden=true;coachEl.hidden=false;requestAnimationFrame(()=>coachOn(true));
   clearTimeout(tipT);tipT=setTimeout(hideTip,ms||9000);}
@@ -4147,17 +4434,17 @@ function hideTip(){coachOn(false);clearTimeout(tipT);setTimeout(()=>{tipBusy=fal
 function tipOnce(key,txt,ms){if(coach.seen[key])return;coach.seen[key]=1;saveCoach();showTip(txt,ms);}
 function coachArrive(){const ex=TRIP[curKind]||[];if(!coach.done)return;tipOnce('arr-'+curKind,KIND_NAME[curKind]+'から行ける場所：'+ex.map(e=>'「'+e.hint+'」→'+KIND_NAME[e.to]).join('、'),11000);}
 function restartCoach(){clearTimeout(tipT);tipQ=[];tipBusy=false;coach.i=0;coach.done=false;coach.tips=true;saveCoach();setHelp(false);segSync();showCoach();}
-setTimeout(()=>{if(!coach.done)showCoach();else coachArrive();},2600);
+const coachStart=()=>setTimeout(()=>{if(!coach.done)showCoach();else coachArrive();},2600);
 /* しばらく触られていなければ、置いたまま時計として使えることを一度だけ知らせる */
 let lastIn=Date.now();['pointerdown','keydown','wheel'].forEach(ev=>window.addEventListener(ev,()=>{lastIn=Date.now();},{passive:true}));
-setInterval(()=>{if(coach.done&&coach.tips&&!coach.seen.standby&&!tipBusy&&!coachShown&&standby==='none'&&!traveling&&!anyPanel()&&document.visibilityState==='visible'&&Date.now()-lastIn>90000){wake();tipOnce('standby','置いたままにするなら、下の「待機」で時計つきの額縁になります。',14000);}},5000);
+setInterval(()=>{if(coach.done&&coach.tips&&!coach.seen.standby&&!tipBusy&&!coachShown&&standby==='none'&&!traveling&&!anyPanel()&&document.visibilityState==='visible'&&Date.now()-lastIn>90000){wake();tipOnce('standby','置いたままにするなら、「メニュー」の「待機」で時計つきの額縁になります。',14000);}},5000);
 
 /* ================= 使い方 ================= */
 const helpEl=document.getElementById('help'),bHelp=document.getElementById('b-help');
 function setHelp(on){if(on){closePanels();hideSb();}helpEl.hidden=!on;document.body.classList.toggle('helpopen',on);bHelp.setAttribute('aria-pressed',on);if(on){placeTune();renderHelpTrip();}}
 bHelp.addEventListener('click',()=>setHelp(helpEl.hidden));document.getElementById('help-close').addEventListener('click',()=>setHelp(false));
 document.getElementById('b-coach').addEventListener('click',restartCoach);
-['b-tune','b-new','b-shelf','b-standby','b-vol'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{if(!helpEl.hidden){helpEl.hidden=true;document.body.classList.remove('helpopen');bHelp.setAttribute('aria-pressed',false);}},true));
+['b-tune','b-new','b-shelf','b-standby','b-vol'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{if(!bagEl.hidden)setBag(false);if(!helpEl.hidden){helpEl.hidden=true;document.body.classList.remove('helpopen');bHelp.setAttribute('aria-pressed',false);}},true));
 function renderHelpTrip(){const ul=document.getElementById('help-trip');ul.innerHTML='';Object.keys(TRIP).forEach(k=>{const li=document.createElement('li');li.textContent=KIND_NAME[k]+'：'+TRIP[k].map(e=>e.hint+'→'+KIND_NAME[e.to]).join('、');ul.appendChild(li);});}
 const segSync=segBind('seg-tips',()=>coach.tips,v=>{coach.tips=v;saveCoach();if(!coach.tips){coachOn(false);coachShown=false;}});
 segBind('seg-clock',()=>clockMode==='analog',v=>{clockMode=v?'analog':'digital';try{localStorage.setItem('town.clock',clockMode);}catch(e){}boardTick();});
@@ -4167,7 +4454,24 @@ segBind('seg-trip',()=>tripAuto,v=>{tripAuto=v;try{localStorage.setItem('town.tr
 addGate();walkerReset();collectPickables();requestAnimationFrame(frame);recordHistory();
 /* ほかの世界の質感を、手が空いたときに少しずつ先に作っておく（移動のときの引っかかりを減らす） */
 {const jobs=[()=>groundCanvas('grass'),()=>groundCanvas('snow'),()=>groundCanvas('sand'),()=>groundCanvas('moss'),()=>groundCanvas('rock'),()=>groundCanvas('plaster'),()=>ashlarTex('rgb(140,138,132)',[16,1]),()=>ashlarTex('rgb(138,133,122)',[1,1]),()=>ashlarTex('rgb(150,165,155)',[2,2]),()=>ashlarTex('rgb(214,204,184)',[1,3])];
-  const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>16}),200));const step=()=>{if(!jobs.length)return;if(traveling||fading){setTimeout(()=>idle(step),1500);return;}jobs.shift()();setTimeout(()=>idle(step),400);};setTimeout(()=>idle(step),6000);}setTimeout(()=>{fadeEl.style.transition='opacity 2.2s ease';fadeEl.style.opacity=0;},300);
+  const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>16}),200));const step=()=>{if(!jobs.length)return;if(traveling||fading){setTimeout(()=>idle(step),1500);return;}jobs.shift()();setTimeout(()=>idle(step),400);};setTimeout(()=>idle(step),6000);}
+/* 始まり: 部品とシェーダーをそろえ、影や後処理も含めて一度描いてから、幕を上げる */
+const START=(()=>{try{return localStorage.getItem('town.start');}catch(e){return null;}})();
+const saveStart=()=>{try{localStorage.setItem('town.start',soundOn?'1':'0');}catch(e){}};
+function enter(sound){__boot.off();document.body.classList.add('entered');coachStart();if(sound&&!soundOn)toggleSound();}
+(async()=>{const wait=(p,ms)=>Promise.race([Promise.resolve(p).catch(()=>{}),new Promise(r=>setTimeout(r,ms))]),paint=()=>new Promise(r=>setTimeout(r,30));
+  try{__boot.step(.24,'駅を建てています');if(qualLevel==='rich')await wait(postReady(),15000);await wait(Promise.allSettled(Object.values(glbP)),12000);
+    richShadows();envUpdate();envAt=performance.now();envDirty=0;__boot.step(.32,'灯りをともしています');await paint();
+    await precompile(75000,(d,n)=>__boot.step(.32+.56*d/Math.max(1,n),d*2<n?'灯りをともしています':'空と海を塗っています'));
+    __boot.step(.9,'もうすぐ着きます');await paint();}catch(err){console.warn('boot',err);}
+  booting=false;last=performance.now();renderer.shadowMap.needsUpdate=true;const n0=drawCount;for(let i=0;i<600&&drawCount<n0+2;i++)await new Promise(r=>setTimeout(r,50));
+  __boot.step(1);__boot.stop();fadeEl.style.opacity=0;document.body.classList.add('ready');
+  if(DEV.on||START!=null){enter(false);
+    /* 前回「音あり」だった人は、最初に触れたときに音を出す（触れる前に音を出すことは、ブラウザが許さないため） */
+    if(START==='1'&&!DEV.on){const go=e=>{if(e.target&&e.target.closest&&e.target.closest('#b-sound,#sb-sound')){off();return;}off();if(!soundOn)toggleSound();},off=()=>['pointerup','keydown'].forEach(t=>removeEventListener(t,go,true));['pointerup','keydown'].forEach(t=>addEventListener(t,go,true));}
+    return;}
+  document.getElementById('bt-s').textContent='どちらでも、あとから下の「音」で切り替えられます';__boot.el.classList.add('ready');const bb=document.getElementById('bt-b'),on=document.getElementById('bt-on');bb.hidden=false;on.focus({preventScroll:true});
+  on.addEventListener('click',()=>{enter(true);saveStart();},{once:true});document.getElementById('bt-off').addEventListener('click',()=>{enter(false);saveStart();},{once:true});})();
 
 /* ---------- 点検用の画面（?dev を付けたときだけ） ---------- */
 if(DEV.on){
@@ -4178,14 +4482,14 @@ if(DEV.on){
 #devp .g{display:flex;flex-wrap:wrap;gap:4px}#devp button{font:12px system-ui,sans-serif;color:#e8e4da;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:5px;padding:4px 7px;cursor:pointer}
 #devp button:hover{background:rgba(255,255,255,.14)}#devp button.on{background:#e8e4da;color:#14181c}#devp table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}#devp td{padding:2px 3px;border-top:1px solid rgba(255,255,255,.08)}#devp td+td{text-align:right}
 #devp .ng{color:#ff9d8a}#devp .mono{font-variant-numeric:tabular-nums;font-size:12px}`;document.head.appendChild(st);
-  const P=document.createElement('div');P.id='devp';const KS=['harbor','desert','reef','snow','sky','forest','mirror','green'];
+  const P=document.createElement('div');P.id='devp';const KS=['harbor','desert','reef','snow','sky','forest','mirror','green','echo'];
   P.innerHTML=`<div class="hd"><span>点検</span><button data-a="min">たたむ</button></div>
 <div class="mono" id="devStat"></div>
 <h4>ワールド</h4><div class="g" id="devW">${KS.map(k=>`<button data-w="${k}">${KIND_NAME[k]}</button>`).join('')}</div>
-<h4>全ワールドを順に点検（8つで自動で止まる）</h4><div class="g" id="devRunB"><button data-run=".4">0.4秒ずつ</button><button data-run="1">1秒ずつ</button><button data-run="3">3秒ずつ</button></div><div class="g" id="devStopB" hidden><button data-a="stop">中止して元のワールドへ</button></div><div id="devRes"></div>
+<h4>全ワールドを順に点検（9つで自動で止まる）</h4><div class="g" id="devRunB"><button data-run=".4">0.4秒ずつ</button><button data-run="1">1秒ずつ</button><button data-run="3">3秒ずつ</button></div><div class="g" id="devStopB" hidden><button data-a="stop">中止して元のワールドへ</button></div><div id="devRes"></div>
 <h4>時刻</h4><div class="g">${['real',6,9,12,17,19,22,2].map(h=>`<button data-t="${h}">${h==='real'?'実時刻':h+'時'}</button>`).join('')}</div>
 <h4>出来事</h4><div class="g" id="devE"></div>
-<h4>汽車</h4><div class="g"><button data-a="plat">ホームへ</button><button data-a="skip">すぐ来る</button></div>
+<h4>汽車</h4><div class="g"><button data-a="plat">ホームへ</button><button data-a="skip">すぐ来る</button></div><h4>かけらの演出（記録は変わらない）</h4><div class="g"><button data-a="five">5つそろった場面</button><button data-a="ticket">切符が届く場面</button><button data-a="all8">八つとも鳴らす（湖）</button></div>
 <h4>見た目の点検</h4><div class="g"><button data-a="lint">真っ黒・色抜けの素材を探す</button></div><div id="devLint"></div>
 <h4>エラー</h4><div class="mono" id="devErr">なし</div><div class="g" style="margin-top:4px"><button data-a="clr">エラー表示を消す</button></div>`;
   document.body.appendChild(P);
@@ -4198,8 +4502,8 @@ if(DEV.on){
     const E=DEV.events||[];$('devE').innerHTML=E.length?E.map((f,i)=>`<button data-e="${i}">${evName(f)}</button>`).join(''):'このワールドにはありません';};
   let pk='',pe=null;const tick=()=>{if(pk!==curKind||pe!==DEV.events){pk=curKind;pe=DEV.events;paint();}const s=stat();$('devStat').textContent=`${KIND_NAME[curKind]}  ${fps}fps  描画${s.calls}回  三角形${(s.tris/1000).toFixed(0)}k  ジオメトリ${s.geo}  テクスチャ${s.tex}  シェーダー${s.prog}  構築${lastBuild}ms`;
     $('devErr').innerHTML=DEV.errs.length?DEV.errs.slice(-6).map(e=>`<div class="ng">${e.replace(/</g,'&lt;')}</div>`).join(''):'なし';};setInterval(tick,500);
-  let running=0;const run=async dw=>{if(running)return;const tok=++running,home=curKind,rows=[];$('devRunB').hidden=true;$('devStopB').hidden=false;$('devRes').textContent='点検中… 0/8';
-    for(const k of KS){if(running!==tok)break;const e1=DEV.errs.length;swap(k);const b=lastBuild;await new Promise(r=>setTimeout(r,dw*1000));if(running!==tok)break;const s=stat();rows.push({k,b,fps,s,err:DEV.errs.length-e1});$('devRes').textContent=`点検中… ${rows.length}/8`;}
+  let running=0;const run=async dw=>{if(running)return;const tok=++running,home=curKind,rows=[];$('devRunB').hidden=true;$('devStopB').hidden=false;$('devRes').textContent='点検中… 0/9';
+    for(const k of KS){if(running!==tok)break;const e1=DEV.errs.length;swap(k);const b=lastBuild;await new Promise(r=>setTimeout(r,dw*1000));if(running!==tok)break;const s=stat();rows.push({k,b,fps,s,err:DEV.errs.length-e1});$('devRes').textContent=`点検中… ${rows.length}/9`;}
     const stopped=running!==tok;running=0;$('devRunB').hidden=false;$('devStopB').hidden=true;if(curKind!==home)swap(home);
     if(!rows.length){$('devRes').textContent='中止しました';return;}
     $('devRes').innerHTML=(stopped?'<div>中止しました（ここまでの結果）</div>':'')+`<table><tr><td>ワールド</td><td>構築</td><td>fps</td><td>描画</td><td>三角形</td><td>エラー</td></tr>${rows.map(r=>`<tr><td>${KIND_NAME[r.k]}</td><td>${r.b}ms</td><td>${r.fps}</td><td>${r.s.calls}</td><td>${(r.s.tris/1000).toFixed(0)}k</td><td class="${r.err?'ng':''}">${r.err}</td></tr>`).join('')}</table>`;
@@ -4208,7 +4512,7 @@ if(DEV.on){
     if(d.w)swap(d.w);else if(d.run)run(parseFloat(d.run));else if(d.t){todMode=String(d.t);paint();}
     else if(d.e){const f=(DEV.events||[])[+d.e];try{f&&f();}catch(err){DEV.errs.push(String(err));}}
     else if(d.a==='stop'){running=-1;}else if(d.a==='clr'){DEV.errs.length=0;}else if(d.a==='lint'){lint();}else if(d.a==='min'){P.classList.toggle('min');b.textContent=P.classList.contains('min')?'ひらく':'たたむ';}
-    else if(d.a==='plat'){try{toPlatform();}catch(err){DEV.errs.push(String(err));}}else if(d.a==='skip'){try{railSkip();}catch(err){DEV.errs.push(String(err));}}});
+    else if(d.a==='plat'){try{toPlatform();}catch(err){DEV.errs.push(String(err));}}else if(d.a==='five'){if(SHARD_MEL[curKind]){const q=shardSong(curKind);songCard(curKind,KIND_NAME[curKind]+'の曲が戻りました','',q,true);shardShow(curKind,q);}}else if(d.a==='ticket'){inviteShow(true);}else if(d.a==='all8'){if(info.echo)info.echo.finale();else travel(edgeTo(curKind,'echo'));}else if(d.a==='skip'){try{railSkip();}catch(err){DEV.errs.push(String(err));}}});
   ['pointerdown','pointerup','wheel','dblclick'].forEach(t=>P.addEventListener(t,e=>e.stopPropagation()));
   /* 色の付け忘れ（頂点色が無いのに頂点色を使う）や、光らないのに真っ黒な素材を数える */
   const lint=()=>{const out=new Map(),c=new T.Color();scene.traverse(o=>{if(!o.isMesh||!o.visible)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m||!m.color)return;let why='';
@@ -4217,11 +4521,13 @@ if(DEV.on){
     const L=[...out.values()].sort((a,b)=>a.why<b.why?-1:1);$('devLint').innerHTML=L.length?L.map(v=>`<div class="${v.why.startsWith('頂点')?'ng':''}">${v.why}（${v.geo} ×${v.n}）</div>`).join(''):'見つかりませんでした';console.log('lint',L);};
   /* 比較画像を同じ角度で撮るため、駅を基準にした位置へ視点を固定する */
   const view=(p,l)=>{const S=info.station&&info.station.g;if(!S){DEV.cam=null;return false;}S.updateMatrixWorld(true);DEV.cam={p:S.localToWorld(new T.Vector3(...p)),l:S.localToWorld(new T.Vector3(...l))};return true;};const setTod=h=>{todMode=String(h);paint();};
+  if(innerWidth<=640){P.classList.add('min');P.querySelector('[data-a="min"]').textContent='ひらく';}
   window.__dev={swap,run,lint,errs:DEV.errs,view,setTod,info:()=>info,T,scene,renderer,trip:()=>tripT?{ph:tripT.ph,t:tripT.t,v:!!tripT.v}:null,kind:()=>curKind,shards:()=>shards.map(s=>({p:s.p.toArray(),on:s.on})),takeShard:shardTake,cam:(p,l)=>{DEV.cam=p?{p:new T.Vector3(...p),l:new T.Vector3(...l)}:null;}};setTimeout(paint,300);
+  Object.assign(window.__dev,{echo:()=>info.echo,invite:inviteShow,bag:setBag,walker,goTo:(x,z)=>goTo({x,z}),turn:y=>{yaw=y;resetLook=false;},heading:()=>walker.az-yaw,lookAz:()=>{const d=camera.getWorldDirection(new T.Vector3());return Math.atan2(d.x,d.z);},go:(x,z)=>{const c=info.clamp(x,z);walker.car.set(c[0],info.eye(c[0],c[1]),c[1]);walker.pos.copy(walker.car);},trip9:()=>travel(edgeTo(curKind,'echo'))});
 }
 })();
 </script>
-<script>setTimeout(function(){if(!window.__mlOK){var f=document.getElementById('fail');if(f){f.textContent='景色の部品を読み込めませんでした。通信の状態を確かめて、読み込み直してください。';f.hidden=false;}}},12000);</script>
+<script>setTimeout(function(){if(!window.__mlOK){var f=document.getElementById('fail');if(f){f.textContent='景色の部品を読み込めませんでした。通信の状態を確かめて、読み込み直してください。';f.hidden=false;window.__boot&&__boot.off();}}},30000);</script>
 
 </body>
 </html>
