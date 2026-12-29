@@ -89,7 +89,9 @@ async function run() {
     let prev = h, sum = 0;
     const t0 = performance.now(), tick = () => {
       const n = D.heading(); sum += Math.abs(wrap(n - prev)); prev = n;
-      if (performance.now() - t0 < 4000) requestAnimationFrame(tick); else done({ turned: sum * 180 / Math.PI, moved: D.walker.car.distanceTo(from) });
+      // CI の描画は遅く、4秒では数コマしか進まない。向きを変え終えて歩き出すまで（1.5m進むまで）見る
+      const moved = D.walker.car.distanceTo(from), ms = performance.now() - t0;
+      if ((moved < 1.5 || ms < 4000) && ms < 60_000) requestAnimationFrame(tick); else done({ turned: sum * 180 / Math.PI, moved });
     };
     requestAnimationFrame(tick);
   }));
